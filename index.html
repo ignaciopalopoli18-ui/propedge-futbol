@@ -4,45 +4,61 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PropEdge · Fútbol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f19;
-      --panel: #111827;
-      --panel-2: #1a2234;
-      --border: #253047;
-      --text: #f3f4f6;
+      --bg: #070b14;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.08), transparent 40%),
+                 radial-gradient(circle at 85% 0%, rgba(59, 130, 246, 0.08), transparent 40%);
+      --panel: #101726;
+      --panel-2: #172033;
+      --panel-hover: #1d2840;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --green: #10b981;
+      --green-bright: #34d399;
       --green-bg: rgba(16, 185, 129, 0.14);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.14);
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.14);
       --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.15);
       --blue: #3b82f6;
       --blue-bg: rgba(59, 130, 246, 0.15);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.45;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
+
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
     /* HEADER */
     header {
-      background: rgba(17, 24, 39, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(10, 15, 28, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
     }
     .header-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -56,41 +72,100 @@
     }
     .brand-logo {
       width: 34px; height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--green), var(--blue));
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #3b82f6);
       display: grid; place-items: center;
-      font-weight: 800; font-size: 16px; color: #051118;
+      font-weight: 800; font-size: 14px; color: #051118;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
     }
-    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
-    .updated-badge {
-      font-size: 11px; color: var(--muted);
-      background: var(--panel-2); border: 1px solid var(--border);
-      padding: 3px 8px; border-radius: 999px;
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; }
+    .brand-sub { font-size: 10.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+    .live-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      display: inline-block;
     }
+
+    /* GLOBAL SEARCH */
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 190px;
+      max-width: 300px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 10px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      padding: 7px 10px 7px 32px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0; right: 0;
+      background: #121b2e;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.6);
+      max-height: 280px;
+      overflow-y: auto;
+      z-index: 80;
+    }
+    .search-item {
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--panel-hover); }
+    .search-league { font-size: 11px; color: var(--muted); }
 
     .header-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     select, input[type="number"] {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
+      border-radius: 9px;
+      padding: 7px 11px;
       font-size: 13px;
+      font-family: inherit;
       outline: none;
+      transition: border-color 0.15s;
     }
     select:focus, input[type="number"]:focus { border-color: var(--blue); }
 
     .segmented {
       display: inline-flex;
-      background: var(--panel-2);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 3px;
       gap: 2px;
     }
@@ -98,59 +173,80 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 6px 12px;
-      font-size: 12.5px;
+      padding: 5px 11px;
+      font-size: 12px;
       font-weight: 600;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s;
+      font-family: inherit;
     }
+    .segmented button:hover { color: var(--text); }
     .segmented button.active {
       background: var(--blue);
       color: #fff;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+    }
+    .segmented button.active-over {
+      background: var(--green);
+      color: #04130e;
+      font-weight: 700;
+    }
+    .segmented button.active-under {
+      background: #8b5cf6;
+      color: #fff;
+      font-weight: 700;
     }
 
     /* MARKET TABS */
     .market-bar {
-      background: var(--panel);
+      background: rgba(16, 23, 38, 0.78);
       border-bottom: 1px solid var(--border);
     }
     .market-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 0 16px;
       display: flex;
-      gap: 4px;
+      gap: 6px;
       overflow-x: auto;
+      scrollbar-width: none;
     }
+    .market-inner::-webkit-scrollbar { display: none; }
     .market-tab {
       background: transparent;
       border: none;
       border-bottom: 2px solid transparent;
       color: var(--muted);
-      padding: 12px 16px;
-      font-size: 13.5px;
+      padding: 12px 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       transition: all 0.15s;
+      font-family: inherit;
     }
     .market-tab:hover { color: var(--text); }
     .market-tab.active {
-      color: var(--green);
+      color: var(--green-bright);
       border-bottom-color: var(--green);
     }
+    .market-tab svg { opacity: 0.75; }
+    .market-tab.active svg { opacity: 1; color: var(--green-bright); }
 
     /* MAIN */
     main {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 18px 16px 48px;
+      padding: 18px 16px 56px;
     }
 
     .note-banner {
       background: var(--blue-bg);
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      border: 1px solid rgba(59, 130, 246, 0.3);
       color: #bfdbfe;
       border-radius: 10px;
       padding: 9px 14px;
@@ -160,14 +256,15 @@
     }
 
     .card {
-      background: var(--panel);
+      background: rgba(16, 23, 38, 0.88);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
     }
 
-    /* CONTROLS GRID */
+    /* CONTROLS */
     .controls-row {
       display: flex;
       flex-wrap: wrap;
@@ -180,19 +277,19 @@
       gap: 5px;
     }
     .field label {
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .stepper {
       display: inline-flex;
       align-items: center;
-      background: var(--panel-2);
+      background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       overflow: hidden;
     }
     .stepper button {
@@ -204,45 +301,167 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .stepper button:hover { background: rgba(255,255,255,0.06); }
+    .stepper button:hover { background: rgba(255,255,255,0.08); }
     .stepper span {
       min-width: 48px;
       text-align: center;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 14px;
       color: var(--amber);
+      font-family: var(--mono);
+    }
+
+    /* HOT STREAKS (SCANNER) */
+    .hot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hot-card {
+      background: linear-gradient(145deg, rgba(16, 23, 38, 0.95), rgba(23, 32, 51, 0.88));
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      position: relative;
+      overflow: hidden;
+    }
+    .hot-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.12);
+    }
+    .hot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .hot-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-bright);
+      background: var(--green-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hot-metrics {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    /* TEAM BADGE */
+    .team-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .team-avatar {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      display: grid; place-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.3px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    /* CONSISTENCY STRIP (L5 / L10 / L20 / TEMP) */
+    .consistency-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .cons-card {
+      background: rgba(16, 23, 38, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cons-card:hover { background: var(--panel-2); }
+    .cons-card.active {
+      border-color: var(--blue);
+      background: rgba(59, 130, 246, 0.1);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+    }
+    .cons-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .cons-pct {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 4px 0 6px;
+      font-family: var(--mono);
+    }
+    .cons-bar-bg {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+    }
+    .cons-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
     }
 
     /* KPI GRID */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
     .kpi {
-      background: var(--panel);
+      background: rgba(16, 23, 38, 0.88);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .kpi.ev-positive {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.14);
+      background: linear-gradient(150deg, rgba(16, 185, 129, 0.09), rgba(16, 23, 38, 0.94));
     }
     .kpi-label {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      font-weight: 600;
+      letter-spacing: 0.5px;
+      font-weight: 700;
     }
     .kpi-val {
       font-size: 26px;
       font-weight: 800;
-      margin: 4px 0 2px;
+      margin: 4px 0 3px;
       letter-spacing: -0.5px;
+      font-family: var(--mono);
     }
     .kpi-sub { font-size: 12px; color: var(--muted); }
-    .text-green { color: var(--green); }
+    .text-green { color: var(--green-bright); }
     .text-red { color: var(--red); }
     .text-amber { color: var(--amber); }
+    .text-blue { color: #60a5fa; }
 
     .ev-input-row {
       display: flex;
@@ -250,7 +469,12 @@
       gap: 8px;
       margin-top: 6px;
     }
-    .ev-input-row input { width: 82px; padding: 5px 8px; font-weight: 700; }
+    .ev-input-row input {
+      width: 78px;
+      padding: 5px 8px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
 
     /* BAR CHART */
     .chart-header {
@@ -261,20 +485,38 @@
       gap: 10px;
       margin-bottom: 14px;
     }
-    .chart-title { font-size: 15px; font-weight: 700; }
+    .chart-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; }
+    .legend-line-amber { width: 14px; height: 0; border-top: 2px dashed var(--amber); }
+    .legend-line-blue { width: 14px; height: 0; border-top: 2px dotted #60a5fa; }
+
     .chart-scroll { overflow-x: auto; padding-bottom: 6px; }
     .chart-wrap {
       position: relative;
-      height: 270px;
+      height: 290px;
       min-width: 520px;
-      padding: 28px 10px 44px 36px;
+      padding: 30px 12px 48px 36px;
     }
     .chart-plot {
       position: relative;
       width: 100%;
       height: 100%;
-      border-left: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
       display: flex;
       align-items: flex-end;
       justify-content: space-around;
@@ -284,36 +526,59 @@
     .grid-line {
       position: absolute;
       left: 0; right: 0;
-      border-top: 1px dashed rgba(148, 163, 184, 0.14);
+      border-top: 1px dashed rgba(148, 163, 184, 0.12);
       pointer-events: none;
     }
     .grid-label {
       position: absolute;
       left: -32px;
       transform: translateY(-50%);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       width: 26px;
       text-align: right;
+      font-family: var(--mono);
     }
     .threshold-line {
       position: absolute;
       left: 0; right: 0;
       border-top: 2px dashed var(--amber);
-      z-index: 10;
+      z-index: 12;
       pointer-events: none;
-      transition: bottom 0.2s ease;
+      transition: bottom 0.22s ease;
     }
     .threshold-tag {
       position: absolute;
       right: 6px;
-      top: -22px;
+      top: -21px;
       background: var(--amber);
-      color: #0b0f19;
-      font-size: 11px;
+      color: #070b14;
+      font-size: 10.5px;
       font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-family: var(--mono);
+    }
+    .avg-line {
+      position: absolute;
+      left: 0; right: 0;
+      border-top: 2px dotted #60a5fa;
+      z-index: 11;
+      pointer-events: none;
+      transition: bottom 0.22s ease;
+    }
+    .avg-tag {
+      position: absolute;
+      left: 6px;
+      top: -20px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      color: #93c5fd;
+      font-size: 10px;
+      font-weight: 700;
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: 5px;
+      font-family: var(--mono);
     }
     .bar-col {
       flex: 1;
@@ -329,31 +594,48 @@
     }
     .bar-val {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 4px;
+      font-family: var(--mono);
     }
     .bar-fill {
       width: 100%;
-      border-radius: 6px 6px 0 0;
-      transition: height 0.25s ease, opacity 0.15s;
-      min-height: 3px;
+      border-radius: 7px 7px 0 0;
+      transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s;
+      min-height: 4px;
     }
-    .bar-fill.hit { background: linear-gradient(180deg, #10b981, #059669); }
-    .bar-fill.miss { background: linear-gradient(180deg, #ef4444, #b91c1c); opacity: 0.78; }
-    .bar-col:hover .bar-fill { filter: brightness(1.15); }
+    .bar-fill.hit {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+    }
+    .bar-fill.miss {
+      background: linear-gradient(180deg, #fb7185 0%, #be123c 100%);
+      opacity: 0.78;
+    }
+    .bar-col:hover .bar-fill { filter: brightness(1.18); }
     .bar-xlabel {
       position: absolute;
-      bottom: -36px;
+      bottom: -40px;
       font-size: 10.5px;
       color: var(--muted);
       text-align: center;
-      width: 58px;
+      width: 62px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.2;
+      line-height: 1.25;
+      font-weight: 500;
     }
-    .bar-xlabel span { display: block; font-size: 9.5px; opacity: 0.75; }
+    .bar-xlabel span {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+    }
 
     /* SLIDERS BAR */
     .sliders-bar {
@@ -362,17 +644,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 12.5px;
       color: var(--muted);
     }
-    .slider-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .slider-group { display: flex; align-items: center; gap: 10px; }
     input[type="range"] { accent-color: var(--green); cursor: pointer; }
     .toggle-label {
       display: inline-flex;
@@ -386,16 +664,17 @@
     /* TOOLTIP */
     #tooltip {
       position: fixed;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 11px;
+      background: rgba(10, 15, 28, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 12px;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.12s;
       z-index: 100;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.6);
+      min-width: 195px;
     }
 
     /* TABLES */
@@ -406,19 +685,19 @@
       font-size: 13px;
     }
     th, td {
-      padding: 10px 12px;
+      padding: 11px 12px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
     th {
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       color: var(--muted);
       font-weight: 700;
     }
     tbody tr.clickable { cursor: pointer; transition: background 0.12s; }
-    tbody tr.clickable:hover { background: var(--panel-2); }
+    tbody tr.clickable:hover { background: var(--panel-hover); }
 
     .pill {
       display: inline-block;
@@ -426,36 +705,40 @@
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
+      font-family: var(--mono);
     }
-    .pill.hit { background: var(--green-bg); color: var(--green); }
+    .pill.hit { background: var(--green-bg); color: var(--green-bright); }
     .pill.miss { background: var(--red-bg); color: var(--red); }
     .pill.neutral { background: var(--panel-2); color: var(--muted); }
 
     .streak { display: inline-flex; gap: 4px; align-items: center; }
-    .dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-    }
-    .dot.hit { background: var(--green); }
-    .dot.miss { background: var(--red); opacity: 0.7; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot.hit { background: var(--green); box-shadow: 0 0 6px rgba(16, 185, 129, 0.45); }
+    .dot.miss { background: var(--red); opacity: 0.65; }
 
-    /* MATCHUP BOX */
-    .matchup-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
+    /* MATCHUP CARD */
+    .matchup-card {
+      background: linear-gradient(135deg, rgba(16, 23, 38, 0.95), rgba(23, 32, 51, 0.85));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 14px;
+      padding: 14px 16px;
       margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
     .mini-bars {
       display: flex;
       align-items: flex-end;
-      gap: 4px;
+      gap: 5px;
       height: 54px;
-      margin-top: 8px;
+      min-width: 210px;
     }
     .mini-bar {
       flex: 1;
-      border-radius: 3px 3px 0 0;
+      border-radius: 4px 4px 0 0;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -463,25 +746,23 @@
       font-weight: 700;
       color: #fff;
       padding-bottom: 2px;
+      font-family: var(--mono);
     }
 
-    /* LOADING / ERROR */
-    .status-box {
-      text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
-    }
+    .status-box { text-align: center; padding: 48px 20px; color: var(--muted); }
     .btn-primary {
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 12px;
+      background: var(--blue); color: #fff; border: none;
+      padding: 9px 16px; border-radius: 9px; font-weight: 600;
+      cursor: pointer; margin-top: 12px;
     }
     .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .consistency-grid { grid-template-columns: repeat(2, 1fr); }
+      .search-wrap { order: 3; max-width: 100%; min-width: 100%; }
+      .header-controls { width: 100%; justify-content: space-between; }
+      .kpi-val { font-size: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -490,16 +771,25 @@
       <div class="brand">
         <div class="brand-logo">PE</div>
         <div>
-          <h1>PropEdge · Fútbol</h1>
+          <h1>PropEdge</h1>
+          <div class="brand-sub">
+            <span class="live-dot"></span>
+            <span id="updatedBadge">Cargando datos...</span>
+          </div>
         </div>
-        <span id="updatedBadge" class="updated-badge">Cargando datos...</span>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="globalSearch" class="search-input" type="text" placeholder="Buscar equipo en las 5 ligas..." autocomplete="off" />
+        <div id="searchResults" class="search-results hidden"></div>
       </div>
 
       <div class="header-controls">
         <select id="leagueSelect" aria-label="Seleccionar liga"></select>
         <div class="segmented">
-          <button id="btnViewScanner" class="active">Escáner de Liga</button>
-          <button id="btnViewTeam">Análisis de Equipo</button>
+          <button id="btnViewScanner" class="active">Escáner</button>
+          <button id="btnViewTeam">Equipo</button>
         </div>
       </div>
     </div>
@@ -524,7 +814,15 @@
         <div class="card">
           <div class="controls-row">
             <div class="field">
-              <label>Línea (Más de)</label>
+              <label>Apuesta</label>
+              <div class="segmented" id="scanSideSeg">
+                <button data-val="over" class="active-over">OVER +</button>
+                <button data-val="under">UNDER −</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Línea</label>
               <div class="stepper">
                 <button id="scanLineMinus">−</button>
                 <span id="scanLineVal">5.5</span>
@@ -545,7 +843,7 @@
               <div class="segmented" id="scanVenueSeg">
                 <button data-val="ALL" class="active">Todos</button>
                 <button data-val="H">Local</button>
-                <button data-val="A">Visitante</button>
+                <button data-val="A">Visita</button>
               </div>
             </div>
 
@@ -560,20 +858,22 @@
             </div>
 
             <div class="field">
-              <label>Ordenar por</label>
+              <label>Ordenar</label>
               <select id="scanSort">
                 <option value="hitRate">Hit Rate (%)</option>
-                <option value="weighted">Media Ponderada</option>
                 <option value="fairOdds">Mejor Cuota Justa</option>
+                <option value="weighted">Media Ponderada</option>
               </select>
             </div>
           </div>
         </div>
 
+        <div id="hotGrid" class="hot-grid"></div>
+
         <div class="card">
           <div class="chart-header">
             <div class="chart-title" id="scannerTitle">Ranking de la liga</div>
-            <span style="font-size:12px;color:var(--muted)">Hacé clic en un equipo para ver el gráfico completo</span>
+            <span style="font-size:12px;color:var(--muted)">Tocá un equipo para ver sus barras y cruce</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -584,7 +884,7 @@
                   <th>Hit Rate</th>
                   <th>Media Pond.</th>
                   <th>Cuota Justa</th>
-                  <th>Últimos partidos</th>
+                  <th>Racha reciente</th>
                 </tr>
               </thead>
               <tbody id="scannerBody"></tbody>
@@ -593,22 +893,30 @@
         </div>
       </section>
 
-      <!-- VISTA 2: ANALISIS DE EQUIPO Y CRUCE -->
+      <!-- VISTA 2: ANALISIS DE EQUIPO -->
       <section id="teamView" class="hidden">
         <div class="card">
           <div class="controls-row">
-            <div class="field" style="min-width:170px">
+            <div class="field" style="min-width:160px">
               <label>Equipo</label>
               <select id="teamSelect"></select>
             </div>
 
-            <div class="field" style="min-width:170px">
-              <label>Rival (para cruce)</label>
+            <div class="field" style="min-width:160px">
+              <label>Rival (cruce)</label>
               <select id="oppSelect"></select>
             </div>
 
             <div class="field">
-              <label>Línea (Más de)</label>
+              <label>Apuesta</label>
+              <div class="segmented" id="teamSideSeg">
+                <button data-val="over" class="active-over">OVER +</button>
+                <button data-val="under">UNDER −</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Línea</label>
               <div class="stepper">
                 <button id="teamLineMinus">−</button>
                 <span id="teamLineVal">5.5</span>
@@ -629,22 +937,16 @@
               <div class="segmented" id="teamVenueSeg">
                 <button data-val="ALL" class="active">Todos</button>
                 <button data-val="H">Local</button>
-                <button data-val="A">Visitante</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label>Muestra</label>
-              <div class="segmented" id="teamSampleSeg">
-                <button data-val="5">L5</button>
-                <button data-val="10" class="active">L10</button>
-                <button data-val="20">L20</button>
-                <button data-val="ALL">Temp</button>
+                <button data-val="A">Visita</button>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- TIRA DE CONSISTENCIA L5 / L10 / L20 / TEMP -->
+        <div id="consistencyGrid" class="consistency-grid"></div>
+
+        <!-- KPIs -->
         <div class="kpi-grid">
           <div class="kpi">
             <div class="kpi-label">Hit Rate (Muestra)</div>
@@ -653,7 +955,7 @@
           </div>
           <div class="kpi">
             <div class="kpi-label">Media Ponderada Reciente</div>
-            <div class="kpi-val" id="kpiAvg">—</div>
+            <div class="kpi-val text-blue" id="kpiAvg">—</div>
             <div class="kpi-sub" id="kpiAvgSub">—</div>
           </div>
           <div class="kpi">
@@ -661,7 +963,7 @@
             <div class="kpi-val text-amber" id="kpiFairOdds">—</div>
             <div class="kpi-sub" id="kpiFairSub">—</div>
           </div>
-          <div class="kpi">
+          <div class="kpi" id="evCard">
             <div class="kpi-label">Detector +EV y ¼ Kelly</div>
             <div class="ev-input-row">
               <span style="font-size:12px;color:var(--muted)">Cuota casa:</span>
@@ -672,12 +974,18 @@
           </div>
         </div>
 
-        <div id="matchupBox" class="matchup-box hidden"></div>
+        <div id="matchupBox" class="hidden"></div>
 
+        <!-- GRAFICO DE BARRAS -->
         <div class="card">
           <div class="chart-header">
             <div class="chart-title" id="chartTitle">Evolución partido a partido</div>
-            <div style="font-size:12px;color:var(--muted)">Verde: supera línea · Rojo: no supera</div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--green)"></span> Acierto</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--red)"></span> Fallo</span>
+              <span class="legend-item"><span class="legend-line-amber"></span> Línea</span>
+              <span class="legend-item"><span class="legend-line-blue"></span> Media μ</span>
+            </div>
           </div>
 
           <div class="chart-scroll">
@@ -688,7 +996,7 @@
 
           <div class="sliders-bar">
             <div class="slider-group">
-              <span>Peso tiempo reciente (ξ): <strong id="xiLabel" style="color:var(--text)">0.005</strong></span>
+              <span>Peso reciente (ξ): <strong id="xiLabel" class="mono" style="color:var(--text)">0.005</strong></span>
               <input type="range" id="xiSlider" min="0" max="0.015" step="0.001" value="0.005" />
             </div>
             <label class="toggle-label">
@@ -698,6 +1006,7 @@
           </div>
         </div>
 
+        <!-- HISTORIAL -->
         <div class="card">
           <div class="chart-title" style="margin-bottom:10px">Detalle de partidos</div>
           <div class="table-wrap">
@@ -724,23 +1033,34 @@
 
   <script>
     const MARKETS = [
-      { id: "corners", label: "Corners",        defaultLine: 5.5 },
-      { id: "shots",   label: "Remates",        defaultLine: 12.5 },
-      { id: "sot",     label: "Al arco",        defaultLine: 4.5 },
-      { id: "saves",   label: "Atajadas",       defaultLine: 2.5 },
-      { id: "cards",   label: "Tarjetas",       defaultLine: 1.5 },
+      { id: "corners", label: "Corners",  defaultLine: 5.5,
+        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V4"/><path d="M4 4h14l-3 5 3 5H4"/></svg>` },
+      { id: "shots",   label: "Remates",  defaultLine: 12.5,
+        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m12 3 2.5 5 5.5 1-4 4 1 5.5L12 16l-5 2.5 1-5.5-4-4 5.5-1Z"/></svg>` },
+      { id: "sot",     label: "Al arco",  defaultLine: 4.5,
+        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>` },
+      { id: "saves",   label: "Atajadas", defaultLine: 2.5,
+        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>` },
+      { id: "cards",   label: "Tarjetas", defaultLine: 1.5,
+        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>` },
+    ];
+
+    const AVATAR_COLORS = [
+      "#2563eb", "#059669", "#dc2626", "#7c3aed",
+      "#d97706", "#0891b2", "#db2777", "#4f46e5", "#0d9488"
     ];
 
     let rawData = null;
 
     const state = {
       league: null,
-      view: "scanner", // 'scanner' | 'team'
+      view: "scanner",
       market: "corners",
+      side: "over", // 'over' | 'under'
       lines: { corners: 5.5, shots: 12.5, sot: 4.5, saves: 2.5, cards: 1.5 },
-      direction: "for", // 'for' | 'against'
-      venue: "ALL",     // 'ALL' | 'H' | 'A'
-      sample: "10",     // '5' | '10' | '20' | 'ALL'
+      direction: "for",
+      venue: "ALL",
+      sample: "10",
       sortBy: "hitRate",
       team: null,
       opp: "NONE",
@@ -749,7 +1069,18 @@
       bookOdds: 1.85,
     };
 
-    // ================= MATH ENGINE =================
+    // ================= HELPERS =================
+    function teamAvatar(name) {
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      const color = AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+      const parts = name.replace(/[^a-zA-Z0-9 ]/g, "").trim().split(/\s+/);
+      const initials = parts.length >= 2
+        ? (parts[0][0] + parts[1][0]).toUpperCase()
+        : name.slice(0, 3).toUpperCase();
+      return `<span class="team-avatar" style="background:${color}">${initials}</span>`;
+    }
+
     function parseDays(dateStr) {
       return Math.floor(new Date(dateStr + "T00:00:00Z").getTime() / 86400000);
     }
@@ -758,6 +1089,15 @@
       return dir === "for" ? market : `${market}_against`;
     }
 
+    function checkHit(val, line, side) {
+      return side === "over" ? val > line : val < line;
+    }
+
+    function sideLabel(side) {
+      return side === "over" ? "Más de" : "Menos de";
+    }
+
+    // ================= MATH ENGINE =================
     function getLeagueMeta(leagueKey, market, dir, xi) {
       const teams = rawData.leagues[leagueKey].teams;
       const key = statKey(market, dir);
@@ -804,9 +1144,8 @@
       return den > 0 ? num / den : 0;
     }
 
-    // Exact Negative Binomial P(X > line) using recurrence (falls back to Poisson if alpha ~ 0)
-    function probOverNB(mu, alpha, line) {
-      if (mu <= 0) return 0.001;
+    function probSideNB(mu, alpha, line, side) {
+      if (mu <= 0) return side === "over" ? 0.005 : 0.995;
       const k = Math.floor(line);
       let cdf = 0;
 
@@ -827,7 +1166,9 @@
           cdf += pmf;
         }
       }
-      return Math.min(0.995, Math.max(0.005, 1 - cdf));
+      const pOver = 1 - cdf;
+      const raw = side === "over" ? pOver : cdf;
+      return Math.min(0.995, Math.max(0.005, raw));
     }
 
     function filterMatches(matches, venue, sample) {
@@ -841,7 +1182,7 @@
       const el = document.getElementById("marketTabs");
       el.innerHTML = MARKETS.map(m => `
         <button class="market-tab ${state.market === m.id ? "active" : ""}" data-market="${m.id}">
-          ${m.label}
+          ${m.icon} ${m.label}
         </button>
       `).join("");
 
@@ -853,9 +1194,14 @@
       });
     }
 
-    function syncSegmented(containerId, activeVal) {
+    function syncSegmented(containerId, activeVal, isSide = false) {
       document.querySelectorAll(`#${containerId} button`).forEach(b => {
-        b.classList.toggle("active", b.dataset.val === String(activeVal));
+        const match = b.dataset.val === String(activeVal);
+        if (isSide) {
+          b.className = match ? (activeVal === "over" ? "active-over" : "active-under") : "";
+        } else {
+          b.classList.toggle("active", match);
+        }
       });
     }
 
@@ -864,12 +1210,22 @@
       if (!state.team || !teams.includes(state.team)) state.team = teams[0];
       if (state.opp !== "NONE" && !teams.includes(state.opp)) state.opp = "NONE";
 
-      const teamSel = document.getElementById("teamSelect");
-      teamSel.innerHTML = teams.map(t => `<option value="${t}" ${t === state.team ? "selected" : ""}>${t}</option>`).join("");
+      document.getElementById("teamSelect").innerHTML =
+        teams.map(t => `<option value="${t}" ${t === state.team ? "selected" : ""}>${t}</option>`).join("");
 
-      const oppSel = document.getElementById("oppSelect");
-      oppSel.innerHTML = `<option value="NONE">Sin rival específico</option>` +
+      document.getElementById("oppSelect").innerHTML =
+        `<option value="NONE">Sin rival específico</option>` +
         teams.filter(t => t !== state.team).map(t => `<option value="${t}" ${t === state.opp ? "selected" : ""}>${t}</option>`).join("");
+    }
+
+    function openTeam(leagueKey, teamName) {
+      state.league = leagueKey;
+      document.getElementById("leagueSelect").value = leagueKey;
+      state.team = teamName;
+      state.opp = "NONE";
+      state.view = "team";
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderScanner() {
@@ -879,52 +1235,78 @@
       const meta = getLeagueMeta(state.league, state.market, state.direction, state.xi);
       const mLabel = MARKETS.find(m => m.id === state.market).label;
       const dirLabel = state.direction === "for" ? "a favor" : "concedidos";
+      const opSign = state.side === "over" ? ">" : "<";
 
       document.getElementById("scanLineVal").textContent = line.toFixed(1);
-      document.getElementById("scannerTitle").textContent = `${leagueObj.name} · ${mLabel} ${dirLabel} (> ${line.toFixed(1)})`;
+      document.getElementById("scannerTitle").textContent =
+        `${leagueObj.name} · ${mLabel} ${dirLabel} (${sideLabel(state.side)} ${line.toFixed(1)})`;
 
       const rows = Object.entries(leagueObj.teams).map(([name, allMatches]) => {
         const filtered = filterMatches(allMatches, state.venue, state.sample);
         const venuePool = state.venue === "ALL" ? allMatches : allMatches.filter(m => m.venue === state.venue);
-        const hits = filtered.filter(m => m[key] > line).length;
+        const hits = filtered.filter(m => checkHit(m[key], line, state.side)).length;
         const hitRate = filtered.length ? (hits / filtered.length) * 100 : 0;
         const wAvg = weightedAverage(venuePool.length ? venuePool : allMatches, key, meta.maxDay, state.xi);
-        const prob = probOverNB(wAvg, meta.alpha, line);
+        const prob = probSideNB(wAvg, meta.alpha, line, state.side);
         const fairOdds = 1 / prob;
         return { name, pj: filtered.length, hits, hitRate, wAvg, fairOdds, recent: filtered.slice(-8) };
       });
 
+      const avgCmp = (a, b) => state.side === "over" ? b.wAvg - a.wAvg : a.wAvg - b.wAvg;
       rows.sort((a, b) => {
-        if (state.sortBy === "weighted") return b.wAvg - a.wAvg;
+        if (state.sortBy === "weighted") return avgCmp(a, b);
         if (state.sortBy === "fairOdds") return a.fairOdds - b.fairOdds;
-        return b.hitRate - a.hitRate || b.wAvg - a.wAvg;
+        return b.hitRate - a.hitRate || avgCmp(a, b);
       });
 
+      // TOP 3 RACHAS CALIENTES
+      const top3 = rows.slice(0, 3);
+      const hotGrid = document.getElementById("hotGrid");
+      hotGrid.innerHTML = top3.map((r, i) => `
+        <div class="hot-card" data-team="${r.name}">
+          <div class="hot-top">
+            <span class="team-cell">${teamAvatar(r.name)} <strong>${r.name}</strong></span>
+            <span class="hot-tag">#${i + 1} Racha</span>
+          </div>
+          <div class="hot-metrics">
+            <div>
+              <span class="mono text-green" style="font-size:22px;font-weight:800">${r.hitRate.toFixed(0)}%</span>
+              <span style="font-size:11.5px;color:var(--muted)"> (${r.hits}/${r.pj} ${opSign} ${line.toFixed(1)})</span>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:10px;color:var(--muted);text-transform:uppercase">Cuota justa</div>
+              <div class="mono text-amber" style="font-size:15px;font-weight:800">${r.fairOdds.toFixed(2)}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      hotGrid.querySelectorAll(".hot-card").forEach(card => {
+        card.addEventListener("click", () => openTeam(state.league, card.dataset.team));
+      });
+
+      // TABLA PRINCIPAL
       const tbody = document.getElementById("scannerBody");
       tbody.innerHTML = rows.map(r => {
         const pillCls = r.hitRate >= 65 ? "hit" : (r.hitRate <= 40 ? "miss" : "neutral");
-        const dots = r.recent.map(m =>
-          `<span class="dot ${m[key] > line ? "hit" : "miss"}" title="${m.date} vs ${m.opp}: ${m[key]}"></span>`
-        ).join("");
+        const dots = r.recent.map(m => {
+          const ok = checkHit(m[key], line, state.side);
+          return `<span class="dot ${ok ? "hit" : "miss"}" title="${m.date} vs ${m.opp}: ${m[key]}"></span>`;
+        }).join("");
         return `
           <tr class="clickable" data-team="${r.name}">
-            <td><strong>${r.name}</strong></td>
-            <td>${r.pj}</td>
-            <td><span class="pill ${pillCls}">${r.hitRate.toFixed(0)}%</span> <span style="color:var(--muted);font-size:11.5px">(${r.hits}/${r.pj})</span></td>
-            <td><strong>${r.wAvg.toFixed(2)}</strong></td>
-            <td class="text-amber"><strong>${r.fairOdds.toFixed(2)}</strong></td>
+            <td><span class="team-cell">${teamAvatar(r.name)} <strong>${r.name}</strong></span></td>
+            <td class="mono">${r.pj}</td>
+            <td><span class="pill ${pillCls}">${r.hitRate.toFixed(0)}%</span> <span class="mono" style="color:var(--muted);font-size:11.5px">${r.hits}/${r.pj}</span></td>
+            <td class="mono"><strong>${r.wAvg.toFixed(2)}</strong></td>
+            <td class="mono text-amber"><strong>${r.fairOdds.toFixed(2)}</strong></td>
             <td><div class="streak">${dots}</div></td>
           </tr>
         `;
       }).join("");
 
       tbody.querySelectorAll("tr").forEach(tr => {
-        tr.addEventListener("click", () => {
-          state.team = tr.dataset.team;
-          state.opp = "NONE";
-          state.view = "team";
-          renderAll();
-        });
+        tr.addEventListener("click", () => openTeam(state.league, tr.dataset.team));
       });
     }
 
@@ -938,22 +1320,57 @@
       const meta = getLeagueMeta(state.league, state.market, state.direction, state.xi);
       const mLabel = MARKETS.find(m => m.id === state.market).label;
       const dirLabel = state.direction === "for" ? "a favor" : "concedidos";
+      const opSign = state.side === "over" ? ">" : "<";
 
       document.getElementById("teamLineVal").textContent = line.toFixed(1);
       document.getElementById("xiLabel").textContent = state.xi.toFixed(3);
       document.getElementById("thFor").textContent = `${mLabel} a favor`;
       document.getElementById("thAgainst").textContent = `${mLabel} en contra`;
 
-      const filtered = filterMatches(allMatches, state.venue, state.sample);
       const venuePool = state.venue === "ALL" ? allMatches : allMatches.filter(m => m.venue === state.venue);
       const modelPool = venuePool.length >= 3 ? venuePool : allMatches;
 
-      const hits = filtered.filter(m => m[key] > line).length;
+      // TIRA DE CONSISTENCIA L5 / L10 / L20 / TEMP
+      const windows = [
+        { id: "5",   label: "Últimos 5" },
+        { id: "10",  label: "Últimos 10" },
+        { id: "20",  label: "Últimos 20" },
+        { id: "ALL", label: "Temporada" },
+      ];
+      const consGrid = document.getElementById("consistencyGrid");
+      consGrid.innerHTML = windows.map(w => {
+        const sub = w.id === "ALL" ? venuePool : venuePool.slice(-Number(w.id));
+        const h = sub.filter(m => checkHit(m[key], line, state.side)).length;
+        const pct = sub.length ? (h / sub.length) * 100 : 0;
+        const color = pct >= 65 ? "var(--green)" : (pct <= 40 ? "var(--red)" : "var(--amber)");
+        return `
+          <div class="cons-card ${state.sample === w.id ? "active" : ""}" data-sample="${w.id}">
+            <div class="cons-head">
+              <span>${w.label}</span>
+              <span class="mono">${h}/${sub.length}</span>
+            </div>
+            <div class="cons-pct" style="color:${color}">${pct.toFixed(0)}%</div>
+            <div class="cons-bar-bg">
+              <div class="cons-bar-fill" style="width:${pct}%;background:${color}"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      consGrid.querySelectorAll(".cons-card").forEach(c => {
+        c.addEventListener("click", () => {
+          state.sample = c.dataset.sample;
+          renderAll();
+        });
+      });
+
+      const filtered = filterMatches(allMatches, state.venue, state.sample);
+      const hits = filtered.filter(m => checkHit(m[key], line, state.side)).length;
       const hitRate = filtered.length ? (hits / filtered.length) * 100 : 0;
       const simpleAvg = filtered.length ? filtered.reduce((s, m) => s + m[key], 0) / filtered.length : 0;
       const teamWeighted = weightedAverage(modelPool, key, meta.maxDay, state.xi);
 
-      // Opponent adjustment
+      // AJUSTE POR RIVAL
       let expectedMu = teamWeighted;
       let adjText = `Sin ajuste de rival · μ = ${teamWeighted.toFixed(2)}`;
       const matchupBox = document.getElementById("matchupBox");
@@ -971,66 +1388,74 @@
         }
 
         const oppRecent = oppPoolRaw.slice(-8);
-        const oppHits = oppRecent.filter(m => m[oppKey] > line).length;
+        const oppHits = oppRecent.filter(m => checkHit(m[oppKey], line, state.side)).length;
         const oppMax = Math.max(...oppRecent.map(m => m[oppKey]), line + 1, 5);
         const oppVenueLbl = oppVenueFilter === "A" ? "de Visitante" : (oppVenueFilter === "H" ? "de Local" : "en general");
         const oppDirLbl = state.direction === "for" ? "CONCEDE" : "GENERA";
 
-        matchupBox.classList.remove("hidden");
+        matchupBox.className = "matchup-card";
         matchupBox.innerHTML = `
-          <div class="card" style="margin-bottom:0">
-            <div class="kpi-label">Cruce: ${state.opp} (${oppVenueLbl})</div>
-            <div style="margin-top:4px;font-size:13.5px">
-              ${oppDirLbl} <strong>${oppWeighted.toFixed(2)}</strong> ${mLabel.toLowerCase()}/partido (media liga: ${meta.weightedMean.toFixed(2)}).
-              Superó ${line.toFixed(1)} en <strong>${oppHits}/${oppRecent.length}</strong> recientes.
+          <div>
+            <div class="kpi-label" style="margin-bottom:4px">Cruce del rival · ${oppVenueLbl}</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              ${teamAvatar(state.opp)} <strong>${state.opp}</strong>
             </div>
-            <div class="mini-bars">
-              ${oppRecent.map(m => {
-                const v = m[oppKey];
-                const h = Math.max(18, (v / oppMax) * 100);
-                const bg = v > line ? "var(--green)" : "rgba(239,68,68,0.65)";
-                return `<div class="mini-bar" style="height:${h}%;background:${bg}" title="${m.date} vs ${m.opp}: ${v}">${v}</div>`;
-              }).join("")}
+            <div style="font-size:13px;color:var(--muted)">
+              ${oppDirLbl} <strong class="mono" style="color:var(--text)">${oppWeighted.toFixed(2)}</strong> ${mLabel.toLowerCase()}/p
+              (media liga: <span class="mono">${meta.weightedMean.toFixed(2)}</span>).
+              Cumplió ${sideLabel(state.side)} ${line.toFixed(1)} en <strong class="mono" style="color:var(--text)">${oppHits}/${oppRecent.length}</strong> recientes.
             </div>
+          </div>
+          <div class="mini-bars">
+            ${oppRecent.map(m => {
+              const v = m[oppKey];
+              const h = Math.max(22, (v / oppMax) * 100);
+              const ok = checkHit(v, line, state.side);
+              const bg = ok ? "var(--green)" : "rgba(244, 63, 94, 0.65)";
+              return `<div class="mini-bar" style="height:${h}%;background:${bg}" title="${m.date} vs ${m.opp}: ${v}">${v}</div>`;
+            }).join("")}
           </div>
         `;
       } else {
-        matchupBox.classList.add("hidden");
+        matchupBox.className = "hidden";
       }
 
-      const prob = probOverNB(expectedMu, meta.alpha, line);
+      const prob = probSideNB(expectedMu, meta.alpha, line, state.side);
       const fairOdds = 1 / prob;
 
       // KPIs
       const hrEl = document.getElementById("kpiHitRate");
       hrEl.textContent = `${hitRate.toFixed(0)}%`;
       hrEl.className = `kpi-val ${hitRate >= 60 ? "text-green" : (hitRate <= 40 ? "text-red" : "")}`;
-      document.getElementById("kpiHitSub").textContent = `${hits} de ${filtered.length} partidos > ${line.toFixed(1)}`;
+      document.getElementById("kpiHitSub").textContent = `${hits} de ${filtered.length} partidos (${opSign} ${line.toFixed(1)})`;
 
       document.getElementById("kpiAvg").textContent = teamWeighted.toFixed(2);
       document.getElementById("kpiAvgSub").textContent = `Promedio simple muestra: ${simpleAvg.toFixed(2)}`;
 
       document.getElementById("kpiFairOdds").textContent = fairOdds.toFixed(2);
-      document.getElementById("kpiFairSub").textContent = `P(>${line.toFixed(1)}) = ${(prob * 100).toFixed(1)}% · ${adjText}`;
+      document.getElementById("kpiFairSub").textContent = `P(${opSign}${line.toFixed(1)}) = ${(prob * 100).toFixed(1)}% · ${adjText}`;
 
-      // EV & Kelly
+      // EV & KELLY
       const odds = Number(state.bookOdds) || 1.01;
       const ev = (prob * odds - 1) * 100;
       const evBadge = document.getElementById("evBadge");
       evBadge.textContent = `${ev >= 0 ? "+" : ""}${ev.toFixed(1)}% EV`;
       evBadge.className = `pill ${ev > 0 ? "hit" : "miss"}`;
+      document.getElementById("evCard").classList.toggle("ev-positive", ev > 0);
 
       const kellyFull = odds > 1 ? (prob * odds - 1) / (odds - 1) : 0;
       const qKelly = Math.max(0, kellyFull * 0.25) * 100;
       document.getElementById("kpiKellySub").textContent = ev > 0
-        ? `Valor positivo · Stake sugerido (¼ Kelly): ${qKelly.toFixed(2)}% de banca`
-        : `Sin valor matemático a cuota ${odds.toFixed(2)} (necesitás > ${fairOdds.toFixed(2)})`;
+        ? `Valor positivo · Stake ¼ Kelly: ${qKelly.toFixed(2)}% de banca`
+        : `Sin valor a ${odds.toFixed(2)} (necesitás > ${fairOdds.toFixed(2)})`;
 
-      // BAR CHART
-      document.getElementById("chartTitle").textContent = `${state.team} · ${mLabel} ${dirLabel} (Línea ${line.toFixed(1)})`;
+      // GRAFICO DE BARRAS
+      document.getElementById("chartTitle").innerHTML =
+        `${teamAvatar(state.team)} <span>${state.team} · ${mLabel} ${dirLabel} (${sideLabel(state.side)} ${line.toFixed(1)})</span>`;
+
       const plot = document.getElementById("chartPlot");
       const maxVal = filtered.length ? Math.max(...filtered.map(m => m[key])) : 5;
-      const yMax = Math.ceil(Math.max(maxVal, line + 1, 4) * 1.15);
+      const yMax = Math.ceil(Math.max(maxVal, line + 1, expectedMu + 1, 4) * 1.16);
 
       let gridHtml = "";
       const steps = 4;
@@ -1040,8 +1465,13 @@
         gridHtml += `<div class="grid-line" style="bottom:${pct}%"><span class="grid-label">${val}</span></div>`;
       }
 
-      const linePct = Math.min(98, (line / yMax) * 100);
-      const thresholdHtml = `
+      const linePct = Math.min(97, (line / yMax) * 100);
+      const avgPct = Math.min(97, (expectedMu / yMax) * 100);
+
+      const refLinesHtml = `
+        <div class="avg-line" style="bottom:${avgPct}%">
+          <span class="avg-tag">μ ${expectedMu.toFixed(1)}</span>
+        </div>
         <div class="threshold-line" style="bottom:${linePct}%">
           <span class="threshold-tag">Línea ${line.toFixed(1)}</span>
         </div>
@@ -1049,52 +1479,54 @@
 
       const barsHtml = filtered.map((m, idx) => {
         const v = m[key];
-        const isHit = v > line;
+        const isHit = checkHit(v, line, state.side);
         const hPct = Math.min(100, (v / yMax) * 100);
-        const vTag = m.venue === "H" ? "Local" : "Visita";
+        const vTag = m.venue === "H" ? "LOC" : "VIS";
         return `
           <div class="bar-col" data-idx="${idx}">
             <div class="bar-val ${isHit ? "text-green" : "text-red"}">${v}</div>
             <div class="bar-fill ${isHit ? "hit" : "miss"}" style="height:${hPct}%"></div>
-            <div class="bar-xlabel" title="${m.opp}">${m.opp}<span>${vTag}</span></div>
+            <div class="bar-xlabel" title="${m.opp}">${m.opp}<br/><span>${vTag}</span></div>
           </div>
         `;
       }).join("");
 
-      plot.innerHTML = gridHtml + thresholdHtml + barsHtml;
+      plot.innerHTML = gridHtml + refLinesHtml + barsHtml;
 
-      // Tooltip events
+      // TOOLTIP
       const tooltip = document.getElementById("tooltip");
       plot.querySelectorAll(".bar-col").forEach(col => {
         const m = filtered[Number(col.dataset.idx)];
         col.addEventListener("mousemove", e => {
           const v = m[key];
-          const isHit = v > line;
+          const isHit = checkHit(v, line, state.side);
           tooltip.innerHTML = `
-            <strong>${state.team} vs ${m.opp}</strong> (${m.venue === "H" ? "Local" : "Visitante"})<br/>
-            <span style="color:var(--muted)">${m.date}</span><br/>
-            ${mLabel} a favor: <strong>${m[state.market]}</strong> · En contra: <strong>${m[state.market + "_against"]}</strong><br/>
-            <span class="${isHit ? "text-green" : "text-red"}"><strong>${isHit ? "✓ Superó" : "✗ No superó"} ${line.toFixed(1)}</strong></span>
+            <strong>${state.team} vs ${m.opp}</strong> <span style="color:var(--muted)">(${m.venue === "H" ? "Local" : "Visita"})</span><br/>
+            <span class="mono" style="color:var(--muted);font-size:11px">${m.date}</span><br/>
+            <div style="margin-top:4px">${mLabel} a favor: <strong class="mono">${m[state.market]}</strong> · En contra: <strong class="mono">${m[state.market + "_against"]}</strong></div>
+            <div style="margin-top:4px" class="${isHit ? "text-green" : "text-red"}">
+              <strong>${isHit ? "✓ Acierto" : "✗ Fallo"} (${sideLabel(state.side)} ${line.toFixed(1)})</strong>
+            </div>
           `;
           tooltip.style.opacity = "1";
-          tooltip.style.left = Math.min(window.innerWidth - 230, e.clientX + 14) + "px";
-          tooltip.style.top = (e.clientY - 20) + "px";
+          tooltip.style.left = Math.min(window.innerWidth - 220, Math.max(10, e.clientX + 14)) + "px";
+          tooltip.style.top = Math.max(10, e.clientY - 24) + "px";
         });
         col.addEventListener("mouseleave", () => { tooltip.style.opacity = "0"; });
       });
 
-      // HISTORY TABLE (most recent first)
+      // HISTORIAL
       const histBody = document.getElementById("historyBody");
       histBody.innerHTML = [...filtered].reverse().map(m => {
-        const isHit = m[key] > line;
+        const ok = checkHit(m[key], line, state.side);
         return `
           <tr>
-            <td>${m.date}</td>
-            <td><strong>${m.opp}</strong></td>
+            <td class="mono" style="color:var(--muted)">${m.date}</td>
+            <td><span class="team-cell">${teamAvatar(m.opp)} <strong>${m.opp}</strong></span></td>
             <td>${m.venue === "H" ? "Local" : "Visitante"}</td>
-            <td><strong>${m[state.market]}</strong></td>
-            <td>${m[state.market + "_against"]}</td>
-            <td><span class="pill ${isHit ? "hit" : "miss"}">${isHit ? "OVER" : "UNDER"}</span></td>
+            <td class="mono"><strong>${m[state.market]}</strong></td>
+            <td class="mono">${m[state.market + "_against"]}</td>
+            <td><span class="pill ${ok ? "hit" : "miss"}">${ok ? "ACIERTO" : "FALLO"}</span></td>
           </tr>
         `;
       }).join("");
@@ -1110,18 +1542,19 @@
       document.getElementById("scannerView").classList.toggle("hidden", state.view !== "scanner");
       document.getElementById("teamView").classList.toggle("hidden", state.view !== "team");
 
+      syncSegmented("scanSideSeg", state.side, true);
+      syncSegmented("teamSideSeg", state.side, true);
       syncSegmented("scanDirSeg", state.direction);
       syncSegmented("teamDirSeg", state.direction);
       syncSegmented("scanVenueSeg", state.venue);
       syncSegmented("teamVenueSeg", state.venue);
       syncSegmented("scanSampleSeg", state.sample);
-      syncSegmented("teamSampleSeg", state.sample);
 
       if (state.view === "scanner") renderScanner();
       else renderTeamView();
     }
 
-    // ================= EVENTS & INIT =================
+    // ================= EVENTS & SEARCH =================
     function bindSegmented(id, prop) {
       document.querySelectorAll(`#${id} button`).forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1137,6 +1570,48 @@
       renderAll();
     }
 
+    function setupGlobalSearch() {
+      const input = document.getElementById("globalSearch");
+      const box = document.getElementById("searchResults");
+
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q || !rawData) { box.classList.add("hidden"); return; }
+
+        const matches = [];
+        for (const [lk, lObj] of Object.entries(rawData.leagues)) {
+          for (const tName of Object.keys(lObj.teams || {})) {
+            if (tName.toLowerCase().includes(q)) {
+              matches.push({ leagueKey: lk, leagueName: lObj.name, team: tName });
+            }
+          }
+        }
+
+        if (!matches.length) {
+          box.innerHTML = `<div class="search-item" style="color:var(--muted);cursor:default">Sin resultados para "${input.value}"</div>`;
+        } else {
+          box.innerHTML = matches.slice(0, 8).map(m => `
+            <div class="search-item" data-league="${m.leagueKey}" data-team="${m.team}">
+              <span class="team-cell">${teamAvatar(m.team)} <strong>${m.team}</strong></span>
+              <span class="search-league">${m.leagueName}</span>
+            </div>
+          `).join("");
+          box.querySelectorAll(".search-item[data-team]").forEach(el => {
+            el.addEventListener("click", () => {
+              input.value = "";
+              box.classList.add("hidden");
+              openTeam(el.dataset.league, el.dataset.team);
+            });
+          });
+        }
+        box.classList.remove("hidden");
+      });
+
+      document.addEventListener("click", e => {
+        if (!e.target.closest(".search-wrap")) box.classList.add("hidden");
+      });
+    }
+
     function bindEvents() {
       document.getElementById("btnViewScanner").addEventListener("click", () => { state.view = "scanner"; renderAll(); });
       document.getElementById("btnViewTeam").addEventListener("click", () => { state.view = "team"; renderAll(); });
@@ -1147,17 +1622,18 @@
         renderAll();
       });
 
+      bindSegmented("scanSideSeg", "side");
+      bindSegmented("teamSideSeg", "side");
       bindSegmented("scanDirSeg", "direction");
       bindSegmented("teamDirSeg", "direction");
       bindSegmented("scanVenueSeg", "venue");
       bindSegmented("teamVenueSeg", "venue");
       bindSegmented("scanSampleSeg", "sample");
-      bindSegmented("teamSampleSeg", "sample");
 
-      document.getElementById("scanLineMinus").addEventListener("click", () => adjustLine(-0.5));
-      document.getElementById("scanLinePlus").addEventListener("click", () => adjustLine(0.5));
-      document.getElementById("teamLineMinus").addEventListener("click", () => adjustLine(-0.5));
-      document.getElementById("teamLinePlus").addEventListener("click", () => adjustLine(0.5));
+      document.getElementById("scanLineMinus").addEventListener("click", () => adjustLine(-1));
+      document.getElementById("scanLinePlus").addEventListener("click", () => adjustLine(1));
+      document.getElementById("teamLineMinus").addEventListener("click", () => adjustLine(-1));
+      document.getElementById("teamLinePlus").addEventListener("click", () => adjustLine(1));
 
       document.getElementById("scanSort").addEventListener("change", e => { state.sortBy = e.target.value; renderScanner(); });
       document.getElementById("teamSelect").addEventListener("change", e => { state.team = e.target.value; state.opp = "NONE"; renderTeamView(); });
@@ -1165,6 +1641,8 @@
       document.getElementById("xiSlider").addEventListener("input", e => { state.xi = Number(e.target.value); renderTeamView(); });
       document.getElementById("useOppAdj").addEventListener("change", e => { state.useOppAdj = e.target.checked; renderTeamView(); });
       document.getElementById("bookOdds").addEventListener("input", e => { state.bookOdds = Number(e.target.value); renderTeamView(); });
+
+      setupGlobalSearch();
     }
 
     function bootWithData(data) {
@@ -1196,7 +1674,7 @@
         document.getElementById("updatedBadge").textContent = "Modo manual";
         document.getElementById("statusBox").innerHTML = `
           <p>No se pudo leer <strong>datos.json</strong> automáticamente (${err.message}).</p>
-          <p style="margin-top:6px;font-size:12.5px">Si lo estás abriendo desde tu compu (sin GitHub Pages), podés cargarlo manualmente acá:</p>
+          <p style="margin-top:6px;font-size:12.5px">Si lo abrís local sin GitHub Pages, cargalo manualmente acá:</p>
           <input type="file" id="manualJson" accept=".json" style="display:none" />
           <button class="btn-primary" onclick="document.getElementById('manualJson').click()">Cargar datos.json</button>
         `;
