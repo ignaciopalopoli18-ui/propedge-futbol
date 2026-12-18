@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PropEdge · Analytics</title>
+  <title>PropEdge · Analytics & Predicciones</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -28,6 +28,7 @@
       --amber-bg: rgba(245, 158, 11, 0.15);
       --blue: #3b82f6;
       --blue-bg: rgba(59, 130, 246, 0.15);
+      --purple: #8b5cf6;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
@@ -42,63 +43,44 @@
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
-
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
     /* HEADER */
     header {
-      background: rgba(10, 15, 28, 0.88);
+      background: rgba(10, 15, 28, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 60;
+      position: sticky; top: 0; z-index: 60;
     }
     .header-inner {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1260px; margin: 0 auto; padding: 10px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand-group { display: flex; align-items: center; gap: 14px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 34px; height: 34px;
-      border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, #10b981, #3b82f6);
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 14px; color: #051118;
+      display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #051118;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
     }
     .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; }
     .brand-sub { font-size: 10.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
-    .live-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 8px var(--green); display: inline-block;
-    }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); display: inline-block; }
 
     /* GLOBAL SEARCH */
-    .search-wrap { position: relative; flex: 1; min-width: 190px; max-width: 310px; }
-    .search-icon {
-      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
-      color: var(--muted); pointer-events: none;
-    }
+    .search-wrap { position: relative; flex: 1; min-width: 185px; max-width: 290px; }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
     .search-input {
       width: 100%; background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 9px; color: var(--text); padding: 7px 10px 7px 32px;
-      font-size: 13px; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+      border-radius: 9px; color: var(--text); padding: 7px 10px 7px 32px; font-size: 13px; outline: none;
     }
     .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
     .search-results {
       position: absolute; top: calc(100% + 6px); left: 0; right: 0;
-      background: #121b2e; border: 1px solid var(--border-strong);
-      border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.65);
-      max-height: 290px; overflow-y: auto; z-index: 80;
+      background: #121b2e; border: 1px solid var(--border-strong); border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.65); max-height: 290px; overflow-y: auto; z-index: 80;
     }
     .search-item {
       padding: 9px 12px; display: flex; align-items: center; justify-content: space-between;
@@ -123,46 +105,32 @@
     .segmented button {
       background: transparent; border: none; color: var(--muted);
       padding: 5px 11px; font-size: 12px; font-weight: 600;
-      border-radius: 6px; cursor: pointer; transition: all 0.15s; font-family: inherit;
-      white-space: nowrap;
+      border-radius: 6px; cursor: pointer; transition: all 0.15s; font-family: inherit; white-space: nowrap;
     }
     .segmented button:hover { color: var(--text); }
     .segmented button.active { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35); }
+    .segmented button.active-pred { background: linear-gradient(135deg, #10b981, #059669); color: #04130e; font-weight: 700; }
     .segmented button.active-over { background: var(--green); color: #04130e; font-weight: 700; }
-    .segmented button.active-under { background: #8b5cf6; color: #fff; font-weight: 700; }
+    .segmented button.active-under { background: var(--purple); color: #fff; font-weight: 700; }
 
-    /* LEAGUE REGION STRIP (EUROPA | LATAM) */
-    .league-bar {
-      background: rgba(12, 18, 32, 0.92);
-      border-bottom: 1px solid var(--border);
-    }
+    /* LEAGUE REGION STRIP */
+    .league-bar { background: rgba(12, 18, 32, 0.92); border-bottom: 1px solid var(--border); }
     .league-inner {
       max-width: 1260px; margin: 0 auto; padding: 8px 16px;
-      display: flex; align-items: center; gap: 14px;
-      overflow-x: auto; scrollbar-width: none;
+      display: flex; align-items: center; gap: 14px; overflow-x: auto; scrollbar-width: none;
     }
     .league-inner::-webkit-scrollbar { display: none; }
     .region-group { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .region-label {
-      font-size: 10px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.7px; color: var(--muted); margin-right: 2px;
-    }
+    .region-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-right: 2px; }
     .region-divider { width: 1px; height: 20px; background: var(--border-strong); flex-shrink: 0; }
     .league-pill {
       background: rgba(23, 32, 51, 0.75); border: 1px solid var(--border);
       color: var(--muted); padding: 5px 11px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
-      transition: all 0.15s; font-family: inherit;
+      font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.15s; font-family: inherit;
     }
     .league-pill:hover { color: var(--text); border-color: var(--border-strong); }
-    .league-pill.active {
-      background: var(--blue-bg); border-color: rgba(59, 130, 246, 0.6);
-      color: #93c5fd; font-weight: 700;
-    }
-    .league-pill.latam.active {
-      background: var(--green-bg); border-color: rgba(16, 185, 129, 0.55);
-      color: var(--green-bright);
-    }
+    .league-pill.active { background: var(--blue-bg); border-color: rgba(59, 130, 246, 0.6); color: #93c5fd; font-weight: 700; }
+    .league-pill.latam.active { background: var(--green-bg); border-color: rgba(16, 185, 129, 0.55); color: var(--green-bright); }
 
     /* MARKET TABS */
     .market-bar { background: rgba(16, 23, 38, 0.78); border-bottom: 1px solid var(--border); }
@@ -173,151 +141,174 @@
     .market-inner::-webkit-scrollbar { display: none; }
     .market-tab {
       background: transparent; border: none; border-bottom: 2px solid transparent;
-      color: var(--muted); padding: 11px 14px; font-size: 13px; font-weight: 600;
+      color: var(--muted); padding: 11px 13px; font-size: 13px; font-weight: 600;
       cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center;
-      gap: 7px; transition: all 0.15s; font-family: inherit;
+      gap: 6px; transition: all 0.15s; font-family: inherit;
     }
     .market-tab:hover { color: var(--text); }
     .market-tab.active { color: var(--green-bright); border-bottom-color: var(--green); }
 
     /* MAIN */
     main { max-width: 1260px; margin: 0 auto; padding: 18px 16px 56px; }
-
     .note-banner {
       background: var(--blue-bg); border: 1px solid rgba(59, 130, 246, 0.3);
-      color: #bfdbfe; border-radius: 10px; padding: 9px 14px;
-      font-size: 12.5px; margin-bottom: 14px; display: none;
+      color: #bfdbfe; border-radius: 10px; padding: 9px 14px; font-size: 12.5px; margin-bottom: 14px; display: none;
     }
-
     .card {
       background: rgba(16, 23, 38, 0.88); border: 1px solid var(--border);
       border-radius: 14px; padding: 16px; margin-bottom: 16px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
     }
 
-    /* UPCOMING FIXTURES STRIP */
-    .fixtures-section { margin-bottom: 16px; }
-    .fixtures-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 8px; padding: 0 2px;
+    /* TEAM LOGO / AVATAR */
+    .team-cell { display: inline-flex; align-items: center; gap: 8px; }
+    .team-logo-img { width: 24px; height: 24px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4)); }
+    .team-logo-img.sm { width: 18px; height: 18px; }
+    .team-logo-img.lg { width: 38px; height: 38px; }
+    .team-avatar {
+      width: 24px; height: 24px; border-radius: 7px; display: inline-grid; place-items: center;
+      font-size: 9.5px; font-weight: 800; color: #fff; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.16);
     }
-    .fixtures-title {
-      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.6px; color: var(--muted);
-    }
-    .fixtures-strip {
-      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
-      scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
-    }
-    .fixture-card {
-      min-width: 215px; background: rgba(16, 23, 38, 0.92);
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; cursor: pointer; flex-shrink: 0;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .fixture-card:hover {
-      transform: translateY(-2px); border-color: rgba(59, 130, 246, 0.55);
-      background: var(--panel-2);
-    }
-    .fixture-date { font-size: 10.5px; color: var(--muted); margin-bottom: 7px; font-family: var(--mono); }
-    .fixture-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; font-size: 12.5px; font-weight: 600; padding: 2px 0;
-    }
-    .fixture-row-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
-    .fixture-row-left span.tname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
-    .fixture-rank { font-size: 10px; color: var(--muted); font-family: var(--mono); }
+    .team-avatar.sm { width: 18px; height: 18px; font-size: 8px; border-radius: 5px; }
+    .team-avatar.lg { width: 38px; height: 38px; font-size: 13px; border-radius: 10px; }
 
     /* CONTROLS */
     .controls-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label {
-      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px;
-      color: var(--muted); font-weight: 700;
+    .field label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
+    .swap-btn, .ghost-btn {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+      height: 34px; padding: 0 11px; border-radius: 9px; cursor: pointer;
+      font-size: 12.5px; font-weight: 600; transition: all 0.15s; font-family: inherit;
     }
-    .swap-btn {
-      background: var(--panel-2); border: 1px solid var(--border);
-      color: var(--text); height: 34px; padding: 0 10px; border-radius: 9px;
-      cursor: pointer; font-size: 14px; font-weight: 700; transition: all 0.15s;
+    .swap-btn:hover, .ghost-btn:hover { background: var(--panel-hover); border-color: var(--blue); }
+    .btn-primary {
+      background: var(--blue); color: #fff; border: none; height: 34px; padding: 0 14px;
+      border-radius: 9px; font-weight: 700; font-size: 12.5px; cursor: pointer; font-family: inherit;
     }
-    .swap-btn:hover { background: var(--panel-hover); border-color: var(--blue); }
+    .btn-primary:hover { filter: brightness(1.1); }
 
     .stepper {
       display: inline-flex; align-items: center; background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--border); border-radius: 9px; overflow: hidden;
     }
-    .stepper button {
-      background: transparent; border: none; color: var(--text);
-      width: 32px; height: 32px; font-size: 16px; font-weight: 700; cursor: pointer;
-    }
+    .stepper button { background: transparent; border: none; color: var(--text); width: 32px; height: 32px; font-size: 16px; font-weight: 700; cursor: pointer; }
     .stepper button:hover { background: rgba(255,255,255,0.08); }
-    .stepper span {
-      min-width: 50px; text-align: center; font-weight: 800; font-size: 14px;
-      color: var(--amber); font-family: var(--mono);
-    }
+    .stepper span { min-width: 50px; text-align: center; font-weight: 800; font-size: 14px; color: var(--amber); font-family: var(--mono); }
 
-    /* TEAM LOGO / AVATAR */
-    .team-cell { display: inline-flex; align-items: center; gap: 8px; }
-    .team-logo-img {
-      width: 24px; height: 24px; object-fit: contain; flex-shrink: 0;
-      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4));
+    /* ========= PREDICTIONS VIEW ========= */
+    .pred-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 11px; margin-bottom: 16px;
     }
-    .team-logo-img.sm { width: 18px; height: 18px; }
-    .team-avatar {
-      width: 24px; height: 24px; border-radius: 7px; display: inline-grid; place-items: center;
-      font-size: 9.5px; font-weight: 800; color: #fff; flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.16);
+    .pred-fixture-card {
+      background: rgba(16, 23, 38, 0.92); border: 1px solid var(--border);
+      border-radius: 13px; padding: 12px 14px; cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s, background 0.14s;
     }
-    .team-avatar.sm { width: 18px; height: 18px; font-size: 8px; border-radius: 5px; }
+    .pred-fixture-card:hover { transform: translateY(-2px); border-color: rgba(59, 130, 246, 0.55); background: var(--panel-2); }
+    .pred-fixture-card.selected {
+      border-color: var(--green); background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+    .pfx-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-bottom: 8px; font-family: var(--mono); }
+    .pfx-team-row { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; font-size: 13px; font-weight: 600; }
+    .pfx-elo { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+    .pfx-bar { display: flex; height: 5px; border-radius: 999px; overflow: hidden; margin: 9px 0 7px; background: var(--panel-2); }
+    .pfx-bar .b1 { background: var(--green); }
+    .pfx-bar .bx { background: #64748b; }
+    .pfx-bar .b2 { background: var(--blue); }
+    .pfx-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-family: var(--mono); }
 
-    /* HOT STREAKS */
-    .hot-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 12px; margin-bottom: 16px;
+    /* MATCH DETAIL HEADER */
+    .match-hero {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+      padding: 18px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(16, 23, 38, 0.96), rgba(23, 32, 51, 0.85));
+      border: 1px solid var(--border-strong); margin-bottom: 16px;
     }
+    .hero-side { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+    .hero-name { font-size: 16px; font-weight: 800; }
+    .hero-meta { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+    .hero-center { text-align: center; }
+    .hero-xg { font-size: 26px; font-weight: 800; font-family: var(--mono); letter-spacing: -0.5px; }
+    .hero-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* 1X2 & GOALS ROW */
+    .prob-1x2-bar { display: flex; height: 11px; border-radius: 999px; overflow: hidden; margin: 10px 0 12px; gap: 2px; }
+    .prob-1x2-bar div { height: 100%; }
+    .goals-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+    .g-pill {
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; text-align: center;
+    }
+    .g-pill-lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .g-pill-val { font-size: 19px; font-weight: 800; font-family: var(--mono); margin: 2px 0; }
+    .g-pill-sub { font-size: 11px; color: var(--amber); font-family: var(--mono); }
+
+    /* COMPARATIVE PROJECTION ROWS */
+    .proj-row {
+      padding: 12px; border-radius: 11px; border: 1px solid var(--border);
+      margin-bottom: 9px; cursor: pointer; transition: all 0.14s; background: rgba(15, 23, 42, 0.55);
+    }
+    .proj-row:hover { background: var(--panel-2); border-color: var(--border-strong); }
+    .proj-row.active { border-color: var(--green); background: rgba(16, 185, 129, 0.08); }
+    .proj-row-top { display: grid; grid-template-columns: 78px 1fr 78px; align-items: center; gap: 10px; margin-bottom: 7px; }
+    .proj-val-l { font-size: 17px; font-weight: 800; font-family: var(--mono); color: var(--green-bright); }
+    .proj-val-r { font-size: 17px; font-weight: 800; font-family: var(--mono); color: #60a5fa; text-align: right; }
+    .proj-mid { text-align: center; }
+    .proj-stat-name { font-size: 13px; font-weight: 700; }
+    .proj-total-badge {
+      display: inline-block; margin-left: 6px; font-size: 11.5px; font-family: var(--mono);
+      background: var(--amber-bg); color: var(--amber); padding: 1px 7px; border-radius: 999px; font-weight: 800;
+    }
+    .proj-range { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+    .dual-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; background: var(--panel-2); gap: 2px; }
+    .dual-bar-l { background: linear-gradient(90deg, #059669, #34d399); }
+    .dual-bar-r { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+
+    /* LINES EXPLORER & EV */
+    .lines-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .line-box { background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .line-box-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+    .line-item {
+      display: grid; grid-template-columns: 58px 1fr 68px 68px; align-items: center; gap: 6px;
+      padding: 6px 6px; border-radius: 7px; font-size: 12px; font-family: var(--mono);
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .line-item:hover { background: var(--panel-2); }
+    .line-item.picked { background: var(--blue-bg); border-color: rgba(59, 130, 246, 0.5); }
+
+    /* BACKTEST STRIP */
+    .bt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; }
+    .bt-chip { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+    .bt-lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .bt-val { font-size: 15px; font-weight: 800; font-family: var(--mono); margin-top: 2px; }
+
+    /* HOT STREAKS & CONSISTENCY & KPIS & CHARTS (EXISTING V3) */
+    .hot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .hot-card {
       background: linear-gradient(145deg, rgba(16, 23, 38, 0.95), rgba(23, 32, 51, 0.88));
-      border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 14px;
-      padding: 14px 16px; cursor: pointer;
-      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 14px; padding: 14px 16px; cursor: pointer;
+      transition: transform 0.16s, border-color 0.16s;
     }
-    .hot-card:hover {
-      transform: translateY(-2px); border-color: rgba(16, 185, 129, 0.55);
-      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.12);
-    }
+    .hot-card:hover { transform: translateY(-2px); border-color: rgba(16, 185, 129, 0.55); }
     .hot-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .hot-tag {
-      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
-      color: var(--green-bright); background: var(--green-bg); padding: 2px 8px; border-radius: 999px;
-    }
+    .hot-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--green-bright); background: var(--green-bg); padding: 2px 8px; border-radius: 999px; }
     .hot-metrics { display: flex; align-items: baseline; justify-content: space-between; margin-top: 8px; }
 
-    /* CONSISTENCY STRIP */
     .consistency-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
-    .cons-card {
-      background: rgba(16, 23, 38, 0.85); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px 13px; cursor: pointer; transition: all 0.15s;
-    }
+    .cons-card { background: rgba(16, 23, 38, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; cursor: pointer; }
     .cons-card:hover { background: var(--panel-2); }
-    .cons-card.active {
-      border-color: var(--blue); background: rgba(59, 130, 246, 0.1);
-      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
-    }
+    .cons-card.active { border-color: var(--blue); background: rgba(59, 130, 246, 0.1); }
     .cons-head { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 700; }
     .cons-pct { font-size: 20px; font-weight: 800; margin: 4px 0 6px; font-family: var(--mono); }
     .cons-bar-bg { height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.15); overflow: hidden; }
-    .cons-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .cons-bar-fill { height: 100%; border-radius: 999px; }
 
-    /* KPI GRID */
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .kpi {
-      background: rgba(16, 23, 38, 0.88); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px; transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .kpi.ev-positive {
-      border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 0 24px rgba(16, 185, 129, 0.14);
-      background: linear-gradient(150deg, rgba(16, 185, 129, 0.09), rgba(16, 23, 38, 0.94));
-    }
+    .kpi { background: rgba(16, 23, 38, 0.88); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .kpi.ev-positive { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 0 24px rgba(16, 185, 129, 0.14); background: linear-gradient(150deg, rgba(16, 185, 129, 0.09), rgba(16, 23, 38, 0.94)); }
     .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
     .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0 3px; letter-spacing: -0.5px; font-family: var(--mono); }
     .kpi-sub { font-size: 12px; color: var(--muted); }
@@ -325,11 +316,9 @@
     .text-red { color: var(--red); }
     .text-amber { color: var(--amber); }
     .text-blue { color: #60a5fa; }
-
-    .ev-input-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .ev-input-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
     .ev-input-row input { width: 78px; padding: 5px 8px; font-weight: 700; font-family: var(--mono); }
 
-    /* BAR CHART */
     .chart-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
     .chart-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 9px; }
     .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--muted); }
@@ -346,69 +335,31 @@
       display: flex; align-items: flex-end; justify-content: space-around; gap: 6px; padding: 0 8px;
     }
     .grid-line { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(148, 163, 184, 0.12); pointer-events: none; }
-    .grid-label {
-      position: absolute; left: -32px; transform: translateY(-50%);
-      font-size: 10.5px; color: var(--muted); width: 26px; text-align: right; font-family: var(--mono);
-    }
-    .threshold-line {
-      position: absolute; left: 0; right: 0; border-top: 2px dashed var(--amber);
-      z-index: 12; pointer-events: none; transition: bottom 0.22s ease;
-    }
-    .threshold-tag {
-      position: absolute; right: 6px; top: -21px; background: var(--amber); color: #070b14;
-      font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 5px; font-family: var(--mono);
-    }
-    .avg-line {
-      position: absolute; left: 0; right: 0; border-top: 2px dotted #60a5fa;
-      z-index: 11; pointer-events: none; transition: bottom 0.22s ease;
-    }
-    .avg-tag {
-      position: absolute; left: 6px; top: -20px; background: rgba(59, 130, 246, 0.22);
-      border: 1px solid rgba(96, 165, 250, 0.5); color: #93c5fd;
-      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; font-family: var(--mono);
-    }
-    .bar-col {
-      flex: 1; max-width: 56px; min-width: 32px; height: 100%;
-      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-      position: relative; cursor: pointer;
-    }
+    .grid-label { position: absolute; left: -32px; transform: translateY(-50%); font-size: 10.5px; color: var(--muted); width: 26px; text-align: right; font-family: var(--mono); }
+    .threshold-line { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--amber); z-index: 12; pointer-events: none; }
+    .threshold-tag { position: absolute; right: 6px; top: -21px; background: var(--amber); color: #070b14; font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 5px; font-family: var(--mono); }
+    .avg-line { position: absolute; left: 0; right: 0; border-top: 2px dotted #60a5fa; z-index: 11; pointer-events: none; }
+    .avg-tag { position: absolute; left: 6px; top: -20px; background: rgba(59, 130, 246, 0.22); border: 1px solid rgba(96, 165, 250, 0.5); color: #93c5fd; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; font-family: var(--mono); }
+    .bar-col { flex: 1; max-width: 56px; min-width: 32px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; cursor: pointer; }
     .bar-val { font-size: 12px; font-weight: 800; margin-bottom: 4px; font-family: var(--mono); }
-    .bar-fill {
-      width: 100%; border-radius: 7px 7px 0 0;
-      transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s; min-height: 4px;
-    }
+    .bar-fill { width: 100%; border-radius: 7px 7px 0 0; min-height: 4px; }
     .bar-fill.hit { background: linear-gradient(180deg, #34d399 0%, #059669 100%); box-shadow: 0 0 14px rgba(16, 185, 129, 0.22); }
     .bar-fill.miss { background: linear-gradient(180deg, #fb7185 0%, #be123c 100%); opacity: 0.78; }
-    .bar-col:hover .bar-fill { filter: brightness(1.18); }
-    .bar-xlabel {
-      position: absolute; bottom: -58px; font-size: 10px; color: var(--muted);
-      text-align: center; width: 58px; display: flex; flex-direction: column; align-items: center; gap: 2px;
-    }
+    .bar-xlabel { position: absolute; bottom: -58px; font-size: 10px; color: var(--muted); text-align: center; width: 58px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .bar-opp-txt { max-width: 56px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-    .bar-vtag {
-      font-size: 8.5px; font-weight: 700; padding: 0 4px; border-radius: 3px;
-      background: rgba(148, 163, 184, 0.13); color: #cbd5e1;
-    }
+    .bar-vtag { font-size: 8.5px; font-weight: 700; padding: 0 4px; border-radius: 3px; background: rgba(148, 163, 184, 0.13); color: #cbd5e1; }
 
-    /* SLIDERS BAR */
-    .sliders-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 16px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
-      font-size: 12.5px; color: var(--muted);
-    }
+    .sliders-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
     .slider-group { display: flex; align-items: center; gap: 10px; }
     input[type="range"] { accent-color: var(--green); cursor: pointer; }
     .toggle-label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; color: var(--text); font-weight: 500; }
 
-    /* TOOLTIP */
     #tooltip {
       position: fixed; background: rgba(10, 15, 28, 0.97); border: 1px solid var(--border-strong);
       border-radius: 10px; padding: 10px 12px; font-size: 12px; pointer-events: none;
-      opacity: 0; transition: opacity 0.12s; z-index: 100;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.65); min-width: 205px;
+      opacity: 0; transition: opacity 0.12s; z-index: 100; box-shadow: 0 14px 32px rgba(0,0,0,0.65); min-width: 205px;
     }
 
-    /* TABLES */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
@@ -416,20 +367,17 @@
     tbody tr.clickable { cursor: pointer; transition: background 0.12s; }
     tbody tr.clickable:hover { background: var(--panel-hover); }
 
-    .pill {
-      display: inline-block; padding: 2px 8px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 700; font-family: var(--mono);
-    }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; font-family: var(--mono); }
     .pill.hit { background: var(--green-bg); color: var(--green-bright); }
     .pill.miss { background: var(--red-bg); color: var(--red); }
     .pill.neutral { background: var(--panel-2); color: var(--muted); }
+    .pill.amber { background: var(--amber-bg); color: var(--amber); }
 
     .streak { display: inline-flex; gap: 4px; align-items: center; }
     .dot { width: 9px; height: 9px; border-radius: 50%; }
     .dot.hit { background: var(--green); box-shadow: 0 0 6px rgba(16, 185, 129, 0.45); }
     .dot.miss { background: var(--red); opacity: 0.65; }
 
-    /* MATCHUP CARD */
     .matchup-card {
       background: linear-gradient(135deg, rgba(16, 23, 38, 0.95), rgba(23, 32, 51, 0.85));
       border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 14px;
@@ -437,34 +385,23 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
     }
     .mini-bars { display: flex; align-items: flex-end; gap: 5px; height: 54px; min-width: 210px; }
-    .mini-bar {
-      flex: 1; border-radius: 4px 4px 0 0; display: flex; align-items: flex-end; justify-content: center;
-      font-size: 10px; font-weight: 700; color: #fff; padding-bottom: 2px; font-family: var(--mono);
-    }
+    .mini-bar { flex: 1; border-radius: 4px 4px 0 0; display: flex; align-items: flex-end; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; padding-bottom: 2px; font-family: var(--mono); }
 
-    /* NBA PLACEHOLDER */
     .nba-card {
       text-align: center; padding: 56px 24px;
       background: linear-gradient(155deg, rgba(16, 23, 38, 0.95), rgba(30, 41, 59, 0.75));
       border: 1px dashed rgba(245, 158, 11, 0.4); border-radius: 16px;
     }
-    .nba-badge {
-      display: inline-block; background: var(--amber-bg); color: var(--amber);
-      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
-    }
+    .nba-badge { display: inline-block; background: var(--amber-bg); color: var(--amber); font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
 
     .status-box { text-align: center; padding: 48px 20px; color: var(--muted); }
-    .btn-primary {
-      background: var(--blue); color: #fff; border: none; padding: 9px 16px;
-      border-radius: 9px; font-weight: 600; cursor: pointer; margin-top: 12px;
-    }
     .hidden { display: none !important; }
 
     @media (max-width: 680px) {
       .consistency-grid { grid-template-columns: repeat(2, 1fr); }
       .search-wrap { order: 3; max-width: 100%; min-width: 100%; }
       .header-controls { width: 100%; justify-content: space-between; }
+      .match-hero { grid-template-columns: 1fr; gap: 10px; }
       .kpi-val { font-size: 22px; }
     }
   </style>
@@ -497,9 +434,10 @@
       </div>
 
       <div class="header-controls" id="futbolViewSwitch">
-        <div class="segmented">
-          <button id="btnViewScanner" class="active">Escáner</button>
-          <button id="btnViewTeam">Equipo</button>
+        <div class="segmented" id="mainViewSeg">
+          <button data-val="predictions" class="active-pred">Predicciones</button>
+          <button data-val="scanner">Escáner</button>
+          <button data-val="team">Equipo</button>
         </div>
       </div>
     </div>
@@ -509,44 +447,80 @@
     <nav class="league-bar">
       <div class="league-inner" id="leagueBar"></div>
     </nav>
-    <nav class="market-bar">
+    <nav class="market-bar" id="marketBarWrap">
       <div class="market-inner" id="marketTabs"></div>
     </nav>
   </div>
 
   <main>
-    <!-- SECCION NBA (LISTA PARA BLOQUE 2) -->
+    <!-- NBA PLACEHOLDER -->
     <section id="nbaSection" class="hidden">
       <div class="nba-card">
-        <div class="nba-badge">Bloque 2 · Próximamente</div>
+        <div class="nba-badge">Próximo Módulo</div>
         <h2 style="font-size:22px;margin-bottom:8px">Módulo NBA por Jugadores</h2>
         <p style="color:var(--muted);max-width:520px;margin:0 auto;font-size:14px">
-          Acá vamos a conectar <strong>datos_nba.json</strong> con barras verdes/rojas de <strong>Puntos, Rebotes, Asistencias, Triples y PRA</strong>, filtro de minutos jugados, defensa rival y distribución Normal para cuota justa.
+          Acá vamos a conectar <strong>datos_nba.json</strong> con barras verdes/rojas de <strong>Puntos, Rebotes, Asistencias, Triples y PRA</strong>, filtro de minutos jugados y proyección por jugador.
         </p>
       </div>
     </section>
 
-    <!-- SECCION FUTBOL -->
+    <!-- FUTBOL -->
     <section id="futbolSection">
-      <div id="statusBox" class="card status-box">
-        Cargando <strong>datos.json</strong>...
-      </div>
+      <div id="statusBox" class="card status-box">Cargando <strong>datos.json</strong>...</div>
 
       <div id="appContent" class="hidden">
-        <div id="savesNote" class="note-banner">
-          <strong>Atajadas:</strong> en Europa se estiman como <em>Remates al arco recibidos − Goles recibidos</em> (~95% de precisión); en Latam vienen directo de planilla ESPN.
-        </div>
-
-        <!-- PROXIMA FECHA CLICKEABLE -->
-        <div id="fixturesSection" class="fixtures-section hidden">
-          <div class="fixtures-head">
-            <span class="fixtures-title">Próxima fecha · tocá un partido para analizar el cruce</span>
+        <!-- ================= VISTA 0: PREDICCIONES MULTI-CAPA ================= -->
+        <div id="predictionsView">
+          <!-- SIMULADOR DE CUALQUIER CRUCE -->
+          <div class="card">
+            <div class="chart-header" style="margin-bottom:10px">
+              <div class="chart-title">Motor Predictivo · Elo + Ridge GLM + Cópula Monte Carlo (10k)</div>
+              <span class="pill amber" id="modelBadge">Multi-Capa V4</span>
+            </div>
+            <div class="controls-row">
+              <div class="field" style="min-width:155px">
+                <label>Local</label>
+                <select id="simHomeSel"></select>
+              </div>
+              <div class="field" style="min-width:155px">
+                <label>Visitante</label>
+                <select id="simAwaySel"></select>
+              </div>
+              <div class="field" id="simRefField" style="min-width:170px">
+                <label>Árbitro (ajusta Tarjetas)</label>
+                <select id="simRefSel"></select>
+              </div>
+              <div class="field">
+                <label>&nbsp;</label>
+                <button id="btnRunCustomSim" class="btn-primary">Simular cruce</button>
+              </div>
+            </div>
           </div>
-          <div id="fixturesStrip" class="fixtures-strip"></div>
+
+          <!-- PROXIMOS PARTIDOS DE LA LIGA -->
+          <div id="predFixturesWrap" class="hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:0 2px">
+              <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted)">
+                Próxima fecha proyectada · tocá un partido para ver todas las líneas
+              </span>
+            </div>
+            <div id="predFixturesGrid" class="pred-grid"></div>
+          </div>
+
+          <!-- FICHA PREDICTIVA DEL PARTIDO SELECCIONADO -->
+          <div id="predDetailWrap"></div>
+
+          <!-- RADAR DE ARBITROS + BACKTEST -->
+          <div id="refRadarCard" class="card hidden"></div>
+          <div id="backtestCard" class="card hidden"></div>
         </div>
 
-        <!-- VISTA 1: ESCANER -->
-        <div id="scannerView">
+        <!-- ================= VISTA 1: ESCANER ================= -->
+        <div id="scannerView" class="hidden">
+          <div id="savesNoteScan" class="note-banner">
+            <strong>Atajadas:</strong> en Europa se estiman como <em>Remates al arco recibidos − Goles recibidos</em> (~95% de precisión); en Latam vienen directo de planilla ESPN.
+          </div>
+
           <div class="card">
             <div class="controls-row">
               <div class="field">
@@ -556,7 +530,6 @@
                   <button data-val="under">UNDER −</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Línea</label>
                 <div class="stepper">
@@ -565,7 +538,6 @@
                   <button id="scanLinePlus">+</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Enfoque</label>
                 <div class="segmented" id="scanDirSeg">
@@ -574,7 +546,6 @@
                   <button data-val="total">Total partido</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Localía</label>
                 <div class="segmented" id="scanVenueSeg">
@@ -583,7 +554,6 @@
                   <button data-val="A">Visita</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Rival</label>
                 <div class="segmented" id="scanTierSeg">
@@ -593,7 +563,6 @@
                   <button data-val="bot">Fondo</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Muestra</label>
                 <div class="segmented" id="scanSampleSeg">
@@ -603,7 +572,6 @@
                   <button data-val="ALL">Temp</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Ordenar</label>
                 <select id="scanSort">
@@ -628,6 +596,7 @@
                   <tr>
                     <th>Equipo</th>
                     <th>Pos</th>
+                    <th>Elo</th>
                     <th>PJ</th>
                     <th>Hit Rate</th>
                     <th>Media Pond.</th>
@@ -641,25 +610,26 @@
           </div>
         </div>
 
-        <!-- VISTA 2: EQUIPO Y CRUCE -->
+        <!-- ================= VISTA 2: EQUIPO Y BARRAS ================= -->
         <div id="teamView" class="hidden">
+          <div id="savesNoteTeam" class="note-banner">
+            <strong>Atajadas:</strong> en Europa se estiman como <em>Remates al arco recibidos − Goles recibidos</em> (~95% de precisión); en Latam vienen directo de planilla ESPN.
+          </div>
+
           <div class="card">
             <div class="controls-row">
               <div class="field" style="min-width:155px">
                 <label>Equipo</label>
                 <select id="teamSelect"></select>
               </div>
-
               <div class="field">
                 <label>&nbsp;</label>
                 <button id="swapBtn" class="swap-btn" title="Invertir Equipo y Rival">⇄</button>
               </div>
-
               <div class="field" style="min-width:155px">
                 <label>Rival (cruce)</label>
                 <select id="oppSelect"></select>
               </div>
-
               <div class="field">
                 <label>Apuesta</label>
                 <div class="segmented" id="teamSideSeg">
@@ -667,7 +637,6 @@
                   <button data-val="under">UNDER −</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Línea</label>
                 <div class="stepper">
@@ -676,7 +645,6 @@
                   <button id="teamLinePlus">+</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Enfoque</label>
                 <div class="segmented" id="teamDirSeg">
@@ -685,7 +653,6 @@
                   <button data-val="total">Total partido</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Localía</label>
                 <div class="segmented" id="teamVenueSeg">
@@ -694,7 +661,6 @@
                   <button data-val="A">Visita</button>
                 </div>
               </div>
-
               <div class="field">
                 <label>Rival</label>
                 <div class="segmented" id="teamTierSeg">
@@ -748,13 +714,11 @@
                 <span class="legend-item"><span class="legend-line-blue"></span> Media μ</span>
               </div>
             </div>
-
             <div class="chart-scroll">
               <div class="chart-wrap">
                 <div class="chart-plot" id="chartPlot"></div>
               </div>
             </div>
-
             <div class="sliders-bar">
               <div class="slider-group">
                 <span>Peso reciente (ξ): <strong id="xiLabel" class="mono" style="color:var(--text)">0.005</strong></span>
@@ -777,8 +741,8 @@
                     <th>Rival</th>
                     <th>Res.</th>
                     <th>Cond.</th>
-                    <th id="thFor">A favor</th>
-                    <th id="thAgainst">En contra</th>
+                    <th id="thFor">Favor</th>
+                    <th id="thAgainst">Contra</th>
                     <th id="thTotal">Total</th>
                     <th>Estado</th>
                   </tr>
@@ -795,37 +759,37 @@
   <div id="tooltip"></div>
 
   <script>
-    const MARKETS = [
-      { id: "corners", label: "Corners",
-        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V4"/><path d="M4 4h14l-3 5 3 5H4"/></svg>` },
-      { id: "shots", label: "Remates",
-        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m12 3 2.5 5 5.5 1-4 4 1 5.5L12 16l-5 2.5 1-5.5-4-4 5.5-1Z"/></svg>` },
-      { id: "sot", label: "Al arco",
-        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>` },
-      { id: "saves", label: "Atajadas",
-        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>` },
-      { id: "cards", label: "Tarjetas",
-        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>` },
+    const ALL_MARKETS = [
+      { id: "corners",  label: "Corners",
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V4"/><path d="M4 4h14l-3 5 3 5H4"/></svg>` },
+      { id: "shots",    label: "Remates",
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m12 3 2.5 5 5.5 1-4 4 1 5.5L12 16l-5 2.5 1-5.5-4-4 5.5-1Z"/></svg>` },
+      { id: "sot",      label: "Al arco",
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>` },
+      { id: "saves",    label: "Atajadas",
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>` },
+      { id: "cards",    label: "Tarjetas",
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/></svg>` },
+      { id: "fouls",    label: "Faltas",
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>` },
+      { id: "offsides", label: "Offsides", latamOnly: true,
+        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>` },
     ];
 
-    const AVATAR_COLORS = [
-      "#2563eb", "#059669", "#dc2626", "#7c3aed",
-      "#d97706", "#0891b2", "#db2777", "#4f46e5", "#0d9488"
-    ];
-
+    const AVATAR_COLORS = ["#2563eb","#059669","#dc2626","#7c3aed","#d97706","#0891b2","#db2777","#4f46e5","#0d9488"];
     let rawData = null;
 
     const state = {
       sport: "futbol",
       league: null,
-      view: "scanner",
+      view: "predictions", // 'predictions' | 'scanner' | 'team'
       market: "corners",
       side: "over",
-      direction: "for", // 'for' | 'against' | 'total'
-      linesTeam:  { corners: 5.5, shots: 12.5, sot: 4.5, saves: 2.5, cards: 1.5 },
-      linesTotal: { corners: 9.5, shots: 23.5, sot: 8.5, saves: 5.5, cards: 3.5 },
+      direction: "for",
+      linesTeam:  { corners: 5.5, shots: 12.5, sot: 4.5, saves: 2.5, cards: 1.5, fouls: 11.5, offsides: 1.5 },
+      linesTotal: { corners: 9.5, shots: 23.5, sot: 8.5, saves: 5.5, cards: 3.5, fouls: 22.5, offsides: 3.5 },
       venue: "ALL",
-      oppTier: "ALL", // 'ALL' | 'top' | 'mid' | 'bot'
+      oppTier: "ALL",
       sample: "10",
       sortBy: "hitRate",
       team: null,
@@ -833,446 +797,804 @@
       xi: 0.005,
       useOppAdj: true,
       bookOdds: 1.85,
+      // Predictions state
+      selectedPredIdx: 0,
+      customPred: null,
+      selectedPredStat: "corners",
+      predEvSide: "over",
+      predEvTarget: "total", // 'home' | 'away' | 'total'
+      predEvLine: null,
+      predBookOdds: 1.85,
     };
 
     // ================= HELPERS =================
-    function getCurrentLine() {
-      return state.direction === "total"
-        ? state.linesTotal[state.market]
-        : state.linesTeam[state.market];
+    function activeMarkets() {
+      const lg = rawData?.leagues?.[state.league];
+      return ALL_MARKETS.filter(m => !m.latamOnly || lg?.has_offsides);
     }
+    function marketLabel(id) { return (ALL_MARKETS.find(m => m.id === id) || { label: id }).label; }
+    function getCurrentLine() { return state.direction === "total" ? state.linesTotal[state.market] : state.linesTeam[state.market]; }
+    function setCurrentLine(val) { if (state.direction === "total") state.linesTotal[state.market] = val; else state.linesTeam[state.market] = val; }
 
-    function setCurrentLine(val) {
-      if (state.direction === "total") state.linesTotal[state.market] = val;
-      else state.linesTeam[state.market] = val;
-    }
-
-    function initialsBadge(name, small = false) {
+    function initialsBadge(name, size = "") {
       let hash = 0;
       for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
       const color = AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
       const parts = name.replace(/[^a-zA-Z0-9 ]/g, "").trim().split(/\s+/);
       const ini = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : name.slice(0, 3).toUpperCase();
-      return `<span class="team-avatar ${small ? "sm" : ""}" style="background:${color}">${ini}</span>`;
+      return `<span class="team-avatar ${size}" style="background:${color}">${ini}</span>`;
     }
-
-    function teamBadge(name, leagueKey = state.league, small = false) {
+    function teamBadge(name, leagueKey = state.league, size = "") {
       const logo = rawData?.leagues?.[leagueKey]?.logos?.[name];
-      if (!logo) return initialsBadge(name, small);
-      const cls = small ? "team-logo-img sm" : "team-logo-img";
-      const safeName = name.replace(/"/g, "&quot;");
-      return `<img class="${cls}" src="${logo}" alt="${safeName}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'" /><span style="display:none">${initialsBadge(name, small)}</span>`;
+      if (!logo) return initialsBadge(name, size);
+      const safe = name.replace(/"/g, "&quot;");
+      return `<img class="team-logo-img ${size}" src="${logo}" alt="${safe}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'" /><span style="display:none">${initialsBadge(name, size)}</span>`;
     }
 
-    function parseDays(dateStr) {
-      return Math.floor(new Date(dateStr + "T00:00:00Z").getTime() / 86400000);
-    }
-
+    function parseDays(d) { return Math.floor(new Date(d + "T00:00:00Z").getTime() / 86400000); }
     function matchVal(m, market, dir) {
       if (dir === "for") return m[market] ?? 0;
       if (dir === "against") return m[`${market}_against`] ?? 0;
       return (m[market] ?? 0) + (m[`${market}_against`] ?? 0);
     }
-
-    function checkHit(val, line, side) {
-      return side === "over" ? val > line : val < line;
-    }
-
+    function checkHit(val, line, side) { return side === "over" ? val > line : val < line; }
     function sideLabel(side) { return side === "over" ? "Más de" : "Menos de"; }
-    function dirLabelText(dir) {
-      if (dir === "for") return "a favor";
-      if (dir === "against") return "concedidos";
-      return "totales del partido";
-    }
-
+    function dirLabelText(dir) { return dir === "for" ? "a favor" : (dir === "against" ? "concedidos" : "totales del partido"); }
+    function fairOddsStr(p) { return (p > 0.004 && p < 0.999) ? (1 / p).toFixed(2) : "—"; }
     function formatFixtureDate(iso) {
-      if (!iso) return "";
+      if (!iso) return "Simulación manual";
       const d = new Date(iso + (iso.endsWith("Z") ? "" : "Z"));
       if (isNaN(d)) return iso;
       return d.toLocaleDateString("es-AR", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
 
-    // ================= MATH ENGINE =================
+    // ================= JS SIMULATION ENGINE (FOR CUSTOM MATCHUPS & REFEREE SWITCH) =================
+    function stdNormalCDF(x) {
+      // Abramowitz & Stegun 7.1.26 approximation
+      const sign = x < 0 ? -1 : 1;
+      const a = Math.abs(x) / Math.SQRT2;
+      const t = 1 / (1 + 0.3275911 * a);
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
+      return 0.5 * (1 + sign * y);
+    }
+    function nbCdfArray(mu, alpha, maxK) {
+      const cdf = new Float64Array(maxK + 1);
+      if (mu <= 1e-4) { cdf.fill(1); return cdf; }
+      let pmf, acc;
+      if (alpha < 1e-4) {
+        pmf = Math.exp(-mu); acc = pmf; cdf[0] = acc;
+        for (let k = 1; k <= maxK; k++) { pmf *= mu / k; acc += pmf; cdf[k] = acc; }
+      } else {
+        const r = 1 / alpha;
+        const p = r / (r + mu);
+        pmf = Math.exp(r * Math.log(p)); acc = pmf; cdf[0] = acc;
+        for (let k = 1; k <= maxK; k++) { pmf *= ((r + k - 1) / k) * (1 - p); acc += pmf; cdf[k] = acc; }
+      }
+      cdf[maxK] = 1.0;
+      return cdf;
+    }
+    function searchCdf(cdf, u) {
+      let lo = 0, hi = cdf.length - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (cdf[mid] < u) lo = mid + 1; else hi = mid; }
+      return lo;
+    }
+    function extractLinesJS(arr, mu) {
+      const base = Math.max(1, Math.round(mu));
+      const set = new Set([-2, -1, 0, 1, 2, 3].map(d => Math.max(0.5, base + d - 0.5)));
+      return [...set].sort((a, b) => a - b).map(ln => {
+        let hits = 0;
+        for (let i = 0; i < arr.length; i++) if (arr[i] > ln) hits++;
+        return [ln, Number((hits / arr.length).toFixed(4))];
+      });
+    }
+    function dixonColesJS(muH, muA, rhoDC) {
+      const maxG = 9;
+      const fact = [1, 1, 2, 6, 24, 120, 720, 5040, 40320];
+      const pH = Array.from({ length: maxG }, (_, i) => Math.exp(-muH) * (muH ** i) / fact[i]);
+      const pA = Array.from({ length: maxG }, (_, i) => Math.exp(-muA) * (muA ** i) / fact[i]);
+      const mat = Array.from({ length: maxG }, (_, i) => Array.from({ length: maxG }, (_, j) => pH[i] * pA[j]));
+      mat[0][0] *= Math.max(0.05, 1 - muH * muA * rhoDC);
+      mat[0][1] *= Math.max(0.05, 1 + muH * rhoDC);
+      mat[1][0] *= Math.max(0.05, 1 + muA * rhoDC);
+      mat[1][1] *= Math.max(0.05, 1 - rhoDC);
+      let sum = 0;
+      for (let i = 0; i < maxG; i++) for (let j = 0; j < maxG; j++) sum += mat[i][j];
+      let p1 = 0, px = 0, p2 = 0, pO25 = 0, pBtts = 0;
+      const scores = [];
+      for (let i = 0; i < maxG; i++) {
+        for (let j = 0; j < maxG; j++) {
+          const pr = mat[i][j] / sum;
+          if (i > j) p1 += pr; else if (i === j) px += pr; else p2 += pr;
+          if (i + j >= 3) pO25 += pr;
+          if (i >= 1 && j >= 1) pBtts += pr;
+          scores.push([`${i}-${j}`, pr]);
+        }
+      }
+      scores.sort((a, b) => b[1] - a[1]);
+      return {
+        mu_h: Number(muH.toFixed(2)), mu_a: Number(muA.toFixed(2)), mu_t: Number((muH + muA).toFixed(2)),
+        p1: Number(p1.toFixed(4)), px: Number(px.toFixed(4)), p2: Number(p2.toFixed(4)),
+        p_o25: Number(pO25.toFixed(4)), p_btts: Number(pBtts.toFixed(4)),
+        top_scores: scores.slice(0, 3).map(([s, p]) => [s, Number(p.toFixed(4))]),
+      };
+    }
+    function simulateMatchJS(leagueObj, home, away, ref = "", date = "") {
+      const models = leagueObj.model || {};
+      const elos = leagueObj.elo || {};
+      const eh = elos[home] ?? 1500, ea = elos[away] ?? 1500;
+      const ediff = (eh - ea) / 400;
+      const pred = { date, home, away, ref, elo_h: Math.round(eh), elo_a: Math.round(ea), stats: {}, isCustom: !date };
+
+      const calcMu = (mod, useRef) => {
+        const rb = useRef && ref ? (mod.ref_bias?.[ref] ?? 0) : 0;
+        const etaH = mod.beta0 + mod.home_adv + mod.elo_slope * ediff + (mod.atk?.[home] ?? 0) + (mod.def?.[away] ?? 0) + rb;
+        const etaA = mod.beta0 - mod.elo_slope * ediff + (mod.atk?.[away] ?? 0) + (mod.def?.[home] ?? 0) + rb;
+        return [Math.exp(Math.max(-4, Math.min(4.5, etaH))), Math.exp(Math.max(-4, Math.min(4.5, etaA)))];
+      };
+
+      if (models.goals) {
+        const [mgh, mga] = calcMu(models.goals, false);
+        pred.goals = dixonColesJS(mgh, mga, models.goals.rho_dc ?? 0);
+      }
+
+      const N = 4000;
+      let simSotH = null, simSotA = null;
+      const statsList = ["corners", "shots", "sot", "cards", "fouls"];
+      if (leagueObj.has_offsides) statsList.push("offsides");
+
+      for (const st of statsList) {
+        const mod = models[st];
+        if (!mod) continue;
+        const [muH, muA] = calcMu(mod, st === "cards");
+        const maxK = Math.max(40, Math.round(Math.max(muH, muA) * 4 + 25));
+        const cdfH = nbCdfArray(muH, mod.alpha, maxK);
+        const cdfA = nbCdfArray(muA, mod.alpha, maxK);
+        const rho = mod.rho ?? 0;
+        const sRho = Math.sqrt(Math.max(0, 1 - rho * rho));
+        const sh = new Int32Array(N), sa = new Int32Array(N), stot = new Int32Array(N);
+
+        for (let i = 0; i < N; i++) {
+          const u1 = Math.max(1e-7, Math.random()), u2 = Math.random();
+          const mag = Math.sqrt(-2 * Math.log(u1));
+          const z1 = mag * Math.cos(2 * Math.PI * u2);
+          const z2 = mag * Math.sin(2 * Math.PI * u2);
+          const za = rho * z1 + sRho * z2;
+          const vh = searchCdf(cdfH, stdNormalCDF(z1));
+          const va = searchCdf(cdfA, stdNormalCDF(za));
+          sh[i] = vh; sa[i] = va; stot[i] = vh + va;
+        }
+        const sortedT = Int32Array.from(stot).sort();
+        pred.stats[st] = {
+          mu_h: Number(muH.toFixed(2)), mu_a: Number(muA.toFixed(2)), mu_t: Number((muH + muA).toFixed(2)),
+          rho: Number(rho.toFixed(3)),
+          p10_t: sortedT[Math.floor(N * 0.1)], p90_t: sortedT[Math.floor(N * 0.9)],
+          lines_h: extractLinesJS(sh, muH), lines_a: extractLinesJS(sa, muA), lines_t: extractLinesJS(stot, muH + muA),
+        };
+        if (st === "sot") { simSotH = sh; simSotA = sa; }
+      }
+
+      if (simSotH && simSotA) {
+        const pH = leagueObj.save_rates?.[home] ?? leagueObj.league_save_rate ?? 0.68;
+        const pA = leagueObj.save_rates?.[away] ?? leagueObj.league_save_rate ?? 0.68;
+        const svH = new Int32Array(N), svA = new Int32Array(N), svT = new Int32Array(N);
+        let sumH = 0, sumA = 0;
+        for (let i = 0; i < N; i++) {
+          let hCnt = 0, aCnt = 0;
+          for (let k = 0; k < simSotA[i]; k++) if (Math.random() < pH) hCnt++;
+          for (let k = 0; k < simSotH[i]; k++) if (Math.random() < pA) aCnt++;
+          svH[i] = hCnt; svA[i] = aCnt; svT[i] = hCnt + aCnt;
+          sumH += hCnt; sumA += aCnt;
+        }
+        const muH = sumH / N, muA = sumA / N;
+        const sortedT = Int32Array.from(svT).sort();
+        pred.stats.saves = {
+          mu_h: Number(muH.toFixed(2)), mu_a: Number(muA.toFixed(2)), mu_t: Number((muH + muA).toFixed(2)),
+          rho: 0, p10_t: sortedT[Math.floor(N * 0.1)], p90_t: sortedT[Math.floor(N * 0.9)],
+          lines_h: extractLinesJS(svH, muH), lines_a: extractLinesJS(svA, muA), lines_t: extractLinesJS(svT, muH + muA),
+        };
+      }
+      return pred;
+    }
+
+    // ================= MATH ENGINE (HISTORICAL SCANNER/TEAM) =================
     function getLeagueMeta(leagueKey, market, dir, xi) {
       const teams = rawData.leagues[leagueKey].teams;
       const allVals = [];
       let maxDay = 0;
-
-      for (const matches of Object.values(teams)) {
-        for (const m of matches) {
-          const d = parseDays(m.date);
-          if (d > maxDay) maxDay = d;
-        }
-      }
-
-      let wSum = 0, wTotal = 0;
-      let wForSum = 0, wForTotal = 0;
-      for (const matches of Object.values(teams)) {
-        for (const m of matches) {
+      for (const ms of Object.values(teams)) for (const m of ms) { const d = parseDays(m.date); if (d > maxDay) maxDay = d; }
+      let wSum = 0, wTot = 0, wForS = 0, wForT = 0;
+      for (const ms of Object.values(teams)) {
+        for (const m of ms) {
           const v = matchVal(m, market, dir);
           const w = Math.exp(-xi * (maxDay - parseDays(m.date)));
-          wSum += v * w;
-          wTotal += w;
-          allVals.push(v);
-
-          wForSum += (m[market] ?? 0) * w;
-          wForTotal += w;
+          wSum += v * w; wTot += w; allVals.push(v);
+          wForS += (m[market] ?? 0) * w; wForT += w;
         }
       }
-
       const mean = allVals.length ? allVals.reduce((a, b) => a + b, 0) / allVals.length : 1;
-      const variance = allVals.length > 1
-        ? allVals.reduce((a, b) => a + (b - mean) ** 2, 0) / (allVals.length - 1)
-        : mean;
+      const variance = allVals.length > 1 ? allVals.reduce((a, b) => a + (b - mean) ** 2, 0) / (allVals.length - 1) : mean;
       const alpha = mean > 0 ? Math.max(0, (variance - mean) / (mean * mean)) : 0;
-      const weightedMean = wTotal > 0 ? wSum / wTotal : mean;
-      const weightedForMean = wForTotal > 0 ? wForSum / wForTotal : mean;
-
-      return { maxDay, mean, weightedMean, weightedForMean, alpha };
+      return { maxDay, mean, weightedMean: wTot ? wSum / wTot : mean, weightedForMean: wForT ? wForS / wForT : mean, alpha };
     }
-
     function weightedAvg(matches, market, dir, maxDay, xi) {
       if (!matches.length) return 0;
       let num = 0, den = 0;
-      for (const m of matches) {
-        const w = Math.exp(-xi * (maxDay - parseDays(m.date)));
-        num += matchVal(m, market, dir) * w;
-        den += w;
-      }
-      return den > 0 ? num / den : 0;
+      for (const m of matches) { const w = Math.exp(-xi * (maxDay - parseDays(m.date))); num += matchVal(m, market, dir) * w; den += w; }
+      return den ? num / den : 0;
     }
-
     function probSideNB(mu, alpha, line, side) {
       if (mu <= 0) return side === "over" ? 0.005 : 0.995;
       const k = Math.floor(line);
       let cdf = 0;
-
       if (alpha < 0.0005) {
-        let pmf = Math.exp(-mu);
-        cdf = pmf;
-        for (let m = 1; m <= k; m++) { pmf = pmf * (mu / m); cdf += pmf; }
+        let pmf = Math.exp(-mu); cdf = pmf;
+        for (let m = 1; m <= k; m++) { pmf *= mu / m; cdf += pmf; }
       } else {
-        const r = 1 / alpha;
-        const p = r / (r + mu);
-        let pmf = Math.exp(r * Math.log(p));
-        cdf = pmf;
-        for (let m = 1; m <= k; m++) { pmf = pmf * ((r + m - 1) / m) * (1 - p); cdf += pmf; }
+        const r = 1 / alpha, p = r / (r + mu);
+        let pmf = Math.exp(r * Math.log(p)); cdf = pmf;
+        for (let m = 1; m <= k; m++) { pmf *= ((r + m - 1) / m) * (1 - p); cdf += pmf; }
       }
-      const raw = side === "over" ? (1 - cdf) : cdf;
-      return Math.min(0.995, Math.max(0.005, raw));
+      return Math.min(0.995, Math.max(0.005, side === "over" ? 1 - cdf : cdf));
     }
-
     function filterMatches(matches, leagueObj, venue, oppTier, sample) {
       let arr = venue === "ALL" ? matches : matches.filter(m => m.venue === venue);
-      if (oppTier !== "ALL" && leagueObj.tiers) {
-        arr = arr.filter(m => leagueObj.tiers[m.opp] === oppTier);
-      }
+      if (oppTier !== "ALL" && leagueObj.tiers) arr = arr.filter(m => leagueObj.tiers[m.opp] === oppTier);
       if (sample !== "ALL") arr = arr.slice(-Number(sample));
       return arr;
     }
 
-    // ================= RENDERING =================
+    // ================= RENDER: NAVIGATION =================
     function renderLeagueBar() {
       const el = document.getElementById("leagueBar");
-      const europaKeys = [], latamKeys = [];
+      const eu = [], la = [];
       for (const [k, obj] of Object.entries(rawData.leagues)) {
         if (!Object.keys(obj.teams || {}).length) continue;
-        if (obj.region === "latam") latamKeys.push(k);
-        else europaKeys.push(k);
+        if (obj.region === "latam") la.push(k); else eu.push(k);
       }
-
-      const makeBtns = (keys, cls) => keys.map(k => `
-        <button class="league-pill ${cls} ${state.league === k ? "active" : ""}" data-league="${k}">
-          ${rawData.leagues[k].name}
-        </button>
-      `).join("");
-
-      let html = `<div class="region-group"><span class="region-label">Europa</span>${makeBtns(europaKeys, "europa")}</div>`;
-      if (latamKeys.length) {
-        html += `<div class="region-divider"></div><div class="region-group"><span class="region-label">Latam</span>${makeBtns(latamKeys, "latam")}</div>`;
-      }
+      const mk = (keys, cls) => keys.map(k => `<button class="league-pill ${cls} ${state.league === k ? "active" : ""}" data-league="${k}">${rawData.leagues[k].name}</button>`).join("");
+      let html = `<div class="region-group"><span class="region-label">Europa</span>${mk(eu, "europa")}</div>`;
+      if (la.length) html += `<div class="region-divider"></div><div class="region-group"><span class="region-label">Latam</span>${mk(la, "latam")}</div>`;
       el.innerHTML = html;
-
-      el.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.league = btn.dataset.league;
-          localStorage.setItem("propedge_last_league", state.league);
-          state.team = null;
-          state.opp = "NONE";
-          renderAll();
-        });
-      });
+      el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        state.league = b.dataset.league;
+        localStorage.setItem("propedge_last_league", state.league);
+        state.team = null; state.opp = "NONE";
+        state.selectedPredIdx = 0; state.customPred = null; state.predEvLine = null;
+        if (!rawData.leagues[state.league].has_offsides && state.market === "offsides") state.market = "corners";
+        renderAll();
+      }));
     }
 
     function renderMarketTabs() {
       const el = document.getElementById("marketTabs");
-      el.innerHTML = MARKETS.map(m => `
-        <button class="market-tab ${state.market === m.id ? "active" : ""}" data-market="${m.id}">
-          ${m.icon} ${m.label}
-        </button>
-      `).join("");
+      const list = activeMarkets();
+      if (!list.some(m => m.id === state.market)) state.market = "corners";
+      el.innerHTML = list.map(m => `<button class="market-tab ${state.market === m.id ? "active" : ""}" data-market="${m.id}">${m.icon} ${m.label}</button>`).join("");
+      el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { state.market = b.dataset.market; renderAll(); }));
+    }
 
-      el.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.market = btn.dataset.market;
-          renderAll();
-        });
+    function syncSegmented(id, val, mode = "default") {
+      document.querySelectorAll(`#${id} button`).forEach(b => {
+        const ok = b.dataset.val === String(val);
+        if (mode === "side") b.className = ok ? (val === "over" ? "active-over" : "active-under") : "";
+        else if (mode === "mainView") b.className = ok ? (val === "predictions" ? "active-pred" : "active") : "";
+        else b.classList.toggle("active", ok);
       });
     }
 
-    function renderFixtures() {
-      const leagueObj = rawData.leagues[state.league];
-      const fixtures = leagueObj.fixtures || [];
-      const sec = document.getElementById("fixturesSection");
-      const strip = document.getElementById("fixturesStrip");
+    // ================= RENDER: PREDICTIONS VIEW =================
+    function renderPredictionsView() {
+      const lg = rawData.leagues[state.league];
+      const teams = Object.keys(lg.teams || {});
+      const refs = Object.keys(lg.referees || {});
 
-      if (!fixtures.length) {
-        sec.classList.add("hidden");
+      // Populate custom simulator selects
+      const hSel = document.getElementById("simHomeSel");
+      const aSel = document.getElementById("simAwaySel");
+      const rSel = document.getElementById("simRefSel");
+      const activePred = state.customPred || (lg.predictions || [])[state.selectedPredIdx] || null;
+      const curH = activePred?.home || teams[0];
+      const curA = activePred?.away || teams[1] || teams[0];
+      const curR = activePred?.ref || "";
+
+      hSel.innerHTML = teams.map(t => `<option value="${t}" ${t === curH ? "selected" : ""}>${t}</option>`).join("");
+      aSel.innerHTML = teams.map(t => `<option value="${t}" ${t === curA ? "selected" : ""}>${t}</option>`).join("");
+
+      const refField = document.getElementById("simRefField");
+      if (refs.length) {
+        refField.classList.remove("hidden");
+        rSel.innerHTML = `<option value="">Promedio de liga</option>` +
+          refs.map(r => {
+            const rf = lg.referees[r];
+            return `<option value="${r}" ${r === curR ? "selected" : ""}>${r} (${rf.avg_yellows} amar/p)</option>`;
+          }).join("");
+      } else {
+        refField.classList.add("hidden");
+      }
+
+      // Check if V4 model exists in datos.json
+      if (!lg.model) {
+        document.getElementById("predFixturesWrap").classList.add("hidden");
+        document.getElementById("refRadarCard").classList.add("hidden");
+        document.getElementById("backtestCard").classList.add("hidden");
+        document.getElementById("predDetailWrap").innerHTML = `
+          <div class="card status-box">
+            Todavía tenés el <strong>datos.json</strong> viejo. Corré el workflow en <strong>Actions → Actualizar datos de futbol</strong> para generar el motor predictivo V4.
+          </div>`;
         return;
       }
 
-      sec.classList.remove("hidden");
-      const ranks = leagueObj.ranks || {};
-      strip.innerHTML = fixtures.map((fx, idx) => `
-        <div class="fixture-card" data-idx="${idx}">
-          <div class="fixture-date">${formatFixtureDate(fx.date)}</div>
-          <div class="fixture-row">
-            <div class="fixture-row-left">${teamBadge(fx.home, state.league, true)}<span class="tname">${fx.home}</span></div>
-            <span class="fixture-rank">${ranks[fx.home] ? "#" + ranks[fx.home] : ""}</span>
+      // Upcoming predictions grid
+      const preds = lg.predictions || [];
+      const fxWrap = document.getElementById("predFixturesWrap");
+      const fxGrid = document.getElementById("predFixturesGrid");
+      if (preds.length) {
+        fxWrap.classList.remove("hidden");
+        fxGrid.innerHTML = preds.map((p, idx) => {
+          const isSel = !state.customPred && state.selectedPredIdx === idx;
+          const g = p.goals || { p1: 0.4, px: 0.28, p2: 0.32, mu_t: 2.5 };
+          const cTot = p.stats?.corners?.mu_t ?? "—";
+          const sTot = p.stats?.shots?.mu_t ?? "—";
+          return `
+            <div class="pred-fixture-card ${isSel ? "selected" : ""}" data-idx="${idx}">
+              <div class="pfx-meta"><span>${formatFixtureDate(p.date)}</span><span>${p.ref ? "Árb: " + p.ref.split(" ").pop() : ""}</span></div>
+              <div class="pfx-team-row">
+                <span class="team-cell">${teamBadge(p.home, state.league, "sm")}<span>${p.home}</span></span>
+                <span class="pfx-elo">Elo ${p.elo_h}</span>
+              </div>
+              <div class="pfx-team-row">
+                <span class="team-cell">${teamBadge(p.away, state.league, "sm")}<span>${p.away}</span></span>
+                <span class="pfx-elo">Elo ${p.elo_a}</span>
+              </div>
+              <div class="pfx-bar">
+                <div class="b1" style="width:${(g.p1 * 100).toFixed(1)}%"></div>
+                <div class="bx" style="width:${(g.px * 100).toFixed(1)}%"></div>
+                <div class="b2" style="width:${(g.p2 * 100).toFixed(1)}%"></div>
+              </div>
+              <div class="pfx-foot">
+                <span>1X2: ${(g.p1*100).toFixed(0)}/${(g.px*100).toFixed(0)}/${(g.p2*100).toFixed(0)}%</span>
+                <span>Cor ${cTot} · Rem ${sTot}</span>
+              </div>
+            </div>`;
+        }).join("");
+
+        fxGrid.querySelectorAll(".pred-fixture-card").forEach(c => {
+          c.addEventListener("click", () => {
+            state.customPred = null;
+            state.selectedPredIdx = Number(c.dataset.idx);
+            state.predEvLine = null;
+            renderPredictionsView();
+          });
+        });
+      } else {
+        fxWrap.classList.add("hidden");
+      }
+
+      // Active match to display (either upcoming fixture or auto-simulated custom matchup)
+      let shown = state.customPred || preds[state.selectedPredIdx];
+      if (!shown && teams.length >= 2) {
+        shown = simulateMatchJS(lg, teams[0], teams[1], "", "");
+        state.customPred = shown;
+      }
+      renderPredictionDetail(lg, shown);
+      renderRefRadar(lg);
+      renderBacktest(lg);
+    }
+
+    function renderPredictionDetail(lg, p) {
+      const wrap = document.getElementById("predDetailWrap");
+      if (!p) { wrap.innerHTML = ""; return; }
+
+      const ranks = lg.ranks || {};
+      const g = p.goals || { mu_h: 1.3, mu_a: 1.1, mu_t: 2.4, p1: 0.4, px: 0.28, p2: 0.32, p_o25: 0.5, p_btts: 0.5, top_scores: [] };
+      const statKeys = ["corners", "shots", "sot", "saves", "cards", "fouls", ...(lg.has_offsides ? ["offsides"] : [])].filter(k => p.stats?.[k]);
+      if (!statKeys.includes(state.selectedPredStat)) state.selectedPredStat = statKeys[0] || "corners";
+
+      const stObj = p.stats[state.selectedPredStat];
+      const deltaElo = Math.round((p.elo_h || 1500) - (p.elo_a || 1500));
+
+      // Default line picked for EV calculator
+      const targetLines = state.predEvTarget === "home" ? stObj?.lines_h : (state.predEvTarget === "away" ? stObj?.lines_a : stObj?.lines_t);
+      if (targetLines && (!state.predEvLine || !targetLines.some(x => x[0] === state.predEvLine))) {
+        state.predEvLine = targetLines[Math.floor(targetLines.length / 2)][0];
+      }
+      const pickedEntry = (targetLines || []).find(x => x[0] === state.predEvLine);
+      const probOver = pickedEntry ? pickedEntry[1] : 0.5;
+      const probChosen = state.predEvSide === "over" ? probOver : (1 - probOver);
+      const fairOdds = probChosen > 0.004 ? 1 / probChosen : 99;
+      const bOdds = Number(state.predBookOdds) || 1.01;
+      const evPct = (probChosen * bOdds - 1) * 100;
+      const qKelly = bOdds > 1 ? Math.max(0, ((probChosen * bOdds - 1) / (bOdds - 1)) * 0.25) * 100 : 0;
+
+      const projRowsHtml = statKeys.map(k => {
+        const s = p.stats[k];
+        const sum = (s.mu_h + s.mu_a) || 1;
+        const pctL = (s.mu_h / sum) * 100;
+        const rhoTxt = Math.abs(s.rho || 0) >= 0.05 ? ` · ρ=${s.rho > 0 ? "+" : ""}${s.rho.toFixed(2)}` : "";
+        return `
+          <div class="proj-row ${state.selectedPredStat === k ? "active" : ""}" data-stat="${k}">
+            <div class="proj-row-top">
+              <div class="proj-val-l">${s.mu_h.toFixed(2)}</div>
+              <div class="proj-mid">
+                <span class="proj-stat-name">${marketLabel(k)}</span>
+                <span class="proj-total-badge">Total ${s.mu_t.toFixed(1)}</span>
+                <div class="proj-range">Rango 80%: ${s.p10_t}–${s.p90_t}${rhoTxt}</div>
+              </div>
+              <div class="proj-val-r">${s.mu_a.toFixed(2)}</div>
+            </div>
+            <div class="dual-bar">
+              <div class="dual-bar-l" style="width:${pctL.toFixed(1)}%"></div>
+              <div class="dual-bar-r" style="width:${(100 - pctL).toFixed(1)}%"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      const renderLineCol = (title, targetKey, lines) => `
+        <div class="line-box">
+          <div class="line-box-title">${title}</div>
+          <div class="line-item" style="color:var(--muted);font-size:10px;cursor:default">
+            <span>Línea</span><span>Prob. Over</span><span>Cuota O</span><span>Cuota U</span>
           </div>
-          <div class="fixture-row">
-            <div class="fixture-row-left">${teamBadge(fx.away, state.league, true)}<span class="tname">${fx.away}</span></div>
-            <span class="fixture-rank">${ranks[fx.away] ? "#" + ranks[fx.away] : ""}</span>
+          ${(lines || []).map(([ln, po]) => {
+            const pu = 1 - po;
+            const isPicked = state.predEvTarget === targetKey && state.predEvLine === ln;
+            return `
+              <div class="line-item ${isPicked ? "picked" : ""}" data-target="${targetKey}" data-line="${ln}">
+                <strong>${ln.toFixed(1)}</strong>
+                <span class="${po >= 0.6 ? "text-green" : (po <= 0.4 ? "text-red" : "")}">${(po * 100).toFixed(1)}%</span>
+                <span class="text-amber">${fairOddsStr(po)}</span>
+                <span style="color:#c4b5fd">${fairOddsStr(pu)}</span>
+              </div>`;
+          }).join("")}
+        </div>`;
+
+      const topScoresHtml = (g.top_scores || []).map(([sc, pr]) =>
+        `<span class="pill neutral" style="margin-right:6px">${sc} (${(pr*100).toFixed(1)}%)</span>`
+      ).join("");
+
+      wrap.innerHTML = `
+        <div class="match-hero">
+          <div class="hero-side">
+            ${teamBadge(p.home, state.league, "lg")}
+            <div class="hero-name">${p.home}</div>
+            <div class="hero-meta">${ranks[p.home] ? "#" + ranks[p.home] + " · " : ""}Elo ${p.elo_h}</div>
+          </div>
+          <div class="hero-center">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${formatFixtureDate(p.date)}${p.ref ? " · Árb: " + p.ref : ""}</div>
+            <div class="hero-xg"><span class="text-green">${g.mu_h.toFixed(2)}</span> <span style="color:var(--muted);font-size:16px">xG</span> <span class="text-blue">${g.mu_a.toFixed(2)}</span></div>
+            <div class="hero-sub">Brecha Elo: <strong class="mono">${deltaElo >= 0 ? "+" : ""}${deltaElo}</strong></div>
+            <div style="margin-top:9px">
+              <button id="btnJumpToBars" class="ghost-btn">Ver barras históricas →</button>
+            </div>
+          </div>
+          <div class="hero-side">
+            ${teamBadge(p.away, state.league, "lg")}
+            <div class="hero-name">${p.away}</div>
+            <div class="hero-meta">${ranks[p.away] ? "#" + ranks[p.away] + " · " : ""}Elo ${p.elo_a}</div>
           </div>
         </div>
-      `).join("");
 
-      strip.querySelectorAll(".fixture-card").forEach(card => {
-        card.addEventListener("click", () => {
-          const fx = fixtures[Number(card.dataset.idx)];
-          state.team = fx.home;
-          state.opp = fx.away;
-          state.venue = "H";
-          state.view = "team";
-          renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+        <!-- PANEL 1: DIXON-COLES GOLES -->
+        <div class="card">
+          <div class="chart-header" style="margin-bottom:6px">
+            <div class="chart-title">Goles y Resultado (Dixon-Coles)</div>
+            <div>${topScoresHtml}</div>
+          </div>
+          <div class="prob-1x2-bar">
+            <div style="width:${(g.p1*100).toFixed(1)}%;background:var(--green)"></div>
+            <div style="width:${(g.px*100).toFixed(1)}%;background:#64748b"></div>
+            <div style="width:${(g.p2*100).toFixed(1)}%;background:var(--blue)"></div>
+          </div>
+          <div class="goals-pills">
+            <div class="g-pill"><div class="g-pill-lbl">Local (1)</div><div class="g-pill-val text-green">${(g.p1*100).toFixed(1)}%</div><div class="g-pill-sub">Justa ${fairOddsStr(g.p1)}</div></div>
+            <div class="g-pill"><div class="g-pill-lbl">Empate (X)</div><div class="g-pill-val">${(g.px*100).toFixed(1)}%</div><div class="g-pill-sub">Justa ${fairOddsStr(g.px)}</div></div>
+            <div class="g-pill"><div class="g-pill-lbl">Visitante (2)</div><div class="g-pill-val text-blue">${(g.p2*100).toFixed(1)}%</div><div class="g-pill-sub">Justa ${fairOddsStr(g.p2)}</div></div>
+            <div class="g-pill"><div class="g-pill-lbl">Más de 2.5</div><div class="g-pill-val">${(g.p_o25*100).toFixed(1)}%</div><div class="g-pill-sub">Justa ${fairOddsStr(g.p_o25)}</div></div>
+            <div class="g-pill"><div class="g-pill-lbl">Ambos Marcan</div><div class="g-pill-val">${(g.p_btts*100).toFixed(1)}%</div><div class="g-pill-sub">Justa ${fairOddsStr(g.p_btts)}</div></div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: STATS PROYECTADAS -->
+        <div class="card">
+          <div class="chart-header">
+            <div class="chart-title">Proyección de Stats (tocá una fila para ver líneas y +EV)</div>
+            <span style="font-size:12px;color:var(--muted)"><span class="text-green">■</span> ${p.home} · <span class="text-blue">■</span> ${p.away}</span>
+          </div>
+          ${projRowsHtml}
+        </div>
+
+        <!-- PANEL 3: EXPLORADOR DE LINEAS + EV -->
+        <div class="card">
+          <div class="chart-header">
+            <div class="chart-title">Líneas y Cuota Justa · ${marketLabel(state.selectedPredStat)} (Cópula Monte Carlo)</div>
+            <div class="ev-input-row" style="margin-top:0">
+              <div class="segmented" id="predEvSideSeg">
+                <button data-val="over" class="${state.predEvSide === "over" ? "active-over" : ""}">OVER</button>
+                <button data-val="under" class="${state.predEvSide === "under" ? "active-under" : ""}">UNDER</button>
+              </div>
+              <span style="font-size:12px;color:var(--muted)">Cuota casa:</span>
+              <input type="number" id="predBookOddsInput" value="${bOdds}" step="0.05" min="1.01" />
+              <span class="pill ${evPct > 0 ? "hit" : "miss"}">${evPct >= 0 ? "+" : ""}${evPct.toFixed(1)}% EV</span>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px">
+            Línea elegida: <strong style="color:var(--text)">${state.predEvTarget === "home" ? p.home : (state.predEvTarget === "away" ? p.away : "Total partido")} · ${sideLabel(state.predEvSide)} ${state.predEvLine ?? "—"}</strong>
+            · Prob: <strong class="mono" style="color:var(--text)">${(probChosen * 100).toFixed(1)}%</strong>
+            · Cuota justa: <strong class="mono text-amber">${fairOdds.toFixed(2)}</strong>
+            ${evPct > 0 ? ` · <strong class="text-green">Valor positivo (¼ Kelly: ${qKelly.toFixed(2)}%)</strong>` : ` · Sin valor a ${bOdds.toFixed(2)}`}
+          </div>
+          <div class="lines-grid">
+            ${renderLineCol(p.home + " (Local)", "home", stObj?.lines_h)}
+            ${renderLineCol("Total del Partido (Cópula)", "total", stObj?.lines_t)}
+            ${renderLineCol(p.away + " (Visitante)", "away", stObj?.lines_a)}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnJumpToBars").addEventListener("click", () => {
+        state.team = p.home; state.opp = p.away; state.venue = "H";
+        state.market = state.selectedPredStat;
+        state.view = "team";
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      wrap.querySelectorAll(".proj-row").forEach(row => {
+        row.addEventListener("click", () => {
+          state.selectedPredStat = row.dataset.stat;
+          state.predEvLine = null;
+          renderPredictionDetail(lg, p);
         });
       });
-    }
 
-    function syncSegmented(containerId, activeVal, isSide = false) {
-      document.querySelectorAll(`#${containerId} button`).forEach(b => {
-        const match = b.dataset.val === String(activeVal);
-        if (isSide) b.className = match ? (activeVal === "over" ? "active-over" : "active-under") : "";
-        else b.classList.toggle("active", match);
+      wrap.querySelectorAll(".line-item[data-line]").forEach(el => {
+        el.addEventListener("click", () => {
+          state.predEvTarget = el.dataset.target;
+          state.predEvLine = Number(el.dataset.line);
+          renderPredictionDetail(lg, p);
+        });
+      });
+
+      wrap.querySelectorAll("#predEvSideSeg button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.predEvSide = btn.dataset.val;
+          renderPredictionDetail(lg, p);
+        });
+      });
+
+      document.getElementById("predBookOddsInput").addEventListener("input", e => {
+        state.predBookOdds = Number(e.target.value);
+        renderPredictionDetail(lg, p);
       });
     }
 
+    function renderRefRadar(lg) {
+      const card = document.getElementById("refRadarCard");
+      const refs = Object.entries(lg.referees || {});
+      if (!refs.length) { card.classList.add("hidden"); return; }
+      card.classList.remove("hidden");
+      card.innerHTML = `
+        <div class="chart-header" style="margin-bottom:8px">
+          <div class="chart-title">Radar de Árbitros · ${lg.name}</div>
+          <span style="font-size:12px;color:var(--muted)">Sesgo regularizado (Ridge) aplicado a Tarjetas</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Árbitro</th><th>PJ</th><th>Amarillas / P</th><th>Rojas / P</th><th>Faltas / P</th><th>Efecto Modelo</th></tr>
+            </thead>
+            <tbody>
+              ${refs.slice(0, 12).map(([name, r]) => {
+                const effPct = (Math.exp(r.bias) - 1) * 100;
+                const cls = effPct >= 4 ? "miss" : (effPct <= -4 ? "hit" : "neutral");
+                return `
+                  <tr>
+                    <td><strong>${name}</strong></td>
+                    <td class="mono">${r.matches}</td>
+                    <td class="mono text-amber"><strong>${r.avg_yellows.toFixed(2)}</strong></td>
+                    <td class="mono">${r.avg_reds.toFixed(2)}</td>
+                    <td class="mono">${r.avg_fouls.toFixed(1)}</td>
+                    <td><span class="pill ${cls}">${effPct >= 0 ? "+" : ""}${effPct.toFixed(1)}%</span></td>
+                  </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderBacktest(lg) {
+      const card = document.getElementById("backtestCard");
+      const bt = lg.backtest;
+      if (!bt || !bt.stats) { card.classList.add("hidden"); return; }
+      card.classList.remove("hidden");
+      const chips = Object.entries(bt.stats).map(([st, v]) => {
+        const cls = v.improve_pct >= 0 ? "text-green" : "text-red";
+        return `
+          <div class="bt-chip">
+            <div class="bt-lbl">${marketLabel(st)} (MAE Total)</div>
+            <div class="bt-val">${v.mae_model} <span style="font-size:11px;color:var(--muted)">vs ${v.mae_base}</span></div>
+            <div style="font-size:11px" class="${cls} mono">${v.improve_pct >= 0 ? "Mejora +" : ""}${v.improve_pct}% vs prom.</div>
+          </div>`;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="chart-header" style="margin-bottom:4px">
+          <div class="chart-title">Validación Out-of-Sample (Backtest · últimos ${bt.n_test} partidos)</div>
+          <span style="font-size:12px;color:var(--muted)">
+            Brier 1X2: <strong class="mono" style="color:var(--text)">${bt.brier_1x2 ?? "—"}</strong> (base ${bt.brier_base ?? "—"}) · Acierto +2.5: <strong class="mono text-green">${bt.o25_acc ?? "—"}%</strong>
+          </span>
+        </div>
+        <div class="bt-grid">${chips}</div>`;
+    }
+
+    // ================= RENDER: SCANNER & TEAM (V3 ENHANCED) =================
     function populateTeams() {
       const teams = Object.keys(rawData.leagues[state.league].teams);
       if (!state.team || !teams.includes(state.team)) state.team = teams[0];
       if (state.opp !== "NONE" && !teams.includes(state.opp)) state.opp = "NONE";
-
-      document.getElementById("teamSelect").innerHTML =
-        teams.map(t => `<option value="${t}" ${t === state.team ? "selected" : ""}>${t}</option>`).join("");
-
-      document.getElementById("oppSelect").innerHTML =
-        `<option value="NONE">Sin rival específico</option>` +
-        teams.filter(t => t !== state.team).map(t => `<option value="${t}" ${t === state.opp ? "selected" : ""}>${t}</option>`).join("");
+      document.getElementById("teamSelect").innerHTML = teams.map(t => `<option value="${t}" ${t === state.team ? "selected" : ""}>${t}</option>`).join("");
+      document.getElementById("oppSelect").innerHTML = `<option value="NONE">Sin rival específico</option>` + teams.filter(t => t !== state.team).map(t => `<option value="${t}" ${t === state.opp ? "selected" : ""}>${t}</option>`).join("");
     }
 
     function openTeam(leagueKey, teamName) {
       state.league = leagueKey;
       localStorage.setItem("propedge_last_league", leagueKey);
-      state.team = teamName;
-      state.opp = "NONE";
-      state.view = "team";
+      state.team = teamName; state.opp = "NONE"; state.view = "team";
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderScanner() {
-      const leagueObj = rawData.leagues[state.league];
+      const lg = rawData.leagues[state.league];
       const line = getCurrentLine();
       const meta = getLeagueMeta(state.league, state.market, state.direction, state.xi);
-      const mLabel = MARKETS.find(m => m.id === state.market).label;
+      const mLabel = marketLabel(state.market);
       const opSign = state.side === "over" ? ">" : "<";
-      const ranks = leagueObj.ranks || {};
+      const ranks = lg.ranks || {}, elos = lg.elo || {};
 
       document.getElementById("scanLineVal").textContent = line.toFixed(1);
-      document.getElementById("scannerTitle").textContent =
-        `${leagueObj.name} · ${mLabel} ${dirLabelText(state.direction)} (${sideLabel(state.side)} ${line.toFixed(1)})`;
+      document.getElementById("scannerTitle").textContent = `${lg.name} · ${mLabel} ${dirLabelText(state.direction)} (${sideLabel(state.side)} ${line.toFixed(1)})`;
 
-      const rows = Object.entries(leagueObj.teams).map(([name, allMatches]) => {
-        const filtered = filterMatches(allMatches, leagueObj, state.venue, state.oppTier, state.sample);
-        const modelPool = filterMatches(allMatches, leagueObj, state.venue, state.oppTier, "ALL");
-        const pool = modelPool.length >= 2 ? modelPool : allMatches;
-
-        const hits = filtered.filter(m => checkHit(matchVal(m, state.market, state.direction), line, state.side)).length;
-        const hitRate = filtered.length ? (hits / filtered.length) * 100 : 0;
+      const rows = Object.entries(lg.teams).map(([name, all]) => {
+        const filt = filterMatches(all, lg, state.venue, state.oppTier, state.sample);
+        const mp = filterMatches(all, lg, state.venue, state.oppTier, "ALL");
+        const pool = mp.length >= 2 ? mp : all;
+        const hits = filt.filter(m => checkHit(matchVal(m, state.market, state.direction), line, state.side)).length;
+        const hitRate = filt.length ? (hits / filt.length) * 100 : 0;
         const wAvg = weightedAvg(pool, state.market, state.direction, meta.maxDay, state.xi);
         const prob = probSideNB(wAvg, meta.alpha, line, state.side);
-        const fairOdds = 1 / prob;
-        return { name, rank: ranks[name] || "-", pj: filtered.length, hits, hitRate, wAvg, fairOdds, recent: filtered.slice(-8) };
+        return { name, rank: ranks[name] || "-", elo: elos[name] ? Math.round(elos[name]) : "—", pj: filt.length, hits, hitRate, wAvg, fairOdds: 1 / prob, recent: filt.slice(-8) };
       });
 
       const avgCmp = (a, b) => state.side === "over" ? b.wAvg - a.wAvg : a.wAvg - b.wAvg;
-      rows.sort((a, b) => {
-        if (state.sortBy === "weighted") return avgCmp(a, b);
-        if (state.sortBy === "fairOdds") return a.fairOdds - b.fairOdds;
-        return b.hitRate - a.hitRate || avgCmp(a, b);
-      });
+      rows.sort((a, b) => state.sortBy === "weighted" ? avgCmp(a, b) : (state.sortBy === "fairOdds" ? a.fairOdds - b.fairOdds : b.hitRate - a.hitRate || avgCmp(a, b)));
 
-      // TOP 3 RACHAS
       const hotGrid = document.getElementById("hotGrid");
       hotGrid.innerHTML = rows.slice(0, 3).map((r, i) => `
         <div class="hot-card" data-team="${r.name}">
-          <div class="hot-top">
-            <span class="team-cell">${teamBadge(r.name)} <strong>${r.name}</strong></span>
-            <span class="hot-tag">#${i + 1} Racha</span>
-          </div>
+          <div class="hot-top"><span class="team-cell">${teamBadge(r.name)} <strong>${r.name}</strong></span><span class="hot-tag">#${i + 1} Racha</span></div>
           <div class="hot-metrics">
-            <div>
-              <span class="mono text-green" style="font-size:22px;font-weight:800">${r.hitRate.toFixed(0)}%</span>
-              <span style="font-size:11.5px;color:var(--muted)"> (${r.hits}/${r.pj} ${opSign} ${line.toFixed(1)})</span>
-            </div>
-            <div style="text-align:right">
-              <div style="font-size:10px;color:var(--muted);text-transform:uppercase">Cuota justa</div>
-              <div class="mono text-amber" style="font-size:15px;font-weight:800">${r.fairOdds.toFixed(2)}</div>
-            </div>
+            <div><span class="mono text-green" style="font-size:22px;font-weight:800">${r.hitRate.toFixed(0)}%</span> <span style="font-size:11.5px;color:var(--muted)">(${r.hits}/${r.pj} ${opSign} ${line.toFixed(1)})</span></div>
+            <div style="text-align:right"><div style="font-size:10px;color:var(--muted);text-transform:uppercase">Cuota justa</div><div class="mono text-amber" style="font-size:15px;font-weight:800">${r.fairOdds.toFixed(2)}</div></div>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("");
       hotGrid.querySelectorAll(".hot-card").forEach(c => c.addEventListener("click", () => openTeam(state.league, c.dataset.team)));
 
-      // TABLA
       const tbody = document.getElementById("scannerBody");
       tbody.innerHTML = rows.map(r => {
         const pillCls = r.hitRate >= 65 ? "hit" : (r.hitRate <= 40 ? "miss" : "neutral");
         const dots = r.recent.map(m => {
           const v = matchVal(m, state.market, state.direction);
-          const ok = checkHit(v, line, state.side);
-          return `<span class="dot ${ok ? "hit" : "miss"}" title="${m.date} vs ${m.opp}: ${v}"></span>`;
+          return `<span class="dot ${checkHit(v, line, state.side) ? "hit" : "miss"}" title="${m.date} vs ${m.opp}: ${v}"></span>`;
         }).join("");
         return `
           <tr class="clickable" data-team="${r.name}">
             <td><span class="team-cell">${teamBadge(r.name)} <strong>${r.name}</strong></span></td>
             <td class="mono" style="color:var(--muted)">#${r.rank}</td>
+            <td class="mono" style="color:var(--muted)">${r.elo}</td>
             <td class="mono">${r.pj}</td>
             <td><span class="pill ${pillCls}">${r.hitRate.toFixed(0)}%</span> <span class="mono" style="color:var(--muted);font-size:11.5px">${r.hits}/${r.pj}</span></td>
             <td class="mono"><strong>${r.wAvg.toFixed(2)}</strong></td>
             <td class="mono text-amber"><strong>${r.fairOdds.toFixed(2)}</strong></td>
             <td><div class="streak">${dots}</div></td>
-          </tr>
-        `;
+          </tr>`;
       }).join("");
       tbody.querySelectorAll("tr").forEach(tr => tr.addEventListener("click", () => openTeam(state.league, tr.dataset.team)));
     }
 
     function renderTeamView() {
       populateTeams();
-      const leagueObj = rawData.leagues[state.league];
-      const allMatches = leagueObj.teams[state.team] || [];
+      const lg = rawData.leagues[state.league];
+      const all = lg.teams[state.team] || [];
       const line = getCurrentLine();
       const meta = getLeagueMeta(state.league, state.market, state.direction, state.xi);
-      const mLabel = MARKETS.find(m => m.id === state.market).label;
+      const mLabel = marketLabel(state.market);
       const opSign = state.side === "over" ? ">" : "<";
-      const ranks = leagueObj.ranks || {};
+      const ranks = lg.ranks || {};
 
       document.getElementById("teamLineVal").textContent = line.toFixed(1);
       document.getElementById("xiLabel").textContent = state.xi.toFixed(3);
       document.getElementById("thFor").textContent = `${mLabel} favor`;
       document.getElementById("thAgainst").textContent = `${mLabel} contra`;
-      document.getElementById("thTotal").textContent = `Total`;
 
-      const basePool = filterMatches(allMatches, leagueObj, state.venue, state.oppTier, "ALL");
-      const modelPool = basePool.length >= 3 ? basePool : allMatches;
+      const basePool = filterMatches(all, lg, state.venue, state.oppTier, "ALL");
+      const modelPool = basePool.length >= 3 ? basePool : all;
 
-      // CONSISTENCIA L5 / L10 / L20 / TEMP
-      const windows = [
-        { id: "5",   label: "Últimos 5" },
-        { id: "10",  label: "Últimos 10" },
-        { id: "20",  label: "Últimos 20" },
-        { id: "ALL", label: "Temporada" },
-      ];
+      const windows = [{ id: "5", label: "Últimos 5" }, { id: "10", label: "Últimos 10" }, { id: "20", label: "Últimos 20" }, { id: "ALL", label: "Temporada" }];
       const consGrid = document.getElementById("consistencyGrid");
       consGrid.innerHTML = windows.map(w => {
         const sub = w.id === "ALL" ? basePool : basePool.slice(-Number(w.id));
         const h = sub.filter(m => checkHit(matchVal(m, state.market, state.direction), line, state.side)).length;
         const pct = sub.length ? (h / sub.length) * 100 : 0;
         const color = pct >= 65 ? "var(--green)" : (pct <= 40 ? "var(--red)" : "var(--amber)");
-        return `
-          <div class="cons-card ${state.sample === w.id ? "active" : ""}" data-sample="${w.id}">
-            <div class="cons-head"><span>${w.label}</span><span class="mono">${h}/${sub.length}</span></div>
-            <div class="cons-pct" style="color:${color}">${pct.toFixed(0)}%</div>
-            <div class="cons-bar-bg"><div class="cons-bar-fill" style="width:${pct}%;background:${color}"></div></div>
-          </div>
-        `;
+        return `<div class="cons-card ${state.sample === w.id ? "active" : ""}" data-sample="${w.id}"><div class="cons-head"><span>${w.label}</span><span class="mono">${h}/${sub.length}</span></div><div class="cons-pct" style="color:${color}">${pct.toFixed(0)}%</div><div class="cons-bar-bg"><div class="cons-bar-fill" style="width:${pct}%;background:${color}"></div></div></div>`;
       }).join("");
       consGrid.querySelectorAll(".cons-card").forEach(c => c.addEventListener("click", () => { state.sample = c.dataset.sample; renderAll(); }));
 
-      const filtered = filterMatches(allMatches, leagueObj, state.venue, state.oppTier, state.sample);
+      const filtered = filterMatches(all, lg, state.venue, state.oppTier, state.sample);
       const hits = filtered.filter(m => checkHit(matchVal(m, state.market, state.direction), line, state.side)).length;
       const hitRate = filtered.length ? (hits / filtered.length) * 100 : 0;
       const simpleAvg = filtered.length ? filtered.reduce((s, m) => s + matchVal(m, state.market, state.direction), 0) / filtered.length : 0;
-      const teamWeighted = weightedAvg(modelPool, state.market, state.direction, meta.maxDay, state.xi);
+      const teamW = weightedAvg(modelPool, state.market, state.direction, meta.maxDay, state.xi);
 
-      // CRUCE Y AJUSTE POR RIVAL
-      let expectedMu = teamWeighted;
-      let adjText = `Sin ajuste de rival · μ = ${teamWeighted.toFixed(2)}`;
+      let expectedMu = teamW;
+      let adjText = `Sin ajuste de rival · μ = ${teamW.toFixed(2)}`;
       const matchupBox = document.getElementById("matchupBox");
 
-      if (state.opp !== "NONE" && leagueObj.teams[state.opp]) {
-        const oppAll = leagueObj.teams[state.opp];
-        const oppVenueFilter = state.venue === "H" ? "A" : (state.venue === "A" ? "H" : "ALL");
-        const oppPoolRaw = oppVenueFilter === "ALL" ? oppAll : oppAll.filter(m => m.venue === oppVenueFilter);
-        const oppPool = oppPoolRaw.length >= 3 ? oppPoolRaw : oppAll;
-
-        const oppShowDir = state.direction === "for" ? "against" : (state.direction === "against" ? "for" : "total");
-        const oppWeighted = weightedAvg(oppPool, state.market, oppShowDir, meta.maxDay, state.xi);
+      if (state.opp !== "NONE" && lg.teams[state.opp]) {
+        const oppAll = lg.teams[state.opp];
+        const oppVF = state.venue === "H" ? "A" : (state.venue === "A" ? "H" : "ALL");
+        const oppRaw = oppVF === "ALL" ? oppAll : oppAll.filter(m => m.venue === oppVF);
+        const oppPool = oppRaw.length >= 3 ? oppRaw : oppAll;
+        const oppDir = state.direction === "for" ? "against" : (state.direction === "against" ? "for" : "total");
+        const oppW = weightedAvg(oppPool, state.market, oppDir, meta.maxDay, state.xi);
 
         if (state.useOppAdj && meta.weightedForMean > 0) {
           if (state.direction === "total") {
-            const tFor = weightedAvg(modelPool, state.market, "for", meta.maxDay, state.xi);
-            const tAg  = weightedAvg(modelPool, state.market, "against", meta.maxDay, state.xi);
-            const oFor = weightedAvg(oppPool, state.market, "for", meta.maxDay, state.xi);
-            const oAg  = weightedAvg(oppPool, state.market, "against", meta.maxDay, state.xi);
-            expectedMu = ((tFor * oAg) / meta.weightedForMean) + ((oFor * tAg) / meta.weightedForMean);
+            const tF = weightedAvg(modelPool, state.market, "for", meta.maxDay, state.xi);
+            const tA = weightedAvg(modelPool, state.market, "against", meta.maxDay, state.xi);
+            const oF = weightedAvg(oppPool, state.market, "for", meta.maxDay, state.xi);
+            const oA = weightedAvg(oppPool, state.market, "against", meta.maxDay, state.xi);
+            expectedMu = ((tF * oA) / meta.weightedForMean) + ((oF * tA) / meta.weightedForMean);
           } else {
-            expectedMu = (teamWeighted * oppWeighted) / meta.weightedMean;
+            expectedMu = (teamW * oppW) / meta.weightedMean;
           }
           adjText = `Ajustado vs ${state.opp} · μ = ${expectedMu.toFixed(2)}`;
         }
-
-        const oppRecent = oppPoolRaw.slice(-8);
-        const oppHits = oppRecent.filter(m => checkHit(matchVal(m, state.market, oppShowDir), line, state.side)).length;
-        const oppMax = Math.max(...oppRecent.map(m => matchVal(m, state.market, oppShowDir)), line + 1, 5);
-        const oppVenueLbl = oppVenueFilter === "A" ? "de Visitante" : (oppVenueFilter === "H" ? "de Local" : "en general");
-        const oppVerb = oppShowDir === "against" ? "CONCEDE" : (oppShowDir === "for" ? "GENERA" : "PROMEDIA TOTAL");
+        const oppRec = oppRaw.slice(-8);
+        const oppHits = oppRec.filter(m => checkHit(matchVal(m, state.market, oppDir), line, state.side)).length;
+        const oppMax = Math.max(...oppRec.map(m => matchVal(m, state.market, oppDir)), line + 1, 5);
+        const oppVL = oppVF === "A" ? "de Visitante" : (oppVF === "H" ? "de Local" : "en general");
+        const verb = oppDir === "against" ? "CONCEDE" : (oppDir === "for" ? "GENERA" : "PROMEDIA TOTAL");
 
         matchupBox.className = "matchup-card";
         matchupBox.innerHTML = `
           <div>
-            <div class="kpi-label" style="margin-bottom:5px">Cruce del rival · ${oppVenueLbl} ${ranks[state.opp] ? "(#" + ranks[state.opp] + ")" : ""}</div>
+            <div class="kpi-label" style="margin-bottom:5px">Cruce del rival · ${oppVL} ${ranks[state.opp] ? "(#" + ranks[state.opp] + ")" : ""}</div>
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
               ${teamBadge(state.opp)} <strong>${state.opp}</strong>
+              <button id="btnJumpToPred" class="ghost-btn" style="height:26px;font-size:11px;margin-left:6px">Ver proyección Multi-Capa →</button>
             </div>
             <div style="font-size:13px;color:var(--muted)">
-              ${oppVerb} <strong class="mono" style="color:var(--text)">${oppWeighted.toFixed(2)}</strong> ${mLabel.toLowerCase()}/p
-              (media liga: <span class="mono">${meta.weightedMean.toFixed(2)}</span>).
-              Cumplió ${sideLabel(state.side)} ${line.toFixed(1)} en <strong class="mono" style="color:var(--text)">${oppHits}/${oppRecent.length}</strong> recientes.
+              ${verb} <strong class="mono" style="color:var(--text)">${oppW.toFixed(2)}</strong> ${mLabel.toLowerCase()}/p (media liga: <span class="mono">${meta.weightedMean.toFixed(2)}</span>). Cumplió ${sideLabel(state.side)} ${line.toFixed(1)} en <strong class="mono" style="color:var(--text)">${oppHits}/${oppRec.length}</strong>.
             </div>
           </div>
-          <div class="mini-bars">
-            ${oppRecent.map(m => {
-              const v = matchVal(m, state.market, oppShowDir);
-              const h = Math.max(22, (v / oppMax) * 100);
-              const ok = checkHit(v, line, state.side);
-              const bg = ok ? "var(--green)" : "rgba(244, 63, 94, 0.65)";
-              return `<div class="mini-bar" style="height:${h}%;background:${bg}" title="${m.date} vs ${m.opp}: ${v}">${v}</div>`;
-            }).join("")}
-          </div>
-        `;
+          <div class="mini-bars">${oppRec.map(m => {
+            const v = matchVal(m, state.market, oppDir);
+            const h = Math.max(22, (v / oppMax) * 100);
+            return `<div class="mini-bar" style="height:${h}%;background:${checkHit(v, line, state.side) ? "var(--green)" : "rgba(244,63,94,0.65)"}" title="${m.date} vs ${m.opp}: ${v}">${v}</div>`;
+          }).join("")}</div>`;
+
+        document.getElementById("btnJumpToPred").addEventListener("click", () => {
+          const homeT = state.venue === "A" ? state.opp : state.team;
+          const awayT = state.venue === "A" ? state.team : state.opp;
+          state.customPred = simulateMatchJS(lg, homeT, awayT, "", "");
+          state.selectedPredStat = state.market;
+          state.predEvLine = null;
+          state.view = "predictions";
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
       } else {
         matchupBox.className = "hidden";
       }
@@ -1280,92 +1602,59 @@
       const prob = probSideNB(expectedMu, meta.alpha, line, state.side);
       const fairOdds = 1 / prob;
 
-      // KPIs
       const hrEl = document.getElementById("kpiHitRate");
       hrEl.textContent = `${hitRate.toFixed(0)}%`;
       hrEl.className = `kpi-val ${hitRate >= 60 ? "text-green" : (hitRate <= 40 ? "text-red" : "")}`;
       document.getElementById("kpiHitSub").textContent = `${hits} de ${filtered.length} partidos (${opSign} ${line.toFixed(1)})`;
-
-      document.getElementById("kpiAvg").textContent = teamWeighted.toFixed(2);
+      document.getElementById("kpiAvg").textContent = teamW.toFixed(2);
       document.getElementById("kpiAvgSub").textContent = `Promedio simple muestra: ${simpleAvg.toFixed(2)}`;
-
       document.getElementById("kpiFairOdds").textContent = fairOdds.toFixed(2);
       document.getElementById("kpiFairSub").textContent = `P(${opSign}${line.toFixed(1)}) = ${(prob * 100).toFixed(1)}% · ${adjText}`;
 
-      // EV & KELLY
       const odds = Number(state.bookOdds) || 1.01;
       const ev = (prob * odds - 1) * 100;
       const evBadge = document.getElementById("evBadge");
       evBadge.textContent = `${ev >= 0 ? "+" : ""}${ev.toFixed(1)}% EV`;
       evBadge.className = `pill ${ev > 0 ? "hit" : "miss"}`;
       document.getElementById("evCard").classList.toggle("ev-positive", ev > 0);
+      const qKelly = odds > 1 ? Math.max(0, ((prob * odds - 1) / (odds - 1)) * 0.25) * 100 : 0;
+      document.getElementById("kpiKellySub").textContent = ev > 0 ? `Valor positivo · ¼ Kelly: ${qKelly.toFixed(2)}% de banca` : `Sin valor a ${odds.toFixed(2)} (necesitás > ${fairOdds.toFixed(2)})`;
 
-      const kellyFull = odds > 1 ? (prob * odds - 1) / (odds - 1) : 0;
-      const qKelly = Math.max(0, kellyFull * 0.25) * 100;
-      document.getElementById("kpiKellySub").textContent = ev > 0
-        ? `Valor positivo · Stake ¼ Kelly: ${qKelly.toFixed(2)}% de banca`
-        : `Sin valor a ${odds.toFixed(2)} (necesitás > ${fairOdds.toFixed(2)})`;
-
-      // BAR CHART
       const teamRankTxt = ranks[state.team] ? `(#${ranks[state.team]})` : "";
-      document.getElementById("chartTitle").innerHTML =
-        `${teamBadge(state.team)} <span>${state.team} ${teamRankTxt} · ${mLabel} ${dirLabelText(state.direction)} (${sideLabel(state.side)} ${line.toFixed(1)})</span>`;
+      document.getElementById("chartTitle").innerHTML = `${teamBadge(state.team)} <span>${state.team} ${teamRankTxt} · ${mLabel} ${dirLabelText(state.direction)} (${sideLabel(state.side)} ${line.toFixed(1)})</span>`;
 
       const plot = document.getElementById("chartPlot");
       const maxVal = filtered.length ? Math.max(...filtered.map(m => matchVal(m, state.market, state.direction))) : 5;
       const yMax = Math.ceil(Math.max(maxVal, line + 1, expectedMu + 1, 4) * 1.16);
-
       let gridHtml = "";
       for (let i = 0; i <= 4; i++) {
         const val = Math.round((yMax / 4) * i);
-        const pct = (val / yMax) * 100;
-        gridHtml += `<div class="grid-line" style="bottom:${pct}%"><span class="grid-label">${val}</span></div>`;
+        gridHtml += `<div class="grid-line" style="bottom:${(val / yMax) * 100}%"><span class="grid-label">${val}</span></div>`;
       }
-
-      const linePct = Math.min(97, (line / yMax) * 100);
-      const avgPct = Math.min(97, (expectedMu / yMax) * 100);
-      const refLinesHtml = `
-        <div class="avg-line" style="bottom:${avgPct}%"><span class="avg-tag">μ ${expectedMu.toFixed(1)}</span></div>
-        <div class="threshold-line" style="bottom:${linePct}%"><span class="threshold-tag">Línea ${line.toFixed(1)}</span></div>
-      `;
-
+      const refHtml = `
+        <div class="avg-line" style="bottom:${Math.min(97, (expectedMu / yMax) * 100)}%"><span class="avg-tag">μ ${expectedMu.toFixed(1)}</span></div>
+        <div class="threshold-line" style="bottom:${Math.min(97, (line / yMax) * 100)}%"><span class="threshold-tag">Línea ${line.toFixed(1)}</span></div>`;
       const barsHtml = filtered.map((m, idx) => {
         const v = matchVal(m, state.market, state.direction);
-        const isHit = checkHit(v, line, state.side);
-        const hPct = Math.min(100, (v / yMax) * 100);
-        const vTag = m.venue === "H" ? "LOC" : "VIS";
+        const ok = checkHit(v, line, state.side);
         return `
           <div class="bar-col" data-idx="${idx}">
-            <div class="bar-val ${isHit ? "text-green" : "text-red"}">${v}</div>
-            <div class="bar-fill ${isHit ? "hit" : "miss"}" style="height:${hPct}%"></div>
-            <div class="bar-xlabel" title="${m.opp}">
-              ${teamBadge(m.opp, state.league, true)}
-              <span class="bar-opp-txt">${m.opp}</span>
-              <span class="bar-vtag">${vTag}</span>
-            </div>
-          </div>
-        `;
+            <div class="bar-val ${ok ? "text-green" : "text-red"}">${v}</div>
+            <div class="bar-fill ${ok ? "hit" : "miss"}" style="height:${Math.min(100, (v / yMax) * 100)}%"></div>
+            <div class="bar-xlabel" title="${m.opp}">${teamBadge(m.opp, state.league, "sm")}<span class="bar-opp-txt">${m.opp}</span><span class="bar-vtag">${m.venue === "H" ? "LOC" : "VIS"}</span></div>
+          </div>`;
       }).join("");
+      plot.innerHTML = gridHtml + refHtml + barsHtml;
 
-      plot.innerHTML = gridHtml + refLinesHtml + barsHtml;
-
-      // TOOLTIP
       const tooltip = document.getElementById("tooltip");
       plot.querySelectorAll(".bar-col").forEach(col => {
         const m = filtered[Number(col.dataset.idx)];
         col.addEventListener("mousemove", e => {
           const v = matchVal(m, state.market, state.direction);
-          const isHit = checkHit(v, line, state.side);
-          const scoreTxt = (m.gf !== undefined && m.ga !== undefined) ? ` · <strong class="mono">${m.gf}-${m.ga}</strong>` : "";
-          const oppRk = ranks[m.opp] ? ` (#${ranks[m.opp]})` : "";
-          tooltip.innerHTML = `
-            <strong>${state.team} vs ${m.opp}${oppRk}</strong><br/>
-            <span class="mono" style="color:var(--muted);font-size:11px">${m.date} · ${m.venue === "H" ? "Local" : "Visita"}</span>${scoreTxt}<br/>
-            <div style="margin-top:4px">Favor: <strong class="mono">${m[state.market]}</strong> · Contra: <strong class="mono">${m[state.market + "_against"]}</strong> · Total: <strong class="mono">${m[state.market] + m[state.market + "_against"]}</strong></div>
-            <div style="margin-top:4px" class="${isHit ? "text-green" : "text-red"}">
-              <strong>${isHit ? "✓ Acierto" : "✗ Fallo"} (${sideLabel(state.side)} ${line.toFixed(1)})</strong>
-            </div>
-          `;
+          const ok = checkHit(v, line, state.side);
+          const sc = (m.gf !== undefined && m.ga !== undefined) ? ` · <strong class="mono">${m.gf}-${m.ga}</strong>` : "";
+          const rf = m.ref ? `<div style="font-size:11px;color:var(--muted)">Árb: ${m.ref}</div>` : "";
+          tooltip.innerHTML = `<strong>${state.team} vs ${m.opp}</strong><br/><span class="mono" style="color:var(--muted);font-size:11px">${m.date} · ${m.venue === "H" ? "Local" : "Visita"}</span>${sc}${rf}<div style="margin-top:4px">Favor: <strong class="mono">${m[state.market] ?? 0}</strong> · Contra: <strong class="mono">${m[state.market + "_against"] ?? 0}</strong> · Total: <strong class="mono">${(m[state.market] ?? 0) + (m[state.market + "_against"] ?? 0)}</strong></div><div style="margin-top:4px" class="${ok ? "text-green" : "text-red"}"><strong>${ok ? "✓ Acierto" : "✗ Fallo"} (${sideLabel(state.side)} ${line.toFixed(1)})</strong></div>`;
           tooltip.style.opacity = "1";
           tooltip.style.left = Math.min(window.innerWidth - 230, Math.max(10, e.clientX + 14)) + "px";
           tooltip.style.top = Math.max(10, e.clientY - 24) + "px";
@@ -1373,51 +1662,40 @@
         col.addEventListener("mouseleave", () => { tooltip.style.opacity = "0"; });
       });
 
-      // HISTORIAL
-      const histBody = document.getElementById("historyBody");
-      histBody.innerHTML = [...filtered].reverse().map(m => {
+      document.getElementById("historyBody").innerHTML = [...filtered].reverse().map(m => {
         const v = matchVal(m, state.market, state.direction);
         const ok = checkHit(v, line, state.side);
-        const score = (m.gf !== undefined && m.ga !== undefined) ? `${m.gf}-${m.ga}` : "—";
+        const sc = (m.gf !== undefined && m.ga !== undefined) ? `${m.gf}-${m.ga}` : "—";
         const rk = ranks[m.opp] ? `<span class="mono" style="color:var(--muted);font-size:11px">#${ranks[m.opp]}</span>` : "";
-        return `
-          <tr>
-            <td class="mono" style="color:var(--muted)">${m.date}</td>
-            <td><span class="team-cell">${teamBadge(m.opp, state.league, true)} <strong>${m.opp}</strong> ${rk}</span></td>
-            <td class="mono">${score}</td>
-            <td>${m.venue === "H" ? "Local" : "Visita"}</td>
-            <td class="mono"><strong>${m[state.market]}</strong></td>
-            <td class="mono">${m[state.market + "_against"]}</td>
-            <td class="mono">${m[state.market] + m[state.market + "_against"]}</td>
-            <td><span class="pill ${ok ? "hit" : "miss"}">${ok ? "ACIERTO" : "FALLO"}</span></td>
-          </tr>
-        `;
+        return `<tr><td class="mono" style="color:var(--muted)">${m.date}</td><td><span class="team-cell">${teamBadge(m.opp, state.league, "sm")} <strong>${m.opp}</strong> ${rk}</span></td><td class="mono">${sc}</td><td>${m.venue === "H" ? "Local" : "Visita"}</td><td class="mono"><strong>${m[state.market] ?? 0}</strong></td><td class="mono">${m[state.market + "_against"] ?? 0}</td><td class="mono">${(m[state.market] ?? 0) + (m[state.market + "_against"] ?? 0)}</td><td><span class="pill ${ok ? "hit" : "miss"}">${ok ? "ACIERTO" : "FALLO"}</span></td></tr>`;
       }).join("");
     }
 
     function renderAll() {
-      const isFutbol = state.sport === "futbol";
+      const isF = state.sport === "futbol";
       syncSegmented("sportSeg", state.sport);
-      document.getElementById("futbolSection").classList.toggle("hidden", !isFutbol);
-      document.getElementById("futbolNavBars").classList.toggle("hidden", !isFutbol);
-      document.getElementById("futbolViewSwitch").classList.toggle("hidden", !isFutbol);
-      document.getElementById("searchWrap").classList.toggle("hidden", !isFutbol);
-      document.getElementById("nbaSection").classList.toggle("hidden", isFutbol);
-
-      if (!isFutbol || !rawData) return;
+      document.getElementById("futbolSection").classList.toggle("hidden", !isF);
+      document.getElementById("futbolNavBars").classList.toggle("hidden", !isF);
+      document.getElementById("futbolViewSwitch").classList.toggle("hidden", !isF);
+      document.getElementById("searchWrap").classList.toggle("hidden", !isF);
+      document.getElementById("nbaSection").classList.toggle("hidden", isF);
+      if (!isF || !rawData) return;
 
       renderLeagueBar();
       renderMarketTabs();
-      renderFixtures();
-      document.getElementById("savesNote").style.display = state.market === "saves" ? "block" : "none";
+      syncSegmented("mainViewSeg", state.view, "mainView");
+      document.getElementById("marketBarWrap").classList.toggle("hidden", state.view === "predictions");
 
-      document.getElementById("btnViewScanner").classList.toggle("active", state.view === "scanner");
-      document.getElementById("btnViewTeam").classList.toggle("active", state.view === "team");
+      document.getElementById("predictionsView").classList.toggle("hidden", state.view !== "predictions");
       document.getElementById("scannerView").classList.toggle("hidden", state.view !== "scanner");
       document.getElementById("teamView").classList.toggle("hidden", state.view !== "team");
 
-      syncSegmented("scanSideSeg", state.side, true);
-      syncSegmented("teamSideSeg", state.side, true);
+      const showSavesNote = state.market === "saves";
+      document.getElementById("savesNoteScan").style.display = showSavesNote ? "block" : "none";
+      document.getElementById("savesNoteTeam").style.display = showSavesNote ? "block" : "none";
+
+      syncSegmented("scanSideSeg", state.side, "side");
+      syncSegmented("teamSideSeg", state.side, "side");
       syncSegmented("scanDirSeg", state.direction);
       syncSegmented("teamDirSeg", state.direction);
       syncSegmented("scanVenueSeg", state.venue);
@@ -1426,81 +1704,43 @@
       syncSegmented("teamTierSeg", state.oppTier);
       syncSegmented("scanSampleSeg", state.sample);
 
-      if (state.view === "scanner") renderScanner();
+      if (state.view === "predictions") renderPredictionsView();
+      else if (state.view === "scanner") renderScanner();
       else renderTeamView();
     }
 
-    // ================= EVENTS & SEARCH =================
+    // ================= EVENTS & INIT =================
     function bindSegmented(id, prop) {
-      document.querySelectorAll(`#${id} button`).forEach(btn => {
-        btn.addEventListener("click", () => {
-          state[prop] = btn.dataset.val;
-          renderAll();
-        });
-      });
+      document.querySelectorAll(`#${id} button`).forEach(btn => btn.addEventListener("click", () => { state[prop] = btn.dataset.val; renderAll(); }));
     }
-
-    function adjustLine(delta) {
-      const next = Math.max(0.5, Math.round((getCurrentLine() + delta) * 10) / 10);
-      setCurrentLine(next);
-      renderAll();
-    }
+    function adjustLine(delta) { setCurrentLine(Math.max(0.5, Math.round((getCurrentLine() + delta) * 10) / 10)); renderAll(); }
 
     function setupGlobalSearch() {
       const input = document.getElementById("globalSearch");
       const box = document.getElementById("searchResults");
-
       input.addEventListener("input", () => {
         const q = input.value.trim().toLowerCase();
         if (!q || !rawData) { box.classList.add("hidden"); return; }
-
         const matches = [];
         for (const [lk, lObj] of Object.entries(rawData.leagues)) {
           for (const tName of Object.keys(lObj.teams || {})) {
-            if (tName.toLowerCase().includes(q)) {
-              matches.push({ leagueKey: lk, leagueName: lObj.name, team: tName });
-            }
+            if (tName.toLowerCase().includes(q)) matches.push({ leagueKey: lk, leagueName: lObj.name, team: tName });
           }
         }
-
-        if (!matches.length) {
-          box.innerHTML = `<div class="search-item" style="color:var(--muted);cursor:default">Sin resultados para "${input.value}"</div>`;
-        } else {
-          box.innerHTML = matches.slice(0, 10).map(m => `
-            <div class="search-item" data-league="${m.leagueKey}" data-team="${m.team}">
-              <span class="team-cell">${teamBadge(m.team, m.leagueKey, true)} <strong>${m.team}</strong></span>
-              <span class="search-league">${m.leagueName}</span>
-            </div>
-          `).join("");
-          box.querySelectorAll(".search-item[data-team]").forEach(el => {
-            el.addEventListener("click", () => {
-              input.value = "";
-              box.classList.add("hidden");
-              openTeam(el.dataset.league, el.dataset.team);
-            });
-          });
-        }
+        box.innerHTML = matches.length ? matches.slice(0, 10).map(m => `<div class="search-item" data-league="${m.leagueKey}" data-team="${m.team}"><span class="team-cell">${teamBadge(m.team, m.leagueKey, "sm")} <strong>${m.team}</strong></span><span class="search-league">${m.leagueName}</span></div>`).join("") : `<div class="search-item" style="color:var(--muted);cursor:default">Sin resultados</div>`;
+        box.querySelectorAll(".search-item[data-team]").forEach(el => el.addEventListener("click", () => { input.value = ""; box.classList.add("hidden"); openTeam(el.dataset.league, el.dataset.team); }));
         box.classList.remove("hidden");
       });
-
-      document.addEventListener("click", e => {
-        if (!e.target.closest(".search-wrap")) box.classList.add("hidden");
-      });
+      document.addEventListener("click", e => { if (!e.target.closest(".search-wrap")) box.classList.add("hidden"); });
     }
 
     function bindEvents() {
       bindSegmented("sportSeg", "sport");
-      document.getElementById("btnViewScanner").addEventListener("click", () => { state.view = "scanner"; renderAll(); });
-      document.getElementById("btnViewTeam").addEventListener("click", () => { state.view = "team"; renderAll(); });
-
-      bindSegmented("scanSideSeg", "side");
-      bindSegmented("teamSideSeg", "side");
-      bindSegmented("scanDirSeg", "direction");
-      bindSegmented("teamDirSeg", "direction");
-      bindSegmented("scanVenueSeg", "venue");
-      bindSegmented("teamVenueSeg", "venue");
-      bindSegmented("scanTierSeg", "oppTier");
-      bindSegmented("teamTierSeg", "oppTier");
+      bindSegmented("mainViewSeg", "view");
+      bindSegmented("scanSideSeg", "side"); bindSegmented("teamSideSeg", "side");
+      bindSegmented("scanDirSeg", "direction"); bindSegmented("teamDirSeg", "direction");
+      bindSegmented("scanVenueSeg", "venue"); bindSegmented("teamVenueSeg", "venue");
+      bindSegmented("scanTierSeg", "oppTier"); bindSegmented("teamTierSeg", "oppTier");
       bindSegmented("scanSampleSeg", "sample");
 
       document.getElementById("scanLineMinus").addEventListener("click", () => adjustLine(-1));
@@ -1510,12 +1750,20 @@
 
       document.getElementById("swapBtn").addEventListener("click", () => {
         if (state.opp === "NONE") return;
-        const prevTeam = state.team;
-        state.team = state.opp;
-        state.opp = prevTeam;
-        if (state.venue === "H") state.venue = "A";
-        else if (state.venue === "A") state.venue = "H";
+        const t = state.team; state.team = state.opp; state.opp = t;
+        if (state.venue === "H") state.venue = "A"; else if (state.venue === "A") state.venue = "H";
         renderAll();
+      });
+
+      document.getElementById("btnRunCustomSim").addEventListener("click", () => {
+        const lg = rawData.leagues[state.league];
+        const h = document.getElementById("simHomeSel").value;
+        const a = document.getElementById("simAwaySel").value;
+        const r = document.getElementById("simRefSel").value || "";
+        if (!h || !a || h === a) { alert("Elegí dos equipos distintos."); return; }
+        state.customPred = simulateMatchJS(lg, h, a, r, "");
+        state.predEvLine = null;
+        renderPredictionsView();
       });
 
       document.getElementById("scanSort").addEventListener("change", e => { state.sortBy = e.target.value; renderScanner(); });
@@ -1524,20 +1772,15 @@
       document.getElementById("xiSlider").addEventListener("input", e => { state.xi = Number(e.target.value); renderTeamView(); });
       document.getElementById("useOppAdj").addEventListener("change", e => { state.useOppAdj = e.target.checked; renderTeamView(); });
       document.getElementById("bookOdds").addEventListener("input", e => { state.bookOdds = Number(e.target.value); renderTeamView(); });
-
       setupGlobalSearch();
     }
 
     function bootWithData(data) {
       const leagueKeys = Object.keys(data.leagues || {}).filter(k => Object.keys(data.leagues[k].teams || {}).length > 0);
-      if (!leagueKeys.length) {
-        document.getElementById("statusBox").innerHTML = "El archivo <strong>datos.json</strong> no contiene ligas con partidos todavía.";
-        return;
-      }
+      if (!leagueKeys.length) { document.getElementById("statusBox").innerHTML = "El archivo <strong>datos.json</strong> no contiene ligas todavía."; return; }
       rawData = data;
       const saved = localStorage.getItem("propedge_last_league");
       state.league = (saved && leagueKeys.includes(saved)) ? saved : leagueKeys[0];
-
       document.getElementById("updatedBadge").textContent = `Act: ${data.updated_at || "OK"}`;
       document.getElementById("statusBox").classList.add("hidden");
       document.getElementById("appContent").classList.remove("hidden");
@@ -1549,28 +1792,12 @@
       try {
         const res = await fetch(`./datos.json?v=${Date.now()}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        bootWithData(data);
+        bootWithData(await res.json());
       } catch (err) {
         document.getElementById("updatedBadge").textContent = "Modo manual";
-        document.getElementById("statusBox").innerHTML = `
-          <p>No se pudo leer <strong>datos.json</strong> automáticamente (${err.message}).</p>
-          <input type="file" id="manualJson" accept=".json" style="display:none" />
-          <button class="btn-primary" onclick="document.getElementById('manualJson').click()">Cargar datos.json</button>
-        `;
-        document.getElementById("manualJson").addEventListener("change", e => {
-          const file = e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = ev => {
-            try { bootWithData(JSON.parse(ev.target.result)); }
-            catch { alert("El archivo no es un JSON válido."); }
-          };
-          reader.readAsText(file);
-        });
+        document.getElementById("statusBox").innerHTML = `<p>No se pudo leer <strong>datos.json</strong> (${err.message}).</p>`;
       }
     }
-
     init();
   </script>
 </body>
