@@ -11,7 +11,9 @@ import pandas as pd
 import requests
 
 TEMPORADA = "2627"
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; PropEdgeBot/1.0)"}
+
+# Sin User-Agent custom: ESPN devuelve 403 a strings custom/browser y 200 al default de requests
+SESSION = requests.Session()
 
 EUROPA = {
     "premier":    {"nombre": "Premier League", "codigo": "E0",  "espn": "eng.1", "region": "europa"},
@@ -31,7 +33,6 @@ COLS_FD = [
     "FTHG", "FTAG", "HC", "AC", "HS", "AS", "HST", "AST", "HY", "AY"
 ]
 
-# Mapeo manual para abreviaturas clasicas de football-data.co.uk -> ESPN
 ALIASES = {
     "man city": "manchester city",
     "man united": "manchester united",
@@ -74,10 +75,30 @@ def norm(s):
     s = re.sub(r"[^a-z0-9 ]+", " ", s.lower()).strip()
     return re.sub(r"\s+", " ", s)
 
-def get_json(url, timeout=12):
-    r = requests.get(url, headers=HEADERS, timeout=timeout)
+def get_json(url, timeout=14):
+    r = SESSION.get(url, timeout=timeout)
     r.raise_for_status()
     return r.json()
+
+def meses_ultimos(cantidad=6):
+    hoy = datetime.now(timezone.utc)
+    y, m = hoy.year, hoy.month
+    out = []
+    for _ in range(cantidad):
+        out.append(f"{y}{m:02d}")
+        m -= 1
+        if m == 0:
+            m = 12
+            y -= 1
+    return out
+
+def extraer_logo_team(t):
+    if not isinstance(t, dict):
+        return ""
+    if t.get("logo"):
+        return t["logo"]
+    logos = t.get("logos") or []
+    return logos[0].get("href", "") if logos else ""
 
 def cargar_cache_anterior():
     if not os.path.exists("datos.json"):
@@ -90,7 +111,6 @@ def cargar_cache_anterior():
 
 # ================= ESPN HELPERS =================
 def espn_equipos(slug):
-    """Devuelve lista de equipos ESPN con nombres y logo oficial."""
     url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams?limit=60"
     out = []
     try:
@@ -99,33 +119,28 @@ def espn_equipos(slug):
             for lg in sp.get("leagues", []):
                 for item in lg.get("teams", []):
                     t = item.get("team", {})
-                    logos = t.get("logos", [])
-                    logo = logos[0].get("href") if logos else ""
                     out.append({
                         "id": str(t.get("id", "")),
                         "display": t.get("displayName", ""),
                         "short": t.get("shortDisplayName", ""),
                         "name": t.get("name", ""),
-                        "logo": logo,
+                        "logo": extraer_logo_team(t),
                     })
     except Exception as e:
         print(f"Aviso logos {slug}: {e}")
     return out
 
 def emparejar_espn(fd_name, lista_espn):
-    """Empareja nombre de football-data con un equipo de ESPN."""
     if not lista_espn:
         return None
     n = norm(fd_name)
     n_alias = ALIASES.get(n, n)
 
-    # 1. Match exacto por display/short/name
     for e in lista_espn:
         cands = {norm(e["display"]), norm(e["short"]), norm(e["name"])}
         if n in cands or n_alias in cands:
             return e
 
-    # 2. Inclusion de palabras
     tokens = set(n_alias.split())
     best, best_score = None, 0.0
     for e in lista_espn:
@@ -140,47 +155,57 @@ def emparejar_espn(fd_name, lista_espn):
     if best_score >= 0.45:
         return best
 
-    # 3. Difflib como ultimo recurso
     mapa = {norm(e["display"]): e for e in lista_espn}
     close = difflib.get_close_matches(n_alias, list(mapa.keys()), n=1, cutoff=0.6)
     return mapa[close[0]] if close else None
 
 def espn_proximos_partidos(slug, id_to_name=None, dias=14):
-    """Trae los proximos partidos programados de ESPN."""
+    """Consulta mes actual (y siguiente si cruza de mes) usando dates=YYYYMM."""
     hoy = datetime.now(timezone.utc)
-    ini = hoy.strftime("%Y%m%d")
-    fin = (hoy + timedelta(days=dias)).strftime("%Y%m%d")
-    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={ini}-{fin}"
+    limite = hoy + timedelta(days=dias)
+    hoy_str = hoy.strftime("%Y-%m-%d")
+    lim_str = limite.strftime("%Y-%m-%d")
+    meses = sorted({hoy.strftime("%Y%m"), limite.strftime("%Y%m")})
+
+    vistos = set()
     fixtures = []
-    try:
-        data = get_json(url)
-        for ev in data.get("events", []):
-            comp = (ev.get("competitions") or [{}])[0]
-            state = comp.get("status", {}).get("type", {}).get("state", "")
-            if state != "pre":
-                continue
-            home, away = None, None
-            for c in comp.get("competitors", []):
-                tid = str(c.get("team", {}).get("id", ""))
-                tname = c.get("team", {}).get("displayName", "")
-                mapped = id_to_name.get(tid) if id_to_name else tname
-                if c.get("homeAway") == "home":
-                    home = mapped
-                elif c.get("homeAway") == "away":
-                    away = mapped
-            if home and away:
-                fixtures.append({
-                    "date": ev.get("date", "")[:16],
-                    "home": home,
-                    "away": away,
-                })
-    except Exception as e:
-        print(f"Aviso fixture {slug}: {e}")
+    for ym in meses:
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={ym}&limit=200"
+        try:
+            data = get_json(url)
+            for ev in data.get("events", []):
+                eid = str(ev.get("id", ""))
+                if not eid or eid in vistos:
+                    continue
+                comp = (ev.get("competitions") or [{}])[0]
+                status = comp.get("status") or ev.get("status") or {}
+                state = status.get("type", {}).get("state", "")
+                ev_date = ev.get("date", "")
+                if state != "pre" or not (hoy_str <= ev_date[:10] <= lim_str):
+                    continue
+                home, away = None, None
+                for c in comp.get("competitors", []):
+                    tid = str(c.get("team", {}).get("id", ""))
+                    tname = c.get("team", {}).get("displayName", "")
+                    mapped = id_to_name.get(tid) if id_to_name else tname
+                    if c.get("homeAway") == "home":
+                        home = mapped
+                    elif c.get("homeAway") == "away":
+                        away = mapped
+                if home and away:
+                    vistos.add(eid)
+                    fixtures.append({
+                        "date": ev_date[:16],
+                        "home": home,
+                        "away": away,
+                    })
+        except Exception as e:
+            print(f"Aviso fixture {slug} ({ym}): {e}")
+
     fixtures.sort(key=lambda x: x["date"])
     return fixtures[:20]
 
 def calcular_ranking_y_tiers(teams_dict):
-    """Calcula tabla de posiciones y dificultad (top/mid/bot) desde los partidos."""
     tabla = {}
     for team, matches in teams_dict.items():
         pts = gf = ga = 0
@@ -249,7 +274,6 @@ def procesar_europa(info):
 
     equipos = dict(sorted(equipos.items()))
 
-    # Enriquecimiento con ESPN (logos + fixture)
     lista_espn = espn_equipos(info["espn"])
     logos, id_to_fd = {}, {}
     for fd_team in equipos.keys():
@@ -286,7 +310,7 @@ def _stat_int(stats_map, keys, default=None):
 def _bajar_resumen_espn(slug, event_id):
     url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary?event={event_id}"
     try:
-        data = get_json(url, timeout=10)
+        data = get_json(url, timeout=12)
         comp = (data.get("header", {}).get("competitions") or [{}])[0]
         fecha = comp.get("date", "")[:10]
         competitors = comp.get("competitors", [])
@@ -302,10 +326,11 @@ def _bajar_resumen_espn(slug, event_id):
         a_id = str(away_c["team"]["id"])
         h_name = home_c["team"]["displayName"]
         a_name = away_c["team"]["displayName"]
+        h_logo = extraer_logo_team(home_c["team"])
+        a_logo = extraer_logo_team(away_c["team"])
         h_goals = int(float(home_c.get("score", 0) or 0))
         a_goals = int(float(away_c.get("score", 0) or 0))
 
-        # Boxscore stats por equipo
         box_teams = data.get("boxscore", {}).get("teams", [])
         stats_by_id = {}
         for bt in box_teams:
@@ -339,6 +364,7 @@ def _bajar_resumen_espn(slug, event_id):
 
         return (
             h_name,
+            h_logo,
             {
                 "id": str(event_id), "date": fecha, "opp": a_name, "venue": "H",
                 "gf": h_goals, "ga": a_goals,
@@ -349,6 +375,7 @@ def _bajar_resumen_espn(slug, event_id):
                 "cards": hy, "cards_against": ay,
             },
             a_name,
+            a_logo,
             {
                 "id": str(event_id), "date": fecha, "opp": h_name, "venue": "A",
                 "gf": a_goals, "ga": h_goals,
@@ -364,8 +391,10 @@ def _bajar_resumen_espn(slug, event_id):
 
 def procesar_latam(clave, info, cache_anterior):
     slug = info["espn"]
-    # Recuperamos partidos ya descargados en corridas previas
-    prev_teams = cache_anterior.get("leagues", {}).get(clave, {}).get("teams", {})
+    prev_lg = cache_anterior.get("leagues", {}).get(clave, {})
+    prev_teams = prev_lg.get("teams", {})
+    logos = dict(prev_lg.get("logos", {}))
+
     equipos = {}
     conocidos = set()
     for tname, mlist in prev_teams.items():
@@ -374,41 +403,40 @@ def procesar_latam(clave, info, cache_anterior):
             if m.get("id"):
                 conocidos.add(str(m["id"]))
 
-    # Escaneamos los ultimos 150 dias en bloques de 30 dias (5 requests rapidos)
-    hoy = datetime.now(timezone.utc)
     nuevos_ids = []
     vistos = set()
-    for offset in range(0, 150, 30):
-        fin = (hoy - timedelta(days=offset)).strftime("%Y%m%d")
-        ini = (hoy - timedelta(days=offset + 29)).strftime("%Y%m%d")
-        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={ini}-{fin}&limit=200"
+    for ym in meses_ultimos(6):
+        url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={ym}&limit=200"
         try:
-            data = get_json(url, timeout=12)
+            data = get_json(url, timeout=14)
             for ev in data.get("events", []):
                 eid = str(ev.get("id", ""))
                 comp = (ev.get("competitions") or [{}])[0]
-                completed = comp.get("status", {}).get("type", {}).get("completed", False)
+                status = comp.get("status") or ev.get("status") or {}
+                completed = status.get("type", {}).get("completed", False)
                 if completed and eid and eid not in conocidos and eid not in vistos:
                     vistos.add(eid)
                     nuevos_ids.append(eid)
         except Exception as e:
-            print(f"Aviso bloque {slug} {ini}-{fin}: {e}")
+            print(f"Aviso mes {slug} ({ym}): {e}")
 
     print(f"{info['nombre']}: {len(nuevos_ids)} partidos nuevos para bajar")
 
-    # Descarga paralela solo de los partidos nuevos
     if nuevos_ids:
-        with ThreadPoolExecutor(max_workers=8) as pool:
+        with ThreadPoolExecutor(max_workers=6) as pool:
             futs = [pool.submit(_bajar_resumen_espn, slug, eid) for eid in nuevos_ids]
             for fut in as_completed(futs):
                 res = fut.result()
                 if not res:
                     continue
-                h_name, h_rec, a_name, a_rec = res
+                h_name, h_logo, h_rec, a_name, a_logo, a_rec = res
                 equipos.setdefault(h_name, []).append(h_rec)
                 equipos.setdefault(a_name, []).append(a_rec)
+                if h_logo:
+                    logos[h_name] = h_logo
+                if a_logo:
+                    logos[a_name] = a_logo
 
-    # Deduplicamos, ordenamos por fecha y dejamos max 38 partidos por equipo
     equipos_limpios = {}
     for tname, mlist in equipos.items():
         por_id = {m["id"]: m for m in mlist if m.get("id")}
@@ -417,11 +445,12 @@ def procesar_latam(clave, info, cache_anterior):
             equipos_limpios[tname] = ordenados
     equipos_limpios = dict(sorted(equipos_limpios.items()))
 
-    # Logos y fixture oficial desde ESPN
     lista_espn = espn_equipos(slug)
-    logos = {e["display"]: e["logo"] for e in lista_espn if e["display"] and e["logo"]}
+    for e in lista_espn:
+        if e["display"] and e["logo"]:
+            logos[e["display"]] = e["logo"]
+
     fixtures = espn_proximos_partidos(slug, id_to_name=None, dias=14)
-    # Solo mostramos fixtures cuyos equipos existan en nuestra tabla
     fixtures = [f for f in fixtures if f["home"] in equipos_limpios and f["away"] in equipos_limpios]
     ranks, tiers = calcular_ranking_y_tiers(equipos_limpios)
 
