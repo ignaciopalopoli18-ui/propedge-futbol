@@ -22,7 +22,7 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar pandas
-        run: pip install pandas
+        run: pip install pandas requests
 
       - name: Correr script de stats
         run: python actualizar_datos.py
