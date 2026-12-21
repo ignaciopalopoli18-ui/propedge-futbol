@@ -21,16 +21,37 @@ N_SIMS = 10000
 SESSION = requests.Session()
 
 EUROPA = {
-    "premier":    {"nombre": "Premier League", "codigo": "E0",  "espn": "eng.1", "region": "europa"},
-    "laliga":     {"nombre": "La Liga",        "codigo": "SP1", "espn": "esp.1", "region": "europa"},
-    "serie_a":    {"nombre": "Serie A",        "codigo": "I1",  "espn": "ita.1", "region": "europa"},
-    "bundesliga": {"nombre": "Bundesliga",     "codigo": "D1",  "espn": "ger.1", "region": "europa"},
-    "ligue_1":    {"nombre": "Ligue 1",        "codigo": "F1",  "espn": "fra.1", "region": "europa"},
+    "premier": {
+        "nombre": "Premier League", "codigo": "E0", "espn": "eng.1", "region": "europa",
+        "copas": [("eng.fa", "FA Cup"), ("eng.league_cup", "Carabao Cup")],
+    },
+    "laliga": {
+        "nombre": "La Liga", "codigo": "SP1", "espn": "esp.1", "region": "europa",
+        "copas": [("esp.copa_del_rey", "Copa del Rey"), ("esp.super_cup", "Supercopa")],
+    },
+    "serie_a": {
+        "nombre": "Serie A", "codigo": "I1", "espn": "ita.1", "region": "europa",
+        "copas": [("ita.coppa_italia", "Coppa Italia"), ("ita.super_cup", "Supercoppa")],
+    },
+    "bundesliga": {
+        "nombre": "Bundesliga", "codigo": "D1", "espn": "ger.1", "region": "europa",
+        "copas": [("ger.dfb_pokal", "DFB-Pokal")],
+    },
+    "ligue_1": {
+        "nombre": "Ligue 1", "codigo": "F1", "espn": "fra.1", "region": "europa",
+        "copas": [("fra.coupe_de_france", "Coupe de France")],
+    },
 }
 
 LATAM = {
-    "argentina": {"nombre": "Liga Argentina", "espn": "arg.1", "region": "latam"},
-    "brasil":    {"nombre": "Brasileirão",    "espn": "bra.1", "region": "latam"},
+    "argentina": {
+        "nombre": "Liga Argentina", "espn": "arg.1", "region": "latam",
+        "copas": [("arg.copa", "Copa Argentina"), ("arg.supercopa", "Supercopa Arg.")],
+    },
+    "brasil": {
+        "nombre": "Brasileirão", "espn": "bra.1", "region": "latam",
+        "copas": [("bra.copa_do_brazil", "Copa do Brasil")],
+    },
 }
 
 COLS_FD_CORE = [
@@ -164,7 +185,27 @@ def emparejar_espn(fd_name, lista_espn):
     close = difflib.get_close_matches(n_alias, list(mapa.keys()), n=1, cutoff=0.6)
     return mapa[close[0]] if close else None
 
-def espn_proximos_partidos(slug, id_to_name=None, dias=14):
+def emparejar_arbitro(ref_name, ref_bias_dict):
+    """Cruza nombres completos de ESPN ('Anthony Taylor') con abreviados ('A Taylor')."""
+    if not ref_name or not ref_bias_dict:
+        return ""
+    if ref_name in ref_bias_dict:
+        return ref_name
+    nr = norm(ref_name)
+    parts = nr.split()
+    if not parts:
+        return ""
+    for k in ref_bias_dict.keys():
+        nk = norm(k)
+        if nk == nr:
+            return k
+        kp = nk.split()
+        if len(parts) >= 2 and len(kp) >= 2:
+            if parts[-1] == kp[-1] and parts[0][0] == kp[0][0]:
+                return k
+    return ""
+
+def espn_proximos_partidos(slug, id_to_name=None, valid_names=None, dias=14, comp_name="", is_cup=False):
     hoy = datetime.now(timezone.utc)
     limite = hoy + timedelta(days=dias)
     hoy_str = hoy.strftime("%Y-%m-%d")
@@ -187,32 +228,66 @@ def espn_proximos_partidos(slug, id_to_name=None, dias=14):
                 ev_date = ev.get("date", "")
                 if state != "pre" or not (hoy_str <= ev_date[:10] <= lim_str):
                     continue
+
                 home, away = None, None
                 for c in comp.get("competitors", []):
                     tid = str(c.get("team", {}).get("id", ""))
                     tname = c.get("team", {}).get("displayName", "")
                     mapped = id_to_name.get(tid) if id_to_name else tname
+                    if not mapped and valid_names and tname in valid_names:
+                        mapped = tname
                     if c.get("homeAway") == "home":
                         home = mapped
                     elif c.get("homeAway") == "away":
                         away = mapped
+
+                if valid_names and (home not in valid_names or away not in valid_names):
+                    continue
+
                 officials = comp.get("officials") or []
                 ref_name = ""
                 if officials and isinstance(officials[0], dict):
                     ref_name = officials[0].get("displayName") or officials[0].get("fullName") or ""
-                if home and away:
+
+                neutral = bool(comp.get("neutralSite", False))
+                if home and away and home != away:
                     vistos.add(eid)
                     fixtures.append({
                         "date": ev_date[:16],
                         "home": home,
                         "away": away,
                         "ref": ref_name,
+                        "comp": comp_name,
+                        "is_cup": is_cup,
+                        "neutral": neutral,
                     })
         except Exception as e:
             print(f"Aviso fixture {slug} ({ym}): {e}")
 
     fixtures.sort(key=lambda x: x["date"])
-    return fixtures[:20]
+    return fixtures
+
+def combinar_fixtures_liga_y_copas(info, id_to_name=None, valid_names=None, dias=14):
+    """Trae proximos partidos de la liga y suma los cruces entre equipos de Primera en copas/supercopas."""
+    todos = espn_proximos_partidos(
+        info["espn"], id_to_name=id_to_name, valid_names=valid_names,
+        dias=dias, comp_name="", is_cup=False
+    )
+    vistos = {(f["date"][:10], f["home"], f["away"]) for f in todos}
+
+    for cup_slug, cup_label in info.get("copas", []):
+        cup_fx = espn_proximos_partidos(
+            cup_slug, id_to_name=id_to_name, valid_names=valid_names,
+            dias=dias, comp_name=cup_label, is_cup=True
+        )
+        for f in cup_fx:
+            key = (f["date"][:10], f["home"], f["away"])
+            if key not in vistos:
+                vistos.add(key)
+                todos.append(f)
+
+    todos.sort(key=lambda x: x["date"])
+    return todos[:30]
 
 def calcular_ranking_y_tiers(teams_dict):
     tabla = {}
@@ -247,7 +322,6 @@ def calcular_ranking_y_tiers(teams_dict):
 
 # ================= EXTRACCION DE PARTIDOS UNICOS =================
 def extraer_partidos_unicos(teams_dict):
-    """Reconstruye la lista cronologica de partidos unicos desde teams_dict."""
     partidos = []
     vistos = set()
     for team, mlist in teams_dict.items():
@@ -316,16 +390,11 @@ def calcular_elo_cronologico(partidos, equipos, elo_inicial=None):
 
     return out, elos
 
-# ================= CAPA 2: GLM POISSON REGULARIZADO (RIDGE + ELO + ARBITRO) =================
+# ================= CAPA 2: GLM POISSON REGULARIZADO =================
 def ajustar_glm_stat(partidos, equipos, stat, xi=XI_MODELO, usar_arbitros=False):
-    """
-    Ajusta log(mu_ij) = beta0 + home_adv*I(home) + elo_slope*dElo + atk[i] + def[j] (+ ref[r])
-    minimizando log-verosimilitud negativa de Poisson ponderada + penalizacion Ridge (L2).
-    """
     n_eq = len(equipos)
     t_idx = {t: i for i, t in enumerate(equipos)}
 
-    # Construccion de filas (2 por partido: ataque local y ataque visitante)
     validos = [p for p in partidos if f"{stat}_h" in p and f"{stat}_a" in p]
     if len(validos) < 12:
         return None
@@ -360,7 +429,6 @@ def ajustar_glm_stat(partidos, equipos, stat, xi=XI_MODELO, usar_arbitros=False)
         ri = r_idx.get(p.get("ref", "").strip(), -1) if usar_arbitros else -1
         ediff = (p["elo_h"] - p["elo_a"]) / 400.0
 
-        # Fila Local
         atk_i[2 * k] = hi
         def_i[2 * k] = ai
         ref_i[2 * k] = ri
@@ -369,7 +437,6 @@ def ajustar_glm_stat(partidos, equipos, stat, xi=XI_MODELO, usar_arbitros=False)
         y[2 * k] = p[f"{stat}_h"]
         w[2 * k] = wt
 
-        # Fila Visitante
         atk_i[2 * k + 1] = ai
         def_i[2 * k + 1] = hi
         ref_i[2 * k + 1] = ri
@@ -383,7 +450,6 @@ def ajustar_glm_stat(partidos, equipos, stat, xi=XI_MODELO, usar_arbitros=False)
         return None
     w = w / np.mean(w)
 
-    # Regularizacion Ridge adaptada a la escala del stat (equivalente a prior Gaussiano jerarquico)
     lam_team = max(2.5, mean_y * 1.4)
     lam_elo = 3.0
     lam_ref = max(3.5, mean_y * 2.0)
@@ -433,7 +499,6 @@ def ajustar_glm_stat(partidos, equipos, stat, xi=XI_MODELO, usar_arbitros=False)
     df = th[3 + n_eq:3 + 2 * n_eq]
     rf = th[3 + 2 * n_eq:] if n_ref > 0 else np.array([])
 
-    # Predicciones in-sample para estimar sobredispersión (alpha) y correlación residual (rho)
     eta = b0 + h_adv * is_h + e_slp * d_elo + atk[atk_i] + df[def_i]
     if n_ref > 0:
         eta[has_ref_mask] += rf[ref_valid_idx]
@@ -443,7 +508,6 @@ def ajustar_glm_stat(partidos, equipos, stat, xi=XI_MODELO, usar_arbitros=False)
     den_a = float(np.sum(w * (mu ** 2)))
     alpha = max(0.0, min(1.5, num_a / den_a)) if den_a > 1e-6 else 0.0
 
-    # Correlacion residual dentro del mismo partido (Local vs Visitante)
     res_h = (y[0::2] - mu[0::2]) / np.sqrt(np.maximum(mu[0::2], 0.25))
     res_a = (y[1::2] - mu[1::2]) / np.sqrt(np.maximum(mu[1::2], 0.25))
     if len(res_h) >= 10 and np.std(res_h) > 1e-6 and np.std(res_a) > 1e-6:
@@ -465,7 +529,6 @@ def ajustar_glm_stat(partidos, equipos, stat, xi=XI_MODELO, usar_arbitros=False)
         "ref_bias": {r: round(float(rf[i]), 5) for i, r in enumerate(refs)},
     }
 
-    # Para goles, estimamos parametro rho_dc de Dixon-Coles (marcadores bajos)
     if stat == "goals":
         mu_h_arr = mu[0::2]
         mu_a_arr = mu[1::2]
@@ -493,7 +556,6 @@ def ajustar_glm_stat(partidos, equipos, stat, xi=XI_MODELO, usar_arbitros=False)
     return modelo
 
 def estimar_tasas_atajada(partidos, equipos, xi=XI_MODELO):
-    """Tasa de atajada por equipo con shrinkage Beta-Binomial hacia la media de liga."""
     if not partidos:
         return 0.68, {t: 0.68 for t in equipos}
     max_day = max(p["days"] for p in partidos)
@@ -525,7 +587,6 @@ def estimar_tasas_atajada(partidos, equipos, xi=XI_MODELO):
     return round(league_p, 4), rates
 
 def resumen_arbitros(partidos, cards_model):
-    """Estadisticas historicas y sesgo regularizado por arbitro."""
     stats = {}
     for p in partidos:
         rf = p.get("ref", "").strip()
@@ -553,15 +614,21 @@ def resumen_arbitros(partidos, cards_model):
     return dict(sorted(out.items(), key=lambda kv: kv[1]["avg_yellows"], reverse=True))
 
 # ================= CAPA 3: DIXON-COLES + COPULA MONTE CARLO =================
-def predecir_mu(modelo, home, away, elo_h, elo_a, ref=""):
+def predecir_mu(modelo, home, away, elo_h, elo_a, ref="", neutral=False):
     ediff = (elo_h - elo_a) / 400.0
-    rb = modelo.get("ref_bias", {}).get(ref, 0.0) if ref else 0.0
+    rb_map = modelo.get("ref_bias", {})
+    ref_key = emparejar_arbitro(ref, rb_map) if ref else ""
+    rb = rb_map.get(ref_key, 0.0) if ref_key else 0.0
+
+    h_term = 0.5 * modelo["home_adv"] if neutral else modelo["home_adv"]
+    a_term = 0.5 * modelo["home_adv"] if neutral else 0.0
+
     eta_h = (
-        modelo["beta0"] + modelo["home_adv"] + modelo["elo_slope"] * ediff
+        modelo["beta0"] + h_term + modelo["elo_slope"] * ediff
         + modelo["atk"].get(home, 0.0) + modelo["def"].get(away, 0.0) + rb
     )
     eta_a = (
-        modelo["beta0"] - modelo["elo_slope"] * ediff
+        modelo["beta0"] + a_term - modelo["elo_slope"] * ediff
         + modelo["atk"].get(away, 0.0) + modelo["def"].get(home, 0.0) + rb
     )
     return math.exp(max(-4.0, min(4.5, eta_h))), math.exp(max(-4.0, min(4.5, eta_a)))
@@ -570,24 +637,21 @@ def dixon_coles_resumen(mu_h, mu_a, rho_dc):
     max_g = 9
     gh = np.arange(max_g)
     ga = np.arange(max_g)
-    # PMF Poisson vectorizado
     fact = np.array([math.factorial(i) for i in range(max_g)], dtype=np.float64)
     pmf_h = np.exp(-mu_h) * (mu_h ** gh) / fact
     pmf_a = np.exp(-mu_a) * (mu_a ** ga) / fact
     mat = np.outer(pmf_h, pmf_a)
 
-    # Ajuste Dixon-Coles en marcadores bajos
     mat[0, 0] *= max(0.05, 1.0 - mu_h * mu_a * rho_dc)
     mat[0, 1] *= max(0.05, 1.0 + mu_h * rho_dc)
     mat[1, 0] *= max(0.05, 1.0 + mu_a * rho_dc)
     mat[1, 1] *= max(0.05, 1.0 - rho_dc)
     mat = mat / np.sum(mat)
 
-    p1 = float(np.sum(np.tril(mat, k=-1)))  # i > j -> rows > cols? Wait: mat[i, j] has i=home, j=away -> tril(k=-1) is i > j!
+    p1 = float(np.sum(np.tril(mat, k=-1)))
     px = float(np.sum(np.diag(mat)))
     p2 = float(np.sum(np.triu(mat, k=1)))
 
-    # Over 2.5 y BTTS
     p_o25 = 0.0
     p_btts = 0.0
     scores = []
@@ -693,7 +757,6 @@ def simular_atajadas_condicional(sim_sot_h, sim_sot_a, p_save_h, p_save_a, seed)
 
 # ================= CAPA 4: BACKTEST WALK-FORWARD =================
 def backtest_liga(partidos, equipos, stats_eval):
-    """Evaluacion estricta out-of-sample sobre el ultimo 25% de partidos (max 40)."""
     if len(partidos) < 32:
         return None
     n_test = min(40, max(10, len(partidos) // 4))
@@ -703,14 +766,12 @@ def backtest_liga(partidos, equipos, stats_eval):
 
     train_elo, elos = calcular_elo_cronologico(train_raw, equipos)
 
-    # Entrenamos modelos SOLO con train_raw
     modelos = {}
     for st in ["goals"] + stats_eval:
         mod = ajustar_glm_stat(train_elo, equipos, st, xi=XI_MODELO, usar_arbitros=(st == "cards"))
         if mod:
             modelos[st] = mod
 
-    # Promedio simple por equipo SOLO con train_raw (linea base)
     base_avg = {}
     for st in stats_eval:
         vals_t = {t: [] for t in equipos}
@@ -723,7 +784,6 @@ def backtest_liga(partidos, equipos, stats_eval):
         lg_m = float(np.mean(all_v)) if all_v else 1.0
         base_avg[st] = {t: (float(np.mean(v)) if v else lg_m) for t, v in vals_t.items()}
 
-    # Evaluamos secuencialmente sobre test_raw actualizando Elo sin re-entrenar GLM
     err_mod = {st: [] for st in stats_eval}
     err_base = {st: [] for st in stats_eval}
     brier_1x2 = []
@@ -757,7 +817,6 @@ def backtest_liga(partidos, equipos, stats_eval):
             err_mod[st].append(abs(pred_tot - real_tot))
             err_base[st].append(abs(naive_tot - real_tot))
 
-        # Actualizamos Elo causalmente despues de observar el partido
         exp_h = 1.0 / (1.0 + 10.0 ** (-(rh + 65.0 - ra) / 400.0))
         res_h = 1.0 if p["goals_h"] > p["goals_a"] else (0.5 if p["goals_h"] == p["goals_a"] else 0.0)
         delta = 24.0 * math.log(abs(p["goals_h"] - p["goals_a"]) + 1.7) * (res_h - exp_h)
@@ -784,7 +843,7 @@ def backtest_liga(partidos, equipos, stats_eval):
         "stats": res_stats,
     }
 
-# ================= CONSTRUCCION DEL MOTOR PREDICTIVO POR LIGA =================
+# ================= MOTOR PREDICTIVO POR LIGA (+ COPAS) =================
 def construir_motor_predictivo(teams_dict, fixtures, has_offsides=False):
     equipos = sorted(teams_dict.keys())
     partidos_raw = extraer_partidos_unicos(teams_dict)
@@ -803,27 +862,31 @@ def construir_motor_predictivo(teams_dict, fixtures, has_offsides=False):
     lg_save_p, save_rates = estimar_tasas_atajada(partidos_elo, equipos)
     referees = resumen_arbitros(partidos_elo, modelos.get("cards"))
 
-    # Proyecciones Monte Carlo para cada partido futuro
     predictions = []
     for fx in fixtures:
         h, a = fx["home"], fx["away"]
         if h not in elos_act or a not in elos_act:
             continue
         eh, ea = elos_act[h], elos_act[a]
-        ref_fx = fx.get("ref", "")
+        ref_raw = fx.get("ref", "")
+        ref_matched = emparejar_arbitro(ref_raw, (modelos.get("cards") or {}).get("ref_bias", {})) or ref_raw
+        is_neutral = bool(fx.get("neutral", False))
 
         pred = {
             "date": fx["date"],
             "home": h,
             "away": a,
-            "ref": ref_fx,
+            "ref": ref_matched,
+            "comp": fx.get("comp", ""),
+            "is_cup": bool(fx.get("is_cup", False)),
+            "neutral": is_neutral,
             "elo_h": round(eh, 0),
             "elo_a": round(ea, 0),
             "stats": {},
         }
 
         if "goals" in modelos:
-            mu_gh, mu_ga = predecir_mu(modelos["goals"], h, a, eh, ea)
+            mu_gh, mu_ga = predecir_mu(modelos["goals"], h, a, eh, ea, neutral=is_neutral)
             pred["goals"] = dixon_coles_resumen(mu_gh, mu_ga, modelos["goals"].get("rho_dc", 0.0))
 
         sim_sot_h = sim_sot_a = None
@@ -831,16 +894,16 @@ def construir_motor_predictivo(teams_dict, fixtures, has_offsides=False):
             mod = modelos.get(st)
             if not mod:
                 continue
-            rf = ref_fx if st == "cards" else ""
-            mu_h, mu_a = predecir_mu(mod, h, a, eh, ea, ref=rf)
-            seed = zlib.crc32(f"{fx['date']}_{h}_{a}_{st}".encode()) & 0xFFFFFFFF
+            rf = ref_matched if st == "cards" else ""
+            mu_h, mu_a = predecir_mu(mod, h, a, eh, ea, ref=rf, neutral=is_neutral)
+            seed = zlib.crc32(f"{fx['date']}_{h}_{a}_{fx.get('comp','')}_{st}".encode()) & 0xFFFFFFFF
             sh, sa, resumen = simular_stat_copula(mu_h, mu_a, mod["alpha"], mod["rho"], seed)
             pred["stats"][st] = resumen
             if st == "sot":
                 sim_sot_h, sim_sot_a = sh, sa
 
         if sim_sot_h is not None and sim_sot_a is not None:
-            seed_sv = zlib.crc32(f"{fx['date']}_{h}_{a}_saves".encode()) & 0xFFFFFFFF
+            seed_sv = zlib.crc32(f"{fx['date']}_{h}_{a}_{fx.get('comp','')}_saves".encode()) & 0xFFFFFFFF
             pred["stats"]["saves"] = simular_atajadas_condicional(
                 sim_sot_h, sim_sot_a,
                 save_rates.get(h, lg_save_p),
@@ -862,7 +925,7 @@ def construir_motor_predictivo(teams_dict, fixtures, has_offsides=False):
         "backtest": backtest,
     }
 
-# ================= EUROPA (FOOTBALL-DATA + ESPN) =================
+# ================= EUROPA (FOOTBALL-DATA + ESPN + COPAS) =================
 def procesar_europa(info):
     url = f"https://www.football-data.co.uk/mmz4281/{TEMPORADA}/{info['codigo']}.csv"
     df = pd.read_csv(url)
@@ -918,7 +981,9 @@ def procesar_europa(info):
                 logos[fd_team] = match["logo"]
             id_to_fd[match["id"]] = fd_team
 
-    fixtures = espn_proximos_partidos(info["espn"], id_to_name=id_to_fd, dias=14)
+    fixtures = combinar_fixtures_liga_y_copas(
+        info, id_to_name=id_to_fd, valid_names=set(equipos.keys()), dias=14
+    )
     ranks, tiers = calcular_ranking_y_tiers(equipos)
     motor = construir_motor_predictivo(equipos, fixtures, has_offsides=False)
 
@@ -934,7 +999,7 @@ def procesar_europa(info):
         **motor,
     }
 
-# ================= LATAM (ESPN + CACHE INCREMENTAL) =================
+# ================= LATAM (ESPN + CACHE INCREMENTAL + COPAS) =================
 def _stat_int(stats_map, keys, default=None):
     for k in keys:
         if k in stats_map:
@@ -1050,7 +1115,6 @@ def procesar_latam(clave, info, cache_anterior):
     prev_teams = prev_lg.get("teams", {})
     logos = dict(prev_lg.get("logos", {}))
 
-    # Solo reutilizamos del cache partidos que ya tengan el esquema V4 (fouls/offsides/ref)
     equipos = {}
     conocidos = set()
     for tname, mlist in prev_teams.items():
@@ -1104,12 +1168,16 @@ def procesar_latam(clave, info, cache_anterior):
     equipos_limpios = dict(sorted(equipos_limpios.items()))
 
     lista_espn = espn_equipos(slug)
+    id_to_latam = {}
     for e in lista_espn:
         if e["display"] and e["logo"]:
             logos[e["display"]] = e["logo"]
+        if e["id"] and e["display"] in equipos_limpios:
+            id_to_latam[e["id"]] = e["display"]
 
-    fixtures = espn_proximos_partidos(slug, id_to_name=None, dias=14)
-    fixtures = [f for f in fixtures if f["home"] in equipos_limpios and f["away"] in equipos_limpios]
+    fixtures = combinar_fixtures_liga_y_copas(
+        info, id_to_name=id_to_latam, valid_names=set(equipos_limpios.keys()), dias=14
+    )
     ranks, tiers = calcular_ranking_y_tiers(equipos_limpios)
     motor = construir_motor_predictivo(equipos_limpios, fixtures, has_offsides=True)
 
@@ -1130,7 +1198,7 @@ def main():
     salida = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "season": TEMPORADA,
-        "model_version": "V4-Elo-RidgeGLM-CopulaMC",
+        "model_version": "V4.1-Elo-RidgeGLM-CopulaMC-Cups",
         "leagues": {}
     }
 
@@ -1138,7 +1206,8 @@ def main():
         try:
             salida["leagues"][clave] = procesar_europa(info)
             lg = salida["leagues"][clave]
-            print(f"OK Europa: {lg['name']} ({len(lg['teams'])} eq, {len(lg['predictions'])} pred, {len(lg['referees'])} arb)")
+            cups_cnt = sum(1 for p in lg["predictions"] if p.get("is_cup"))
+            print(f"OK Europa: {lg['name']} ({len(lg['teams'])} eq, {len(lg['predictions'])} pred [{cups_cnt} copa], {len(lg['referees'])} arb)")
         except Exception as e:
             print(f"Error Europa {info['nombre']}: {e}")
             if clave in cache_prev.get("leagues", {}):
@@ -1148,7 +1217,8 @@ def main():
         try:
             salida["leagues"][clave] = procesar_latam(clave, info, cache_prev)
             lg = salida["leagues"][clave]
-            print(f"OK Latam: {lg['name']} ({len(lg['teams'])} eq, {len(lg['predictions'])} pred, {len(lg['referees'])} arb)")
+            cups_cnt = sum(1 for p in lg["predictions"] if p.get("is_cup"))
+            print(f"OK Latam: {lg['name']} ({len(lg['teams'])} eq, {len(lg['predictions'])} pred [{cups_cnt} copa], {len(lg['referees'])} arb)")
         except Exception as e:
             print(f"Error Latam {info['nombre']}: {e}")
             if clave in cache_prev.get("leagues", {}):
