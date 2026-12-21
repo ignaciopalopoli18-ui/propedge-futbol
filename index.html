@@ -10,15 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg:#0B1528; --panel:#101E38; --panel-2:#152747; --panel-hover:#1A3056;
-      --border:rgba(255,255,255,0.085); --border-strong:rgba(255,255,255,0.17);
-      --text:#FFFFFF; --text-soft:#E2E8F0; --muted:#8FA3C0;
-      --cyan:#38BDF8; --cyan-bright:#7DD3FC; --cyan-bg:rgba(56,189,248,0.14); --cyan-border:rgba(56,189,248,0.45);
-      --green:#10B981; --green-bright:#34D399; --green-bg:rgba(16,185,129,0.14);
-      --red:#F43F5E; --red-soft:#FB7185; --red-bg:rgba(244,63,94,0.14);
-      --amber:#F59E0B; --amber-bg:rgba(245,158,11,0.14);
-      --purple:#A78BFA; --purple-bg:rgba(167,139,250,0.16);
+    :root{
+      --bg:#0B1528;--panel:#101E38;--panel-2:#152747;--panel-hover:#1A3056;
+      --border:rgba(255,255,255,0.085);--border-strong:rgba(255,255,255,0.17);
+      --text:#FFFFFF;--text-soft:#E2E8F0;--muted:#8FA3C0;
+      --cyan:#38BDF8;--cyan-bright:#7DD3FC;--cyan-bg:rgba(56,189,248,0.14);--cyan-border:rgba(56,189,248,0.45);
+      --green:#10B981;--green-bright:#34D399;--green-bg:rgba(16,185,129,0.14);
+      --red:#F43F5E;--red-soft:#FB7185;--red-bg:rgba(244,63,94,0.14);
+      --amber:#F59E0B;--amber-bg:rgba(245,158,11,0.14);
+      --purple:#A78BFA;--purple-bg:rgba(167,139,250,0.16);
       --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
     }
     *{box-sizing:border-box;margin:0;padding:0}
@@ -36,8 +36,8 @@
     select,input[type="number"],input[type="text"]{background:rgba(16,30,56,0.95);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s}
     select:focus,input[type="number"]:focus,input[type="text"]:focus{border-color:var(--cyan)}
 
-    header{background:rgba(11,21,40,0.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:60}
-    .header-inner{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    header{background:rgba(11,21,40,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:60}
+    .header-inner{max-width:1420px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
     .brand-group{display:flex;align-items:center;gap:14px}
     .brand{display:flex;align-items:center;gap:10px}
     .nova-mark{width:32px;height:32px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(56,189,248,0.32))}
@@ -48,7 +48,7 @@
     .brand-sub{font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:2px}
     .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:inline-block}
 
-    .search-wrap{position:relative;flex:1;min-width:180px;max-width:280px}
+    .search-wrap{position:relative;flex:1;min-width:180px;max-width:270px}
     .search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
     .search-input{width:100%;padding:7px 10px 7px 34px;font-size:12.5px;border-radius:9px}
     .search-input::placeholder{color:var(--muted)}
@@ -73,7 +73,7 @@
     .segmented button.active-under{background:var(--purple-bg);border-color:rgba(167,139,250,0.55);color:#DDD6FE;font-weight:700}
 
     .league-bar{background:rgba(11,21,40,0.78);border-bottom:1px solid var(--border)}
-    .league-inner{max-width:1280px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none}
+    .league-inner{max-width:1420px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none}
     .league-inner::-webkit-scrollbar,.market-inner::-webkit-scrollbar{display:none}
     .region-group{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
     .region-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-right:2px}
@@ -83,29 +83,68 @@
     .league-pill.active{background:var(--cyan-bg);border-color:var(--cyan-border);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(56,189,248,0.16)}
 
     .market-bar{background:rgba(16,30,56,0.52);border-bottom:1px solid var(--border)}
-    .market-inner{max-width:1280px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+    .market-inner{max-width:1420px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
     .market-tab{background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted);padding:11px 13px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:all .15s;font-family:inherit}
     .market-tab:hover{color:var(--text)}
     .market-tab.active{color:var(--cyan-bright);border-bottom-color:var(--cyan)}
 
-    main{max-width:1280px;margin:0 auto;padding:18px 16px 64px}
+    /* LAYOUT PRINCIPAL + AGENDA LATERAL */
+    main{max-width:1420px;margin:0 auto;padding:18px 16px 64px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:18px;align-items:start}
+    .agenda-aside{position:sticky;top:76px}
+    .agenda-card{background:linear-gradient(180deg,rgba(18,34,63,0.95),rgba(13,25,48,0.96));border:1px solid var(--border-strong);border-radius:14px;padding:14px;box-shadow:0 12px 32px rgba(3,8,20,0.42);position:relative}
+    .agenda-card::before{content:"";position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.6),transparent)}
+    .agenda-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .agenda-title{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+    .cal-box{background:rgba(9,17,33,0.72);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px}
+    .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+    .cal-month{font-size:11.5px;font-weight:700;text-transform:capitalize;color:var(--text-soft)}
+    .cal-nav button{background:transparent;border:1px solid var(--border);color:var(--muted);width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:12px}
+    .cal-nav button:hover{color:#fff;border-color:var(--cyan-border)}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+    .cal-dow{font-size:9.5px;color:var(--muted);font-weight:700;padding-bottom:4px}
+    .cal-day{position:relative;height:28px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text-soft);font-size:11px;font-family:var(--mono);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .12s}
+    .cal-day:hover{background:var(--panel-2)}
+    .cal-day.muted{color:rgba(143,163,192,0.35);cursor:default}
+    .cal-day.today{border-color:rgba(56,189,248,0.45);color:var(--cyan-bright);font-weight:800}
+    .cal-day.selected{background:var(--cyan-bg);border-color:var(--cyan);color:#fff;font-weight:800}
+    .cal-dot{width:4px;height:4px;border-radius:50%;background:var(--cyan);position:absolute;bottom:2px}
+    .cal-dot.cup{background:var(--amber)}
+    .agenda-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px}
+    .agenda-quick button{background:rgba(11,21,40,0.75);border:1px solid var(--border);color:var(--muted);padding:5px 4px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .14s}
+    .agenda-quick button:hover{color:#fff;border-color:var(--border-strong)}
+    .agenda-quick button.active{background:var(--cyan-bg);border-color:var(--cyan-border);color:var(--cyan-bright)}
+    .agenda-list{max-height:430px;overflow-y:auto;padding-right:2px;display:flex;flex-direction:column;gap:7px}
+    .agenda-list::-webkit-scrollbar{width:5px}
+    .agenda-list::-webkit-scrollbar-thumb{background:rgba(143,163,192,0.25);border-radius:999px}
+    .ag-item{background:rgba(11,21,40,0.76);border:1px solid var(--border);border-radius:9px;padding:9px 10px;cursor:pointer;transition:all .14s}
+    .ag-item:hover{border-color:var(--cyan-border);background:var(--panel-2);transform:translateX(2px)}
+    .ag-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;font-size:10px;font-family:var(--mono);color:var(--muted)}
+    .ag-time{color:var(--cyan-bright);font-weight:700}
+    .ag-row{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:600;padding:1.5px 0}
+    .ag-xg{font-size:10.5px;color:var(--muted);font-family:var(--mono)}
+    .ag-empty{text-align:center;padding:18px 10px;color:var(--muted);font-size:12px;background:rgba(11,21,40,0.5);border:1px dashed var(--border);border-radius:9px}
+
     .note-banner{background:var(--cyan-bg);border:1px solid rgba(56,189,248,0.3);color:#E0F2FE;border-radius:10px;padding:9px 14px;font-size:12.5px;margin-bottom:14px;display:none}
     .card{background:linear-gradient(180deg,rgba(18,34,63,0.92),rgba(14,27,51,0.94));border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:16px;box-shadow:0 10px 30px rgba(3,8,20,0.38);position:relative}
     .card-hl::before{content:"";position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.55),transparent);pointer-events:none}
 
     .detail-panel{animation:fadeIn .2s ease}
     .detail-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-    .btn-back{background:var(--cyan-bg);border:1px solid var(--cyan-border);color:var(--cyan-bright);height:36px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:7px;transition:all .15s}
+    .btn-back{background:var(--cyan-bg);border:1px solid var(--cyan-border);color:var(--cyan-bright);height:35px;padding:0 13px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:7px;transition:all .15s}
     .btn-back:hover{background:rgba(56,189,248,0.25);color:#fff}
+    .btn-share{background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.48);color:#FCD34D;height:34px;padding:0 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+    .btn-share:hover{background:rgba(245,158,11,0.25);color:#fff}
     .hero-ref-wrap{margin-top:9px;display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center}
-    .hero-ref-select{padding:4px 8px;font-size:11.5px;border-radius:7px;background:rgba(11,21,40,0.9);border:1px solid var(--border-strong);color:var(--text-soft);max-width:230px}
+    .hero-ref-select{padding:4px 8px;font-size:11.5px;border-radius:7px;background:rgba(11,21,40,0.9);border:1px solid var(--border-strong);color:var(--text-soft);max-width:225px}
 
-    .team-cell{display:inline-flex;align-items:center;gap:8px}
+    .team-cell{display:inline-flex;align-items:center;gap:7px;min-width:0}
+    .team-name-trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .team-logo-img{width:24px;height:24px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.4))}
-    .team-logo-img.sm{width:18px;height:18px}
+    .team-logo-img.sm{width:17px;height:17px}
     .team-logo-img.lg{width:44px;height:44px}
     .team-avatar{width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;font-size:9.5px;font-weight:800;color:#fff;flex-shrink:0;border:1px solid rgba(255,255,255,0.16)}
-    .team-avatar.sm{width:18px;height:18px;font-size:8px;border-radius:4px}
+    .team-avatar.sm{width:17px;height:17px;font-size:7.5px;border-radius:4px}
     .team-avatar.lg{width:44px;height:44px;font-size:14px;border-radius:10px}
 
     .controls-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:11px}
@@ -123,46 +162,47 @@
     .stepper button:hover{background:rgba(56,189,248,0.12);color:var(--cyan-bright)}
     .stepper span{min-width:48px;text-align:center;font-weight:800;font-size:13.5px;color:var(--amber);font-family:var(--mono)}
 
-    .radar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px}
-    .radar-card{background:rgba(11,21,40,0.8);border:1px solid var(--border);border-radius:11px;padding:12px 13px;cursor:pointer;transition:all .15s}
+    .radar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px}
+    .radar-card{background:rgba(11,21,40,0.8);border:1px solid var(--border);border-radius:11px;padding:11px 12px;cursor:pointer;transition:all .15s}
     .radar-card:hover{border-color:var(--cyan-border);transform:translateY(-2px);background:var(--panel-2)}
     .radar-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;font-size:10.5px;color:var(--muted)}
-    .radar-date{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:var(--mono);color:var(--text-soft);opacity:0.9;margin-bottom:6px}
-    .radar-match{font-size:13px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .radar-pick{font-size:12px;color:var(--cyan-bright);font-weight:600;margin-bottom:7px}
-    .radar-foot{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-family:var(--mono)}
+    .radar-date{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-family:var(--mono);color:var(--text-soft);opacity:0.9;margin-bottom:5px}
+    .radar-match{font-size:12.5px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .radar-pick{font-size:11.5px;color:var(--cyan-bright);font-weight:600;margin-bottom:6px}
+    .radar-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-family:var(--mono)}
 
-    .pred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;margin-bottom:16px}
+    .pred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:16px}
     .pred-fixture-card{background:rgba(16,30,56,0.85);border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;transition:all .15s}
     .pred-fixture-card:hover{transform:translateY(-2px);border-color:var(--cyan-border);background:var(--panel-2);box-shadow:0 8px 20px rgba(56,189,248,0.1)}
-    .pfx-meta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-bottom:8px;font-family:var(--mono)}
+    .pred-fixture-card.cup-card{border-color:rgba(245,158,11,0.32)}
+    .pfx-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin-bottom:8px;font-family:var(--mono)}
     .pfx-team-row{display:flex;align-items:center;justify-content:space-between;padding:3px 0;font-size:13px;font-weight:600}
     .pfx-elo{font-size:10.5px;color:var(--muted);font-family:var(--mono)}
     .pfx-bar{display:flex;height:5px;border-radius:999px;overflow:hidden;margin:9px 0 7px;background:var(--panel-2)}
     .pfx-bar .b1{background:var(--cyan)} .pfx-bar .bx{background:#64748B} .pfx-bar .b2{background:#475569}
     .pfx-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--mono)}
 
-    .match-hero{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:20px;border-radius:13px;background:linear-gradient(145deg,rgba(16,30,56,0.96),rgba(21,39,71,0.86));border:1px solid var(--border-strong);margin-bottom:16px;position:relative}
+    .match-hero{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:20px;border-radius:13px;background:linear-gradient(145deg,rgba(16,30,56,0.96),rgba(21,39,71,0.86));border:1px solid var(--border-strong);margin-bottom:16px;position:relative}
     .hero-side{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
-    .hero-name{font-size:17px;font-weight:800}
+    .hero-name{font-size:16.5px;font-weight:800}
     .hero-meta{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
     .hero-center{text-align:center}
-    .hero-xg{font-size:28px;font-weight:800;font-family:var(--mono);letter-spacing:-0.5px}
+    .hero-xg{font-size:27px;font-weight:800;font-family:var(--mono);letter-spacing:-0.5px}
     .hero-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
 
     .prob-1x2-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:10px 0 12px;gap:2px}
-    .goals-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-    .g-pill{background:rgba(11,21,40,0.72);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:center}
+    .goals-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:10px}
+    .g-pill{background:rgba(11,21,40,0.72);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
     .g-pill-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:0.5px}
-    .g-pill-val{font-size:19px;font-weight:800;font-family:var(--mono);margin:2px 0}
+    .g-pill-val{font-size:18.5px;font-weight:800;font-family:var(--mono);margin:2px 0}
     .g-pill-sub{font-size:11px;color:var(--amber);font-family:var(--mono)}
 
     .proj-row{padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:8px;cursor:pointer;transition:all .14s;background:rgba(11,21,40,0.52)}
     .proj-row:hover{background:var(--panel-2);border-color:var(--border-strong)}
     .proj-row.active{border-color:var(--cyan-border);background:rgba(56,189,248,0.08)}
-    .proj-row-top{display:grid;grid-template-columns:78px 1fr 78px;align-items:center;gap:10px;margin-bottom:7px}
-    .proj-val-l{font-size:17px;font-weight:800;font-family:var(--mono);color:var(--cyan-bright)}
-    .proj-val-r{font-size:17px;font-weight:800;font-family:var(--mono);color:var(--text-soft);text-align:right}
+    .proj-row-top{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:10px;margin-bottom:7px}
+    .proj-val-l{font-size:16.5px;font-weight:800;font-family:var(--mono);color:var(--cyan-bright)}
+    .proj-val-r{font-size:16.5px;font-weight:800;font-family:var(--mono);color:var(--text-soft);text-align:right}
     .proj-mid{text-align:center}
     .proj-stat-name{font-size:13px;font-weight:700}
     .proj-total-badge{display:inline-block;margin-left:6px;font-size:11px;font-family:var(--mono);background:var(--amber-bg);color:var(--amber);padding:1px 7px;border-radius:999px;font-weight:800}
@@ -171,19 +211,19 @@
     .dual-bar-l{background:linear-gradient(90deg,#0284C7,#38BDF8)}
     .dual-bar-r{background:linear-gradient(90deg,#475569,#94A3B8)}
 
-    .lines-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
+    .lines-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}
     .line-box{background:rgba(11,21,40,0.72);border:1px solid var(--border);border-radius:11px;padding:12px}
-    .line-box-title{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
-    .line-item{display:grid;grid-template-columns:56px 1fr 66px 66px;align-items:center;gap:6px;padding:6px;border-radius:7px;font-size:12px;font-family:var(--mono);cursor:pointer;border:1px solid transparent;transition:background .12s}
+    .line-box-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+    .line-item{display:grid;grid-template-columns:52px 1fr 62px 62px;align-items:center;gap:6px;padding:6px;border-radius:7px;font-size:12px;font-family:var(--mono);cursor:pointer;border:1px solid transparent;transition:background .12s}
     .line-item:hover{background:var(--panel-2)}
     .line-item.picked{background:var(--cyan-bg);border-color:var(--cyan-border)}
 
-    .bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+    .bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
     .bt-chip{background:rgba(11,21,40,0.72);border:1px solid var(--border);border-radius:10px;padding:9px 11px}
     .bt-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700}
     .bt-val{font-size:15px;font-weight:800;font-family:var(--mono);margin-top:2px}
 
-    .hot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:16px}
+    .hot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin-bottom:16px}
     .hot-card{background:linear-gradient(145deg,rgba(16,30,56,0.94),rgba(21,39,71,0.84));border:1px solid rgba(56,189,248,0.25);border-radius:13px;padding:14px 16px;cursor:pointer;transition:transform .16s,border-color .16s}
     .hot-card:hover{transform:translateY(-2px);border-color:var(--cyan-border)}
     .hot-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -199,12 +239,12 @@
     .cons-bar-bg{height:5px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden}
     .cons-bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
 
-    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin-bottom:16px}
     .kpi{background:linear-gradient(180deg,rgba(18,34,63,0.92),rgba(14,27,51,0.94));border:1px solid var(--border);border-radius:13px;padding:14px 16px;position:relative;transition:border-color .2s,box-shadow .2s}
     .kpi::before{content:"";position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.42),transparent)}
     .kpi.ev-positive{border-color:rgba(16,185,129,0.55);box-shadow:0 0 24px rgba(16,185,129,0.14);background:linear-gradient(150deg,rgba(16,185,129,0.11),rgba(14,27,51,0.96))}
     .kpi-label{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;font-weight:700}
-    .kpi-val{font-size:26px;font-weight:800;margin:5px 0 3px;letter-spacing:-0.5px;font-family:var(--mono)}
+    .kpi-val{font-size:25px;font-weight:800;margin:5px 0 3px;letter-spacing:-0.5px;font-family:var(--mono)}
     .kpi-sub{font-size:12px;color:var(--muted)}
     .text-green{color:var(--green-bright)} .text-red{color:var(--red-soft)} .text-amber{color:var(--amber)} .text-cyan{color:var(--cyan)}
     .ev-input-row{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap}
@@ -218,7 +258,7 @@
     .legend-line-amber{width:14px;height:0;border-top:2px dashed var(--amber)}
     .legend-line-cyan{width:14px;height:0;border-top:2px dotted var(--cyan)}
     .chart-scroll{overflow-x:auto;padding-bottom:6px}
-    .chart-wrap{position:relative;height:315px;min-width:540px;padding:30px 12px 66px 36px}
+    .chart-wrap{position:relative;height:310px;min-width:520px;padding:30px 12px 66px 36px}
     .chart-plot{position:relative;width:100%;height:100%;border-left:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong);display:flex;align-items:flex-end;justify-content:space-around;gap:6px;padding:0 8px}
     .grid-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,0.08);pointer-events:none}
     .grid-label{position:absolute;left:-32px;transform:translateY(-50%);font-size:10.5px;color:var(--muted);width:26px;text-align:right;font-family:var(--mono)}
@@ -269,7 +309,7 @@
     .nba-chip{display:inline-flex;align-items:center;background:var(--cyan-bg);border:1px solid var(--cyan-border);color:var(--cyan-bright);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:4px 11px;border-radius:999px;margin-bottom:16px}
 
     .modal-backdrop{position:fixed;inset:0;background:rgba(5,10,22,0.78);backdrop-filter:blur(6px);z-index:150;display:flex;align-items:center;justify-content:center;padding:16px}
-    .modal-box{width:100%;max-width:720px;max-height:86vh;overflow-y:auto;background:#0F1D36;border:1px solid var(--border-strong);border-radius:15px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.7)}
+    .modal-box{width:100%;max-width:720px;max-height:88vh;overflow-y:auto;background:#0F1D36;border:1px solid var(--border-strong);border-radius:15px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.7)}
     .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
     .modal-close{background:transparent;border:1px solid var(--border);color:var(--muted);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px}
     .modal-close:hover{color:#fff;border-color:var(--cyan-border)}
@@ -282,6 +322,7 @@
     .st-btn{background:var(--panel-2);border:1px solid var(--border);color:var(--muted);padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
     .st-btn.on-win{background:var(--green-bg);border-color:rgba(16,185,129,0.55);color:var(--green-bright)}
     .st-btn.on-loss{background:var(--red-bg);border-color:rgba(244,63,94,0.55);color:var(--red-soft)}
+    .share-preview-img{width:100%;max-width:440px;display:block;margin:0 auto 14px;border-radius:12px;border:1px solid var(--border-strong);box-shadow:0 12px 32px rgba(0,0,0,0.5)}
 
     #toast{position:fixed;bottom:20px;right:20px;z-index:200;background:#101E38;border:1px solid var(--cyan-border);color:#fff;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,0.6);opacity:0;transform:translateY(10px);transition:all .2s;pointer-events:none}
     #toast.show{opacity:1;transform:translateY(0)}
@@ -290,6 +331,11 @@
     .status-box{text-align:center;padding:48px 20px;color:var(--muted)}
     .hidden{display:none!important}
 
+    @media(max-width:1060px){
+      .workspace{grid-template-columns:1fr}
+      .agenda-aside{position:static;order:-1}
+      .agenda-list{max-height:260px}
+    }
     @media(max-width:720px){
       .consistency-grid{grid-template-columns:repeat(2,1fr)}
       .search-wrap{order:3;max-width:100%;min-width:100%}
@@ -331,7 +377,7 @@
             <circle cx="20" cy="20" r="2.5" fill="#FFFFFF"/>
           </svg>
           <div>
-            <div class="brand-wordmark"><span class="w-nova">nova</span><span class="w-data">.data</span><span class="brand-ver">v4</span></div>
+            <div class="brand-wordmark"><span class="w-nova">nova</span><span class="w-data">.data</span><span class="brand-ver">v4.1</span></div>
             <div class="brand-sub"><span class="live-dot"></span><span id="updatedBadge">Sincronizando...</span></div>
           </div>
         </div>
@@ -391,137 +437,182 @@
         <p style="margin-top:12px;font-size:12.5px">Cargando motor de datos...</p>
       </div>
 
-      <div id="appContent" class="hidden">
-        <!-- PREDICCIONES -->
-        <div id="predictionsView">
-          <!-- PANEL 1: LISTA (RADAR + SIMULADOR + PROXIMA FECHA + ARBITROS + BACKTEST) -->
-          <div id="predListPanel">
-            <div id="radarCard" class="card card-hl hidden">
-              <div class="chart-header" style="margin-bottom:11px">
-                <div class="chart-title"><span style="color:var(--cyan)">✦</span> Radar de la Fecha · Mejores proyecciones</div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                  <div class="segmented" id="radarScopeSeg">
-                    <button data-val="all" class="active">Todas las ligas</button>
-                    <button data-val="league">Solo esta liga</button>
+      <div id="appContent" class="workspace hidden">
+        <div class="main-col">
+          <!-- PREDICCIONES -->
+          <div id="predictionsView">
+            <div id="predListPanel">
+              <div id="radarCard" class="card card-hl hidden">
+                <div class="chart-header" style="margin-bottom:11px">
+                  <div class="chart-title"><span style="color:var(--cyan)">✦</span> Radar de la Fecha · Top proyecciones <span id="radarBadgeCnt" class="pill cyan"></span></div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <div class="segmented" id="radarScopeSeg">
+                      <button data-val="all" class="active">Todas</button>
+                      <button data-val="league">Esta liga</button>
+                    </div>
+                    <span style="font-size:11.5px;color:var(--muted)">Cuota ref:</span>
+                    <input type="number" id="radarRefOdds" value="1.85" step="0.05" min="1.10" style="width:68px;padding:4px 7px;font-family:var(--mono);font-weight:700" />
                   </div>
-                  <span style="font-size:11.5px;color:var(--muted)">Cuota ref:</span>
-                  <input type="number" id="radarRefOdds" value="1.85" step="0.05" min="1.10" style="width:68px;padding:4px 7px;font-family:var(--mono);font-weight:700" />
+                </div>
+                <div id="radarGrid" class="radar-grid"></div>
+              </div>
+
+              <div class="card">
+                <div class="chart-header" style="margin-bottom:10px">
+                  <div class="chart-title">Simulador Multi-Capa · Elo + Ridge GLM + Cópula Monte Carlo</div>
+                  <span class="pill cyan">Modelo V4.1</span>
+                </div>
+                <div class="controls-row">
+                  <div class="field" style="min-width:148px"><label>Local</label><select id="simHomeSel"></select></div>
+                  <div class="field" style="min-width:148px"><label>Visitante</label><select id="simAwaySel"></select></div>
+                  <div class="field" id="simRefField" style="min-width:160px"><label>Árbitro (Tarjetas)</label><select id="simRefSel"></select></div>
+                  <div class="field">
+                    <label>Sede</label>
+                    <div class="segmented" id="simNeutralSeg">
+                      <button data-val="0" class="active">Local</button>
+                      <button data-val="1">Neutral</button>
+                    </div>
+                  </div>
+                  <div class="field"><label>&nbsp;</label><button id="btnRunCustomSim" class="btn-primary">Simular cruce</button></div>
                 </div>
               </div>
-              <div id="radarGrid" class="radar-grid"></div>
+
+              <div id="predFixturesWrap" class="hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;padding:0 2px">
+                  <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted)">
+                    Próxima fecha y copas · tocá un partido para abrir su ficha
+                  </span>
+                  <div class="segmented hidden" id="cupFilterSeg">
+                    <button data-val="all" class="active">Todos</button>
+                    <button data-val="league">Liga</button>
+                    <button data-val="cup">Copas</button>
+                  </div>
+                </div>
+                <div id="predFixturesGrid" class="pred-grid"></div>
+              </div>
+
+              <div id="predEmptyModelMsg" class="hidden"></div>
+              <div id="refRadarCard" class="card hidden"></div>
+              <div id="backtestCard" class="card hidden"></div>
+            </div>
+
+            <div id="predDetailPanel" class="detail-panel hidden"></div>
+          </div>
+
+          <!-- ESCANER -->
+          <div id="scannerView" class="hidden">
+            <div id="savesNoteScan" class="note-banner"><strong>Atajadas:</strong> en Europa se estiman como <em>Remates al arco recibidos − Goles recibidos</em> (~95%); en Latam vienen de planilla ESPN.</div>
+            <div class="card">
+              <div class="controls-row">
+                <div class="field"><label>Apuesta</label><div class="segmented" id="scanSideSeg"><button data-val="over" class="active-over">OVER +</button><button data-val="under">UNDER −</button></div></div>
+                <div class="field"><label>Línea</label><div class="stepper"><button id="scanLineMinus">−</button><span id="scanLineVal">5.5</span><button id="scanLinePlus">+</button></div></div>
+                <div class="field"><label>Enfoque</label><div class="segmented" id="scanDirSeg"><button data-val="for" class="active">A favor</button><button data-val="against">Concedidos</button><button data-val="total">Total</button></div></div>
+                <div class="field"><label>Localía</label><div class="segmented" id="scanVenueSeg"><button data-val="ALL" class="active">Todos</button><button data-val="H">Local</button><button data-val="A">Visita</button></div></div>
+                <div class="field"><label>Rival</label><div class="segmented" id="scanTierSeg"><button data-val="ALL" class="active">Todos</button><button data-val="top">Top</button><button data-val="mid">Mitad</button><button data-val="bot">Fondo</button></div></div>
+                <div class="field"><label>Muestra</label><div class="segmented" id="scanSampleSeg"><button data-val="5">L5</button><button data-val="10" class="active">L10</button><button data-val="20">L20</button><button data-val="ALL">Temp</button></div></div>
+                <div class="field"><label>Ordenar</label><select id="scanSort"><option value="hitRate">Hit Rate (%)</option><option value="fairOdds">Mejor Cuota Justa</option><option value="weighted">Media Ponderada</option></select></div>
+              </div>
+            </div>
+            <div id="hotGrid" class="hot-grid"></div>
+            <div class="card">
+              <div class="chart-header"><div class="chart-title" id="scannerTitle">Ranking de la liga</div><span style="font-size:12px;color:var(--muted)">Tocá un equipo para ver sus barras</span></div>
+              <div class="table-wrap"><table><thead><tr><th>Equipo</th><th>Pos</th><th>Elo</th><th>PJ</th><th>Hit Rate</th><th>Media Pond.</th><th>Cuota Justa</th><th>Racha reciente</th></tr></thead><tbody id="scannerBody"></tbody></table></div>
+            </div>
+          </div>
+
+          <!-- EQUIPO -->
+          <div id="teamView" class="hidden">
+            <div id="savesNoteTeam" class="note-banner"><strong>Atajadas:</strong> en Europa se estiman como <em>Remates al arco recibidos − Goles recibidos</em> (~95%); en Latam vienen de planilla ESPN.</div>
+            <div class="card">
+              <div class="controls-row">
+                <div class="field" style="min-width:148px"><label>Equipo</label><select id="teamSelect"></select></div>
+                <div class="field"><label>&nbsp;</label><button id="swapBtn" class="swap-btn" title="Invertir">⇄</button></div>
+                <div class="field" style="min-width:148px"><label>Rival (cruce)</label><select id="oppSelect"></select></div>
+                <div class="field"><label>Apuesta</label><div class="segmented" id="teamSideSeg"><button data-val="over" class="active-over">OVER +</button><button data-val="under">UNDER −</button></div></div>
+                <div class="field"><label>Línea</label><div class="stepper"><button id="teamLineMinus">−</button><span id="teamLineVal">5.5</span><button id="teamLinePlus">+</button></div></div>
+                <div class="field"><label>Enfoque</label><div class="segmented" id="teamDirSeg"><button data-val="for" class="active">A favor</button><button data-val="against">Concedidos</button><button data-val="total">Total</button></div></div>
+                <div class="field"><label>Localía</label><div class="segmented" id="teamVenueSeg"><button data-val="ALL" class="active">Todos</button><button data-val="H">Local</button><button data-val="A">Visita</button></div></div>
+                <div class="field"><label>Rival</label><div class="segmented" id="teamTierSeg"><button data-val="ALL" class="active">Todos</button><button data-val="top">Top</button><button data-val="mid">Mitad</button><button data-val="bot">Fondo</button></div></div>
+              </div>
+            </div>
+
+            <div id="consistencyGrid" class="consistency-grid"></div>
+
+            <div class="kpi-grid">
+              <div class="kpi"><div class="kpi-label">Hit Rate (Muestra)</div><div class="kpi-val" id="kpiHitRate">—</div><div class="kpi-sub" id="kpiHitSub">—</div></div>
+              <div class="kpi"><div class="kpi-label">Media Ponderada Reciente</div><div class="kpi-val text-cyan" id="kpiAvg">—</div><div class="kpi-sub" id="kpiAvgSub">—</div></div>
+              <div class="kpi"><div class="kpi-label">Cuota Justa (Binomial Neg.)</div><div class="kpi-val text-amber" id="kpiFairOdds">—</div><div class="kpi-sub" id="kpiFairSub">—</div></div>
+              <div class="kpi" id="evCard">
+                <div class="kpi-label">Detector +EV y ¼ Kelly</div>
+                <div class="ev-input-row">
+                  <span style="font-size:11.5px;color:var(--muted)">Cuota casa:</span>
+                  <input type="number" id="bookOdds" value="1.85" step="0.05" min="1.01" />
+                  <span id="evBadge" class="pill neutral">—</span>
+                </div>
+                <div class="kpi-sub" id="kpiKellySub" style="margin-top:6px">—</div>
+                <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
+                  <button id="btnTeamSavePaper" class="btn-green">+ Guardar prueba</button>
+                  <button id="btnTeamAddParlay" class="ghost-btn" style="height:30px;font-size:11.5px">+ Combinada</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="matchupBox" class="hidden"></div>
+
+            <div class="card card-hl">
+              <div class="chart-header">
+                <div class="chart-title" id="chartTitle">Evolución partido a partido</div>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--green)"></span> Acierto</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--red)"></span> Fallo</span>
+                  <span class="legend-item"><span class="legend-line-amber"></span> Línea</span>
+                  <span class="legend-item"><span class="legend-line-cyan"></span> Media μ</span>
+                </div>
+              </div>
+              <div class="chart-scroll"><div class="chart-wrap"><div class="chart-plot" id="chartPlot"></div></div></div>
+              <div class="sliders-bar">
+                <div class="slider-group"><span>Peso reciente (ξ): <strong id="xiLabel" class="mono" style="color:var(--text)">0.005</strong></span><input type="range" id="xiSlider" min="0" max="0.015" step="0.001" value="0.005" /></div>
+                <label class="toggle-label"><input type="checkbox" id="useOppAdj" checked /> Ajustar cuota justa según el rival seleccionado</label>
+              </div>
             </div>
 
             <div class="card">
-              <div class="chart-header" style="margin-bottom:10px">
-                <div class="chart-title">Simulador Multi-Capa · Elo + Ridge GLM + Cópula Monte Carlo (10k)</div>
-                <span class="pill cyan">Modelo V4</span>
-              </div>
-              <div class="controls-row">
-                <div class="field" style="min-width:155px"><label>Local</label><select id="simHomeSel"></select></div>
-                <div class="field" style="min-width:155px"><label>Visitante</label><select id="simAwaySel"></select></div>
-                <div class="field" id="simRefField" style="min-width:170px"><label>Árbitro (Tarjetas)</label><select id="simRefSel"></select></div>
-                <div class="field"><label>&nbsp;</label><button id="btnRunCustomSim" class="btn-primary">Simular cruce</button></div>
-              </div>
+              <div class="chart-title" style="margin-bottom:10px">Detalle de partidos</div>
+              <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Rival</th><th>Res.</th><th>Cond.</th><th id="thFor">Favor</th><th id="thAgainst">Contra</th><th>Total</th><th>Estado</th></tr></thead><tbody id="historyBody"></tbody></table></div>
             </div>
-
-            <div id="predFixturesWrap" class="hidden">
-              <div style="margin-bottom:8px;padding:0 2px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--muted)">
-                Próxima fecha proyectada · tocá un partido para abrir su ficha completa
-              </div>
-              <div id="predFixturesGrid" class="pred-grid"></div>
-            </div>
-
-            <div id="predEmptyModelMsg" class="hidden"></div>
-            <div id="refRadarCard" class="card hidden"></div>
-            <div id="backtestCard" class="card hidden"></div>
-          </div>
-
-          <!-- PANEL 2: FICHA UNICA DEL PARTIDO SELECCIONADO / SIMULADO -->
-          <div id="predDetailPanel" class="detail-panel hidden"></div>
-        </div>
-
-        <!-- ESCANER -->
-        <div id="scannerView" class="hidden">
-          <div id="savesNoteScan" class="note-banner"><strong>Atajadas:</strong> en Europa se estiman como <em>Remates al arco recibidos − Goles recibidos</em> (~95%); en Latam vienen de planilla ESPN.</div>
-          <div class="card">
-            <div class="controls-row">
-              <div class="field"><label>Apuesta</label><div class="segmented" id="scanSideSeg"><button data-val="over" class="active-over">OVER +</button><button data-val="under">UNDER −</button></div></div>
-              <div class="field"><label>Línea</label><div class="stepper"><button id="scanLineMinus">−</button><span id="scanLineVal">5.5</span><button id="scanLinePlus">+</button></div></div>
-              <div class="field"><label>Enfoque</label><div class="segmented" id="scanDirSeg"><button data-val="for" class="active">A favor</button><button data-val="against">Concedidos</button><button data-val="total">Total partido</button></div></div>
-              <div class="field"><label>Localía</label><div class="segmented" id="scanVenueSeg"><button data-val="ALL" class="active">Todos</button><button data-val="H">Local</button><button data-val="A">Visita</button></div></div>
-              <div class="field"><label>Rival</label><div class="segmented" id="scanTierSeg"><button data-val="ALL" class="active">Todos</button><button data-val="top">Top</button><button data-val="mid">Mitad</button><button data-val="bot">Fondo</button></div></div>
-              <div class="field"><label>Muestra</label><div class="segmented" id="scanSampleSeg"><button data-val="5">L5</button><button data-val="10" class="active">L10</button><button data-val="20">L20</button><button data-val="ALL">Temp</button></div></div>
-              <div class="field"><label>Ordenar</label><select id="scanSort"><option value="hitRate">Hit Rate (%)</option><option value="fairOdds">Mejor Cuota Justa</option><option value="weighted">Media Ponderada</option></select></div>
-            </div>
-          </div>
-          <div id="hotGrid" class="hot-grid"></div>
-          <div class="card">
-            <div class="chart-header"><div class="chart-title" id="scannerTitle">Ranking de la liga</div><span style="font-size:12px;color:var(--muted)">Tocá un equipo para ver sus barras</span></div>
-            <div class="table-wrap"><table><thead><tr><th>Equipo</th><th>Pos</th><th>Elo</th><th>PJ</th><th>Hit Rate</th><th>Media Pond.</th><th>Cuota Justa</th><th>Racha reciente</th></tr></thead><tbody id="scannerBody"></tbody></table></div>
           </div>
         </div>
 
-        <!-- EQUIPO -->
-        <div id="teamView" class="hidden">
-          <div id="savesNoteTeam" class="note-banner"><strong>Atajadas:</strong> en Europa se estiman como <em>Remates al arco recibidos − Goles recibidos</em> (~95%); en Latam vienen de planilla ESPN.</div>
-          <div class="card">
-            <div class="controls-row">
-              <div class="field" style="min-width:155px"><label>Equipo</label><select id="teamSelect"></select></div>
-              <div class="field"><label>&nbsp;</label><button id="swapBtn" class="swap-btn" title="Invertir">⇄</button></div>
-              <div class="field" style="min-width:155px"><label>Rival (cruce)</label><select id="oppSelect"></select></div>
-              <div class="field"><label>Apuesta</label><div class="segmented" id="teamSideSeg"><button data-val="over" class="active-over">OVER +</button><button data-val="under">UNDER −</button></div></div>
-              <div class="field"><label>Línea</label><div class="stepper"><button id="teamLineMinus">−</button><span id="teamLineVal">5.5</span><button id="teamLinePlus">+</button></div></div>
-              <div class="field"><label>Enfoque</label><div class="segmented" id="teamDirSeg"><button data-val="for" class="active">A favor</button><button data-val="against">Concedidos</button><button data-val="total">Total partido</button></div></div>
-              <div class="field"><label>Localía</label><div class="segmented" id="teamVenueSeg"><button data-val="ALL" class="active">Todos</button><button data-val="H">Local</button><button data-val="A">Visita</button></div></div>
-              <div class="field"><label>Rival</label><div class="segmented" id="teamTierSeg"><button data-val="ALL" class="active">Todos</button><button data-val="top">Top</button><button data-val="mid">Mitad</button><button data-val="bot">Fondo</button></div></div>
-            </div>
-          </div>
-
-          <div id="consistencyGrid" class="consistency-grid"></div>
-
-          <div class="kpi-grid">
-            <div class="kpi"><div class="kpi-label">Hit Rate (Muestra)</div><div class="kpi-val" id="kpiHitRate">—</div><div class="kpi-sub" id="kpiHitSub">—</div></div>
-            <div class="kpi"><div class="kpi-label">Media Ponderada Reciente</div><div class="kpi-val text-cyan" id="kpiAvg">—</div><div class="kpi-sub" id="kpiAvgSub">—</div></div>
-            <div class="kpi"><div class="kpi-label">Cuota Justa (Binomial Neg.)</div><div class="kpi-val text-amber" id="kpiFairOdds">—</div><div class="kpi-sub" id="kpiFairSub">—</div></div>
-            <div class="kpi" id="evCard">
-              <div class="kpi-label">Detector +EV y ¼ Kelly</div>
-              <div class="ev-input-row">
-                <span style="font-size:11.5px;color:var(--muted)">Cuota casa:</span>
-                <input type="number" id="bookOdds" value="1.85" step="0.05" min="1.01" />
-                <span id="evBadge" class="pill neutral">—</span>
+        <!-- AGENDA / CALENDARIO LATERAL -->
+        <aside class="agenda-aside">
+          <div class="agenda-card">
+            <div class="agenda-head">
+              <div class="agenda-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span>Agenda</span>
               </div>
-              <div class="kpi-sub" id="kpiKellySub" style="margin-top:6px">—</div>
-              <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
-                <button id="btnTeamSavePaper" class="btn-green">+ Guardar prueba</button>
-                <button id="btnTeamAddParlay" class="ghost-btn" style="height:30px;font-size:11.5px">+ Combinada</button>
+              <span id="agendaCountPill" class="pill cyan">0</span>
+            </div>
+
+            <div class="agenda-quick" id="agendaQuickSeg">
+              <button data-q="today" class="active">Hoy</button>
+              <button data-q="tomorrow">Mañana</button>
+              <button data-q="next7">Próx. 7d</button>
+            </div>
+
+            <div class="cal-box">
+              <div class="cal-nav">
+                <button id="calPrev" title="Mes anterior">‹</button>
+                <span id="calMonthLabel" class="cal-month">—</span>
+                <button id="calNext" title="Mes siguiente">›</button>
               </div>
+              <div class="cal-grid" id="calGrid"></div>
             </div>
-          </div>
 
-          <div id="matchupBox" class="hidden"></div>
-
-          <div class="card card-hl">
-            <div class="chart-header">
-              <div class="chart-title" id="chartTitle">Evolución partido a partido</div>
-              <div class="chart-legend">
-                <span class="legend-item"><span class="legend-swatch" style="background:var(--green)"></span> Acierto</span>
-                <span class="legend-item"><span class="legend-swatch" style="background:var(--red)"></span> Fallo</span>
-                <span class="legend-item"><span class="legend-line-amber"></span> Línea</span>
-                <span class="legend-item"><span class="legend-line-cyan"></span> Media μ</span>
-              </div>
-            </div>
-            <div class="chart-scroll"><div class="chart-wrap"><div class="chart-plot" id="chartPlot"></div></div></div>
-            <div class="sliders-bar">
-              <div class="slider-group"><span>Peso reciente (ξ): <strong id="xiLabel" class="mono" style="color:var(--text)">0.005</strong></span><input type="range" id="xiSlider" min="0" max="0.015" step="0.001" value="0.005" /></div>
-              <label class="toggle-label"><input type="checkbox" id="useOppAdj" checked /> Ajustar cuota justa según el rival seleccionado</label>
-            </div>
+            <div id="agendaDayTitle" style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px">Partidos de hoy</div>
+            <div id="agendaList" class="agenda-list"></div>
           </div>
-
-          <div class="card">
-            <div class="chart-title" style="margin-bottom:10px">Detalle de partidos</div>
-            <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Rival</th><th>Res.</th><th>Cond.</th><th id="thFor">Favor</th><th id="thAgainst">Contra</th><th>Total</th><th>Estado</th></tr></thead><tbody id="historyBody"></tbody></table></div>
-          </div>
-        </div>
+        </aside>
       </div>
     </section>
   </main>
@@ -543,13 +634,24 @@
   <div id="parlayModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <div><h3 style="font-size:16px;font-weight:800">Calculadora de Combinadas (Parlay)</h3><p style="font-size:12px;color:var(--muted)">Combiná 2 o más selecciones independientes para calcular la cuota justa y el +EV. Solo se guarda en este dispositivo.</p></div>
+        <div><h3 style="font-size:16px;font-weight:800">Calculadora de Combinadas (Parlay)</h3><p style="font-size:12px;color:var(--muted)">Combiná 2 o más selecciones independientes para calcular cuota justa y +EV.</p></div>
         <button class="modal-close" data-close="parlayModal">×</button>
       </div>
       <div class="parlay-row" style="font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:6px"><span>Selección</span><span>Cuota Justa</span><span>Cuota Casa</span><span></span></div>
       <div id="parlayRows"></div>
       <div style="display:flex;gap:8px;margin:10px 0 16px"><button id="btnAddParlayRow" class="btn-primary">+ Agregar fila</button><button id="btnClearParlay" class="ghost-btn">Limpiar</button></div>
       <div id="parlayResult" class="goals-pills"></div>
+    </div>
+  </div>
+
+  <!-- MODAL TARJETA PNG -->
+  <div id="shareModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:540px">
+      <div class="modal-head">
+        <div><h3 style="font-size:16px;font-weight:800">Tarjeta para compartir · nova.data</h3><p style="font-size:12px;color:var(--muted)">Imagen PNG lista para mandar por WhatsApp o redes.</p></div>
+        <button class="modal-close" data-close="shareModal">×</button>
+      </div>
+      <div id="shareBody" style="text-align:center"></div>
     </div>
   </div>
 
@@ -561,10 +663,10 @@
         <button class="modal-close" data-close="glossaryModal">×</button>
       </div>
       <div class="gloss-item"><h4>1. Cuota Justa</h4><p>Es el precio real según la probabilidad del modelo (<code>1 / Prob</code>). Si algo tiene 50% de chances, su cuota justa es <strong>2.00</strong>. Si tu casa paga más que eso, está barata.</p></div>
-      <div class="gloss-item"><h4>2. +EV (Valor Esperado Positivo)</h4><p>Mide cuánto le ganás a la cuota justa. Ej: justa <strong>1.65</strong> vs casa <strong>1.85</strong> = <strong>+12% EV</strong>. En el Radar es una referencia hipotética; el EV real se calcula poniendo la cuota de tu casa.</p></div>
+      <div class="gloss-item"><h4>2. +EV (Valor Esperado Positivo)</h4><p>Mide cuánto le ganás a la cuota justa. En el Radar es una referencia hipotética; el EV real se calcula poniendo la cuota exacta de tu casa.</p></div>
       <div class="gloss-item"><h4>3. ¼ Kelly (Tamaño de apuesta)</h4><p>Sugiere qué % de tu banca conviene arriesgar según tu ventaja (+EV). Dividido por 4 cuida la banca en malas rachas. Sin +EV recomienda <strong>0%</strong>.</p></div>
       <div class="gloss-item"><h4>4. Media Ponderada (μ) y Peso reciente (ξ)</h4><p>Le da más peso a los últimos partidos que a los viejos. Subir <strong>ξ</strong> hace que el modelo confíe más en la racha actual.</p></div>
-      <div class="gloss-item"><h4>5. Elo y Cópula (ρ)</h4><p><strong>Elo</strong> mide la fuerza real del equipo según a quién le ganó. La <strong>Cópula (ρ)</strong> mide si local y visitante suben juntos (tarjetas) o se restan (remates).</p></div>
+      <div class="gloss-item"><h4>5. Elo, Cópula (ρ) y Sede Neutral</h4><p><strong>Elo</strong> mide la fuerza real del equipo. La <strong>Cópula (ρ)</strong> modela la correlación entre ambos equipos. En <strong>Copas/Sede Neutral</strong> la ventaja de localía se reparte parejo.</p></div>
     </div>
   </div>
 
@@ -584,29 +686,33 @@
     const AVATAR_COLORS = ["#0284C7","#059669","#DC2626","#7C3AED","#D97706","#0891B2","#DB2777","#4F46E5","#0D9488"];
     let rawData = null, lastTeamEvContext = null, toastTimer = null;
 
+    const nowInit = new Date();
+    const pad2 = n => String(n).padStart(2, "0");
+    const toLocalDayKey = d => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+
     const state = {
-      sport:"futbol", league:null, view:"predictions", predViewMode:"list", market:"corners", side:"over", direction:"for",
+      sport:"futbol", league:null, view:"predictions", predViewMode:"list", cupFilter:"all",
+      market:"corners", side:"over", direction:"for",
       linesTeam:{corners:5.5,shots:12.5,sot:4.5,saves:2.5,cards:1.5,fouls:11.5,offsides:1.5},
       linesTotal:{corners:9.5,shots:23.5,sot:8.5,saves:5.5,cards:3.5,fouls:22.5,offsides:3.5},
       venue:"ALL", oppTier:"ALL", sample:"10", sortBy:"hitRate", team:null, opp:"NONE", xi:0.005, useOppAdj:true, bookOdds:1.85,
       radarScope:"all", radarRefOdds:1.85, selectedPredIdx:0, customPred:null, selectedPredStat:"corners",
-      predEvSide:"over", predEvTarget:"total", predEvLine:null, predBookOdds:1.85
+      predEvSide:"over", predEvTarget:"total", predEvLine:null, predBookOdds:1.85, simNeutral:"0",
+      agendaMode:"today", agendaDay:toLocalDayKey(nowInit), calYear:nowInit.getFullYear(), calMonth:nowInit.getMonth()
     };
 
-    // ===== STORAGE POR USUARIO (SIN DEFAULTS FANTASMA) =====
+    // ===== STORAGE POR USUARIO =====
     let paperTrades = [], parlayLegs = [];
     try {
       paperTrades = JSON.parse(localStorage.getItem("novadata_paper_trades") || "[]");
       if (!Array.isArray(paperTrades)) paperTrades = [];
       const sp = JSON.parse(localStorage.getItem("novadata_parlay") || "[]");
       if (Array.isArray(sp)) {
-        const isOldDefault = sp.length === 2
-          && sp[0]?.label === "Selección 1" && Number(sp[0]?.fair) === 1.5 && Number(sp[0]?.book) === 1.65
-          && sp[1]?.label === "Selección 2" && Number(sp[1]?.fair) === 1.45 && Number(sp[1]?.book) === 1.55;
-        parlayLegs = isOldDefault ? [] : sp;
-        if (isOldDefault) localStorage.setItem("novadata_parlay", "[]");
+        const oldDef = sp.length===2 && sp[0]?.label==="Selección 1" && sp[1]?.label==="Selección 2";
+        parlayLegs = oldDef ? [] : sp;
+        if (oldDef) localStorage.setItem("novadata_parlay","[]");
       }
-    } catch { paperTrades = []; parlayLegs = []; }
+    } catch { paperTrades=[]; parlayLegs=[]; }
 
     const savePaper = () => { localStorage.setItem("novadata_paper_trades", JSON.stringify(paperTrades)); updateBadges(); };
     const saveParlay = () => { localStorage.setItem("novadata_parlay", JSON.stringify(parlayLegs)); updateBadges(); };
@@ -639,26 +745,39 @@
     const sideLbl = sd => sd === "over" ? "Más de" : "Menos de";
     const dirLbl = d => d === "for" ? "a favor" : (d === "against" ? "concedidos" : "totales del partido");
     const fairStr = p => (p > 0.004 && p < 0.999) ? (1/p).toFixed(2) : "—";
-    const fmtDate = iso => {
-      if (!iso) return "Simulación manual";
+
+    function parseIsoDate(iso) {
+      if (!iso) return null;
       const hasTime = iso.includes("T") || /\d{2}:\d{2}/.test(iso);
       const clean = iso.includes("T") ? iso : iso.replace(" ", "T");
       const withZ = hasTime ? (/Z|[+-]\d\d:\d\d$/.test(clean) ? clean : clean + "Z") : (clean + "T12:00:00Z");
       const d = new Date(withZ);
-      if (isNaN(d)) return iso;
-      const wd = d.toLocaleDateString("es-AR",{weekday:"short"}).replace(".","");
-      const dm = d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"});
+      return isNaN(d) ? null : {d, hasTime};
+    }
+    const fmtDate = iso => {
+      const p = parseIsoDate(iso);
+      if (!p) return iso || "Simulación manual";
+      const wd = p.d.toLocaleDateString("es-AR",{weekday:"short"}).replace(".","");
+      const dm = p.d.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"});
       const cap = wd.charAt(0).toUpperCase() + wd.slice(1);
-      if (!hasTime) return `${cap} ${dm}`;
-      const tm = d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false});
-      return `${cap} ${dm} · ${tm}`;
+      if (!p.hasTime) return `${cap} ${dm}`;
+      return `${cap} ${dm} · ${p.d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false})}`;
+    };
+    const fmtTimeOnly = iso => {
+      const p = parseIsoDate(iso);
+      if (!p || !p.hasTime) return "Hora TBA";
+      return p.d.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false});
     };
 
-    function initialsBadge(name, size="") {
+    function teamColorAndIni(name) {
       let h = 0; for (let i=0;i<name.length;i++) h = name.charCodeAt(i) + ((h<<5)-h);
       const col = AVATAR_COLORS[Math.abs(h)%AVATAR_COLORS.length];
       const p = name.replace(/[^a-zA-Z0-9 ]/g,"").trim().split(/\s+/);
       const ini = p.length >= 2 ? (p[0][0]+p[1][0]).toUpperCase() : name.slice(0,3).toUpperCase();
+      return {col, ini};
+    }
+    function initialsBadge(name, size="") {
+      const {col, ini} = teamColorAndIni(name);
       return `<span class="team-avatar ${size}" style="background:${col}">${esc(ini)}</span>`;
     }
     function teamBadge(name, lk=state.league, size="") {
@@ -711,14 +830,17 @@
       scores.sort((a,b)=>b[1]-a[1]);
       return {mu_h:+muH.toFixed(2),mu_a:+muA.toFixed(2),mu_t:+(muH+muA).toFixed(2),p1:+p1.toFixed(4),px:+px.toFixed(4),p2:+p2.toFixed(4),p_o25:+po25.toFixed(4),p_btts:+pbtts.toFixed(4),top_scores:scores.slice(0,3).map(([s,p])=>[s,+p.toFixed(4)])};
     }
-    function simulateMatchJS(lg, home, away, ref="", date="") {
+    function simulateMatchJS(lg, home, away, ref="", date="", meta={}) {
       const models = lg.model||{}, elos = lg.elo||{};
       const eh = elos[home]??1500, ea = elos[away]??1500, ediff = (eh-ea)/400;
-      const pred = {date,home,away,ref,elo_h:Math.round(eh),elo_a:Math.round(ea),stats:{},isCustom:!date};
+      const neutral = Boolean(meta.neutral);
+      const pred = {date,home,away,ref,comp:meta.comp||"",is_cup:Boolean(meta.is_cup),neutral,elo_h:Math.round(eh),elo_a:Math.round(ea),stats:{},isCustom:!date};
       const calcMu = (mod, useRef) => {
         const rb = useRef && ref ? (mod.ref_bias?.[ref]??0) : 0;
-        const eH = mod.beta0 + mod.home_adv + mod.elo_slope*ediff + (mod.atk?.[home]??0) + (mod.def?.[away]??0) + rb;
-        const eA = mod.beta0 - mod.elo_slope*ediff + (mod.atk?.[away]??0) + (mod.def?.[home]??0) + rb;
+        const hT = neutral ? 0.5*mod.home_adv : mod.home_adv;
+        const aT = neutral ? 0.5*mod.home_adv : 0;
+        const eH = mod.beta0 + hT + mod.elo_slope*ediff + (mod.atk?.[home]??0) + (mod.def?.[away]??0) + rb;
+        const eA = mod.beta0 + aT - mod.elo_slope*ediff + (mod.atk?.[away]??0) + (mod.def?.[home]??0) + rb;
         return [Math.exp(Math.max(-4,Math.min(4.5,eH))), Math.exp(Math.max(-4,Math.min(4.5,eA)))];
       };
       if (models.goals) { const [mh,ma] = calcMu(models.goals,false); pred.goals = dixonColesJS(mh,ma,models.goals.rho_dc??0); }
@@ -789,6 +911,332 @@
       return arr;
     }
 
+    // ===== AGENDA / CALENDARIO LATERAL =====
+    function collectAllFixtures() {
+      const items = [];
+      for (const [lk, lg] of Object.entries(rawData?.leagues || {})) {
+        (lg.predictions || []).forEach((p, idx) => {
+          const parsed = parseIsoDate(p.date);
+          if (!parsed) return;
+          items.push({
+            lk, lName: lg.name, idx, p,
+            dateObj: parsed.d,
+            dayKey: toLocalDayKey(parsed.d),
+            ts: parsed.d.getTime()
+          });
+        });
+      }
+      items.sort((a,b) => a.ts - b.ts);
+      return items;
+    }
+
+    function renderAgenda() {
+      const all = collectAllFixtures();
+      const byDay = {};
+      for (const it of all) (byDay[it.dayKey] = byDay[it.dayKey] || []).push(it);
+
+      const today = new Date(), tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate()+1);
+      const todayKey = toLocalDayKey(today), tomKey = toLocalDayKey(tomorrow);
+
+      document.querySelectorAll("#agendaQuickSeg button").forEach(b => b.classList.toggle("active", b.dataset.q === state.agendaMode));
+
+      // Mini calendario
+      const y = state.calYear, m = state.calMonth;
+      const monthName = new Date(y, m, 1).toLocaleDateString("es-AR", {month:"long", year:"numeric"});
+      document.getElementById("calMonthLabel").textContent = monthName;
+      const firstDow = (new Date(y, m, 1).getDay() + 6) % 7; // Lunes = 0
+      const daysInM = new Date(y, m+1, 0).getDate();
+      let cHtml = ["L","M","X","J","V","S","D"].map(d=>`<span class="cal-dow">${d}</span>`).join("");
+      for (let i=0;i<firstDow;i++) cHtml += `<span class="cal-day muted"></span>`;
+      for (let d=1; d<=daysInM; d++) {
+        const dk = `${y}-${pad2(m+1)}-${pad2(d)}`;
+        const dayArr = byDay[dk] || [];
+        const hasCup = dayArr.some(x=>x.p.is_cup);
+        const isSel = state.agendaMode !== "next7" && state.agendaDay === dk;
+        const isTod = dk === todayKey;
+        cHtml += `<button class="cal-day ${isTod?"today":""} ${isSel?"selected":""}" data-dk="${dk}" title="${dayArr.length ? dayArr.length+' partidos' : 'Sin partidos'}">${d}${dayArr.length?`<span class="cal-dot ${hasCup?"cup":""}"></span>`:""}</button>`;
+      }
+      const calGrid = document.getElementById("calGrid");
+      calGrid.innerHTML = cHtml;
+      calGrid.querySelectorAll("button[data-dk]").forEach(b => b.addEventListener("click", () => {
+        state.agendaDay = b.dataset.dk;
+        state.agendaMode = b.dataset.dk===todayKey ? "today" : (b.dataset.dk===tomKey ? "tomorrow" : "day");
+        renderAgenda();
+      }));
+
+      // Lista de partidos filtrados
+      let list = [], titleTxt = "";
+      if (state.agendaMode === "next7") {
+        const lim = today.getTime() + 7*86400000;
+        const start = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+        list = all.filter(x => x.ts >= start && x.ts <= lim);
+        titleTxt = "Próximos 7 días (todas las ligas)";
+      } else {
+        const dk = state.agendaMode==="today" ? todayKey : (state.agendaMode==="tomorrow" ? tomKey : state.agendaDay);
+        state.agendaDay = dk;
+        list = byDay[dk] || [];
+        const [yy,mm,dd] = dk.split("-").map(Number);
+        const lbl = new Date(yy,mm-1,dd).toLocaleDateString("es-AR",{weekday:"short",day:"2-digit",month:"2-digit"});
+        titleTxt = dk===todayKey ? `Hoy · ${lbl}` : (dk===tomKey ? `Mañana · ${lbl}` : `Fecha · ${lbl}`);
+      }
+
+      document.getElementById("agendaCountPill").textContent = list.length;
+      document.getElementById("agendaDayTitle").textContent = titleTxt;
+      const listEl = document.getElementById("agendaList");
+
+      if (!list.length) {
+        const nextIt = all.find(x => x.dayKey > state.agendaDay) || all[0];
+        listEl.innerHTML = `<div class="ag-empty">Sin partidos programados para este día.${nextIt ? `<div style="margin-top:8px"><button id="btnJumpNextDay" class="btn-primary" style="height:28px;font-size:11.5px">Ver próximo día (${nextIt.dayKey.slice(5).split("-").reverse().join("/")}) →</button></div>` : ""}</div>`;
+        const jb = document.getElementById("btnJumpNextDay");
+        if (jb && nextIt) jb.addEventListener("click", () => {
+          state.agendaDay = nextIt.dayKey;
+          state.agendaMode = nextIt.dayKey===tomKey ? "tomorrow" : "day";
+          const [yy,mm] = nextIt.dayKey.split("-").map(Number);
+          state.calYear = yy; state.calMonth = mm-1;
+          renderAgenda();
+        });
+        return;
+      }
+
+      listEl.innerHTML = list.map((it, i) => {
+        const g = it.p.goals;
+        const compTag = it.p.comp ? `<span class="pill amber" style="font-size:9.5px;padding:1px 6px">${esc(it.p.comp)}</span>` : `<span>${esc(it.lName)}</span>`;
+        const dayPrefix = state.agendaMode==="next7" ? `${it.dayKey.slice(8)}/${it.dayKey.slice(5,7)} ` : "";
+        return `
+          <div class="ag-item" data-i="${i}">
+            <div class="ag-top"><span class="ag-time">${dayPrefix}${fmtTimeOnly(it.p.date)}</span>${compTag}</div>
+            <div class="ag-row"><span class="team-cell">${teamBadge(it.p.home,it.lk,"sm")}<span class="team-name-trunc">${esc(it.p.home)}</span></span><span class="ag-xg">${g?g.mu_h.toFixed(1):""}</span></div>
+            <div class="ag-row"><span class="team-cell">${teamBadge(it.p.away,it.lk,"sm")}<span class="team-name-trunc">${esc(it.p.away)}</span></span><span class="ag-xg">${g?g.mu_a.toFixed(1):""}</span></div>
+          </div>`;
+      }).join("");
+
+      listEl.querySelectorAll(".ag-item").forEach(el => el.addEventListener("click", () => {
+        const it = list[+el.dataset.i];
+        state.league = it.lk;
+        state.view = "predictions";
+        state.customPred = null;
+        state.selectedPredIdx = it.idx;
+        state.predEvLine = null;
+        state.predViewMode = "detail";
+        renderAll();
+        window.scrollTo({top:0, behavior:"smooth"});
+      }));
+    }
+
+    // ===== GENERADOR DE TARJETA PNG (CANVAS 1080x1240) =====
+    function loadImgCORS(url) {
+      return new Promise(resolve => {
+        if (!url) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        const timer = setTimeout(() => resolve(null), 2400);
+        img.onload = () => { clearTimeout(timer); resolve(img); };
+        img.onerror = () => { clearTimeout(timer); resolve(null); };
+        img.src = url;
+      });
+    }
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x+r, y);
+      ctx.arcTo(x+w, y, x+w, y+h, r);
+      ctx.arcTo(x+w, y+h, x, y+h, r);
+      ctx.arcTo(x, y+h, x, y, r);
+      ctx.arcTo(x, y, x+w, y, r);
+      ctx.closePath();
+    }
+    function drawStar(ctx, cx, cy, r, stroke, fill) {
+      const ir = r * 0.24;
+      ctx.beginPath();
+      for (let i=0; i<8; i++) {
+        const ang = (i * Math.PI) / 4 - Math.PI / 2;
+        const rad = i % 2 === 0 ? r : ir;
+        const px = cx + Math.cos(ang)*rad, py = cy + Math.sin(ang)*rad;
+        if (i===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2.2; ctx.stroke(); }
+    }
+
+    async function openShareCardModal(lg, p) {
+      const body = document.getElementById("shareBody");
+      body.innerHTML = `<div class="skel-bar" style="width:220px"></div><p style="font-size:12.5px;color:var(--muted);margin-top:8px">Generando tarjeta PNG...</p>`;
+      document.getElementById("shareModal").classList.remove("hidden");
+
+      const W = 1080, H = 1240;
+      const cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      const ctx = cv.getContext("2d");
+
+      // Fondo azul marino + brillo cian + dot grid
+      ctx.fillStyle = "#0B1528";
+      ctx.fillRect(0, 0, W, H);
+      const g1 = ctx.createRadialGradient(180, 40, 20, 180, 40, 560);
+      g1.addColorStop(0, "rgba(56,189,248,0.18)"); g1.addColorStop(1, "rgba(11,21,40,0)");
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+      const g2 = ctx.createRadialGradient(920, 1180, 20, 920, 1180, 520);
+      g2.addColorStop(0, "rgba(16,185,129,0.11)"); g2.addColorStop(1, "rgba(11,21,40,0)");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = "rgba(255,255,255,0.055)";
+      for (let gx=26; gx<W; gx+=36) for (let gy=26; gy<H; gy+=36) ctx.fillRect(gx, gy, 2, 2);
+
+      // Estrellitas decorativas
+      drawStar(ctx, 975, 118, 16, "rgba(56,189,248,0.45)", null);
+      drawStar(ctx, 95, 1155, 13, "rgba(255,255,255,0.28)", null);
+
+      // Header nova.data
+      drawStar(ctx, 76, 76, 22, "#FFFFFF", null);
+      [[76,54],[98,76],[76,98],[54,76]].forEach(([nx,ny])=>{ ctx.fillStyle="#38BDF8"; ctx.beginPath(); ctx.arc(nx,ny,3.5,0,Math.PI*2); ctx.fill(); });
+      ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(76,76,3.8,0,Math.PI*2); ctx.fill();
+
+      ctx.font = "800 34px Inter, sans-serif"; ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "left";
+      ctx.fillText("nova", 112, 86);
+      const nw = ctx.measureText("nova").width;
+      ctx.font = "700 32px 'JetBrains Mono', monospace"; ctx.fillStyle = "#38BDF8";
+      ctx.fillText(".data", 112 + nw, 86);
+
+      // Pill de competencia + fecha arriba a la derecha
+      const topLabel = `${p.comp ? p.comp + " · " : ""}${lg.name}`.toUpperCase();
+      ctx.font = "700 18px 'JetBrains Mono', monospace";
+      const tw = ctx.measureText(topLabel).width + 34;
+      roundRectPath(ctx, W - 54 - tw, 52, tw, 40, 20);
+      ctx.fillStyle = p.is_cup ? "rgba(245,158,11,0.18)" : "rgba(56,189,248,0.16)";
+      ctx.fill();
+      ctx.strokeStyle = p.is_cup ? "rgba(245,158,11,0.55)" : "rgba(56,189,248,0.48)";
+      ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = p.is_cup ? "#FCD34D" : "#7DD3FC";
+      ctx.textAlign = "center";
+      ctx.fillText(topLabel, W - 54 - tw/2, 78);
+
+      // Hero card
+      roundRectPath(ctx, 50, 132, W-100, 265, 22);
+      ctx.fillStyle = "rgba(16,30,56,0.94)"; ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1.5; ctx.stroke();
+
+      const [imgH, imgA] = await Promise.all([loadImgCORS(lg.logos?.[p.home]), loadImgCORS(lg.logos?.[p.away])]);
+      const drawBadge = (img, name, cx, cy) => {
+        if (img) {
+          try { ctx.drawImage(img, cx-44, cy-44, 88, 88); return; } catch {}
+        }
+        const {col, ini} = teamColorAndIni(name);
+        roundRectPath(ctx, cx-42, cy-42, 84, 84, 18);
+        ctx.fillStyle = col; ctx.fill();
+        ctx.font = "800 30px Inter, sans-serif"; ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center";
+        ctx.fillText(ini, cx, cy+11);
+      };
+      drawBadge(imgH, p.home, 235, 234);
+      drawBadge(imgA, p.away, W-235, 234);
+
+      const trimName = s => s.length > 18 ? s.slice(0,17) + "…" : s;
+      ctx.font = "800 26px Inter, sans-serif"; ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center";
+      ctx.fillText(trimName(p.home), 235, 322);
+      ctx.fillText(trimName(p.away), W-235, 322);
+      ctx.font = "600 18px 'JetBrains Mono', monospace"; ctx.fillStyle = "#8FA3C0";
+      ctx.fillText(`Elo ${p.elo_h}`, 235, 354);
+      ctx.fillText(`Elo ${p.elo_a}`, W-235, 354);
+
+      // Centro Hero: Fecha + xG
+      const g = p.goals || {mu_h:1.3,mu_a:1.1,p1:.4,px:.28,p2:.32,p_o25:.5,p_btts:.5};
+      ctx.font = "600 18px 'JetBrains Mono', monospace"; ctx.fillStyle = "#8FA3C0";
+      ctx.fillText(fmtDate(p.date) + (p.neutral ? " · NEUTRAL" : ""), W/2, 184);
+
+      ctx.font = "800 50px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#38BDF8"; ctx.textAlign = "right"; ctx.fillText(g.mu_h.toFixed(2), W/2 - 36, 266);
+      ctx.font = "700 24px Inter, sans-serif"; ctx.fillStyle = "#8FA3C0"; ctx.textAlign = "center"; ctx.fillText("xG", W/2, 260);
+      ctx.font = "800 50px 'JetBrains Mono', monospace"; ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "left"; ctx.fillText(g.mu_a.toFixed(2), W/2 + 36, 266);
+
+      const dElo = Math.round((p.elo_h||1500)-(p.elo_a||1500));
+      ctx.font = "600 18px 'JetBrains Mono', monospace"; ctx.fillStyle = "#CBD5E1"; ctx.textAlign = "center";
+      ctx.fillText(`Brecha Elo: ${dElo>=0?"+":""}${dElo}${p.ref ? " · Árb: " + p.ref : ""}`, W/2, 318);
+
+      // Barra 1X2 + 5 pills
+      roundRectPath(ctx, 50, 418, W-100, 178, 20);
+      ctx.fillStyle = "rgba(16,30,56,0.92)"; ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.stroke();
+
+      ctx.font = "700 20px Inter, sans-serif"; ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "left";
+      ctx.fillText("Goles y Resultado (Dixon-Coles)", 80, 456);
+
+      const barX = 80, barY = 472, barW = W-160, barH = 14;
+      const w1 = barW*g.p1, wx = barW*g.px, w2 = barW - w1 - wx;
+      ctx.fillStyle = "#38BDF8"; ctx.fillRect(barX, barY, Math.max(2,w1-2), barH);
+      ctx.fillStyle = "#64748B"; ctx.fillRect(barX+w1, barY, Math.max(2,wx-2), barH);
+      ctx.fillStyle = "#334155"; ctx.fillRect(barX+w1+wx, barY, Math.max(2,w2), barH);
+
+      const pills = [
+        ["LOCAL (1)", g.p1, "#38BDF8"], ["EMPATE (X)", g.px, "#FFFFFF"], ["VISITA (2)", g.p2, "#FFFFFF"],
+        ["MÁS DE 2.5", g.p_o25, "#34D399"], ["AMBOS MARCAN", g.p_btts, "#34D399"]
+      ];
+      const pw = (W-160 - 4*14)/5;
+      pills.forEach(([lbl, pr, col], i) => {
+        const px = 80 + i*(pw+14), py = 502;
+        roundRectPath(ctx, px, py, pw, 74, 12);
+        ctx.fillStyle = "rgba(11,21,40,0.8)"; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.font = "700 13px Inter, sans-serif"; ctx.fillStyle = "#8FA3C0"; ctx.fillText(lbl, px+pw/2, py+22);
+        ctx.font = "800 24px 'JetBrains Mono', monospace"; ctx.fillStyle = col; ctx.fillText((pr*100).toFixed(1)+"%", px+pw/2, py+49);
+        ctx.font = "600 14px 'JetBrains Mono', monospace"; ctx.fillStyle = "#F59E0B"; ctx.fillText("Justa "+fairStr(pr), px+pw/2, py+68);
+      });
+
+      // Panel Proyección de Stats
+      roundRectPath(ctx, 50, 616, W-100, 520, 20);
+      ctx.fillStyle = "rgba(16,30,56,0.92)"; ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.stroke();
+
+      ctx.font = "700 20px Inter, sans-serif"; ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "left";
+      ctx.fillText("Proyección de Estadísticas · Monte Carlo (10k)", 80, 656);
+
+      const stKeys = ["corners","shots","sot","saves","cards","fouls"].filter(k => p.stats?.[k]);
+      stKeys.forEach((k, idx) => {
+        const s = p.stats[k], ry = 682 + idx * 72;
+        roundRectPath(ctx, 80, ry, W-160, 60, 12);
+        ctx.fillStyle = "rgba(11,21,40,0.72)"; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.07)"; ctx.stroke();
+
+        ctx.font = "800 24px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "#7DD3FC"; ctx.textAlign = "left"; ctx.fillText(s.mu_h.toFixed(2), 104, ry+34);
+        ctx.fillStyle = "#E2E8F0"; ctx.textAlign = "right"; ctx.fillText(s.mu_a.toFixed(2), W-104, ry+34);
+
+        ctx.textAlign = "center";
+        ctx.font = "700 19px Inter, sans-serif"; ctx.fillStyle = "#FFFFFF";
+        ctx.fillText(`${mLabelOf(k)}  ·  Total ${s.mu_t.toFixed(1)}`, W/2, ry+28);
+        ctx.font = "600 14px 'JetBrains Mono', monospace"; ctx.fillStyle = "#8FA3C0";
+        ctx.fillText(`Rango 80%: ${s.p10_t}–${s.p90_t}`, W/2, ry+49);
+
+        const tot = (s.mu_h+s.mu_a)||1, bx = 104, bw = W-208, lw = bw*(s.mu_h/tot);
+        ctx.fillStyle = "#38BDF8"; ctx.fillRect(bx, ry+54, Math.max(2,lw-2), 4);
+        ctx.fillStyle = "#64748B"; ctx.fillRect(bx+lw, ry+54, Math.max(2,bw-lw), 4);
+      });
+
+      // Footer
+      ctx.font = "600 17px 'JetBrains Mono', monospace"; ctx.fillStyle = "#8FA3C0"; ctx.textAlign = "center";
+      ctx.fillText("nova.data  ·  Elo + Ridge GLM + Cópula Binomial Negativa", W/2, 1188);
+
+      const dataUrl = cv.toDataURL("image/png");
+      const fname = `novadata_${p.home.replace(/\s+/g,"_")}_vs_${p.away.replace(/\s+/g,"_")}.png`.toLowerCase();
+      body.innerHTML = `
+        <img class="share-preview-img" src="${dataUrl}" alt="Tarjeta nova.data" />
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+          <a href="${dataUrl}" download="${esc(fname)}" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center">⬇ Descargar PNG</a>
+          <button id="btnNativeShare" class="btn-green">Compartir</button>
+        </div>`;
+
+      document.getElementById("btnNativeShare").addEventListener("click", async () => {
+        try {
+          const blob = await (await fetch(dataUrl)).blob();
+          const file = new File([blob], fname, {type:"image/png"});
+          if (navigator.canShare && navigator.canShare({files:[file]})) {
+            await navigator.share({files:[file], title:`nova.data · ${p.home} vs ${p.away}`});
+          } else {
+            const a = document.createElement("a"); a.href = dataUrl; a.download = fname; a.click();
+            showToast("Imagen descargada (tu navegador no soporta compartir directo)");
+          }
+        } catch {}
+      });
+    }
+
     // ===== NAV =====
     function renderLeagueBar() {
       const el = document.getElementById("leagueBar"), eu=[], la=[];
@@ -798,7 +1246,7 @@
       el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
         state.league=b.dataset.league; localStorage.setItem("propedge_last_league",state.league);
         state.team=null; state.opp="NONE"; state.selectedPredIdx=0; state.customPred=null; state.predEvLine=null;
-        state.predViewMode="list";
+        state.predViewMode="list"; state.cupFilter="all";
         if (!rawData.leagues[state.league].has_offsides && state.market==="offsides") state.market="corners";
         renderAll();
       }));
@@ -818,7 +1266,7 @@
       });
     }
 
-    // ===== RADAR (CON FECHA Y HORA EN CADA TARJETA) =====
+    // ===== RADAR HASTA 10 PICKS REALES =====
     function renderRadar() {
       const card = document.getElementById("radarCard"), grid = document.getElementById("radarGrid");
       const refOdds = Math.max(1.05, Number(state.radarRefOdds)||1.85);
@@ -834,7 +1282,7 @@
               for (const [sd, pr] of [["over",po],["under",1-po]]) {
                 if (pr<0.56 || pr>0.76) continue;
                 const ev = (pr*refOdds - 1)*100;
-                if (!best || ev > best.ev) best = {lk, lName:lg.name, idx, home:p.home, away:p.away, date:p.date||"", st, ln, sd, pr, fair:1/pr, ev};
+                if (!best || ev > best.ev) best = {lk, lName:lg.name, comp:p.comp||"", is_cup:Boolean(p.is_cup), idx, home:p.home, away:p.away, date:p.date||"", st, ln, sd, pr, fair:1/pr, ev};
               }
             }
             if (best && best.ev > 0) cands.push(best);
@@ -844,12 +1292,13 @@
       if (!cands.length) { card.classList.add("hidden"); return; }
       cands.sort((a,b)=>b.ev-a.ev);
       const seen = new Set(), top=[];
-      for (const c of cands) { const k = `${c.lk}_${c.idx}`; if (seen.has(k)) continue; seen.add(k); top.push(c); if (top.length>=6) break; }
+      for (const c of cands) { const k = `${c.lk}_${c.idx}`; if (seen.has(k)) continue; seen.add(k); top.push(c); if (top.length>=10) break; }
       card.classList.remove("hidden");
+      document.getElementById("radarBadgeCnt").textContent = `${top.length}/10`;
       grid.innerHTML = top.map((c,i)=>`
         <div class="radar-card" data-i="${i}">
           <div class="radar-top">
-            <span>${esc(c.lName)}</span>
+            <span>${c.is_cup ? `<span class="pill amber" style="font-size:9.5px;padding:1px 6px">${esc(c.comp)}</span>` : esc(c.lName)}</span>
             <span class="pill hit" title="Referencia hipotética contra cuota ${refOdds.toFixed(2)}">+${c.ev.toFixed(1)}% ref</span>
           </div>
           <div class="radar-date">
@@ -870,45 +1319,40 @@
       }));
     }
 
-    // ===== PREDICTIONS (LISTA <-> FICHA UNICA DEL PARTIDO) =====
+    // ===== PREDICTIONS (LISTA <-> FICHA UNICA) =====
     function renderPredictionsView() {
       const lg = rawData.leagues[state.league];
       const teams = Object.keys(lg.teams||{}), refs = Object.keys(lg.referees||{});
       const listPanel = document.getElementById("predListPanel");
       const detailPanel = document.getElementById("predDetailPanel");
 
-      // Si no hay modelo en datos.json, mostrar aviso en la vista lista
       if (!lg.model) {
         state.predViewMode = "list";
-        listPanel.classList.remove("hidden");
-        detailPanel.classList.add("hidden");
+        listPanel.classList.remove("hidden"); detailPanel.classList.add("hidden");
         document.getElementById("radarCard").classList.add("hidden");
         document.getElementById("predFixturesWrap").classList.add("hidden");
         document.getElementById("refRadarCard").classList.add("hidden");
         document.getElementById("backtestCard").classList.add("hidden");
         const em = document.getElementById("predEmptyModelMsg");
         em.className = "card status-box";
-        em.innerHTML = `Corré el workflow en <strong>Actions</strong> para generar las predicciones V4.`;
+        em.innerHTML = `Corré el workflow en <strong>Actions</strong> para generar las predicciones.`;
         return;
       }
       document.getElementById("predEmptyModelMsg").className = "hidden";
 
-      // MODO DETALLE UNICO
       if (state.predViewMode === "detail") {
         const shown = state.customPred || (lg.predictions||[])[state.selectedPredIdx];
         if (shown) {
-          listPanel.classList.add("hidden");
-          detailPanel.classList.remove("hidden");
+          listPanel.classList.add("hidden"); detailPanel.classList.remove("hidden");
           renderPredDetail(lg, shown);
           return;
         }
         state.predViewMode = "list";
       }
 
-      // MODO LISTA
-      detailPanel.classList.add("hidden");
-      listPanel.classList.remove("hidden");
+      detailPanel.classList.add("hidden"); listPanel.classList.remove("hidden");
       renderRadar();
+      syncSeg("simNeutralSeg", state.simNeutral);
 
       const hSel = document.getElementById("simHomeSel"), aSel = document.getElementById("simAwaySel");
       const prevH = hSel.value && teams.includes(hSel.value) ? hSel.value : (teams[0]||"");
@@ -924,12 +1368,25 @@
       } else rfField.classList.add("hidden");
 
       const preds = lg.predictions||[], fxWrap = document.getElementById("predFixturesWrap"), fxGrid = document.getElementById("predFixturesGrid");
-      if (preds.length) {
+      const cupSeg = document.getElementById("cupFilterSeg");
+      const cupCnt = preds.filter(p=>p.is_cup).length;
+      if (cupCnt > 0) {
+        cupSeg.classList.remove("hidden");
+        cupSeg.querySelector('button[data-val="cup"]').textContent = `Copas (${cupCnt})`;
+        syncSeg("cupFilterSeg", state.cupFilter);
+      } else {
+        cupSeg.classList.add("hidden");
+        state.cupFilter = "all";
+      }
+
+      const shownPreds = preds.map((p,idx)=>({p,idx})).filter(({p})=> state.cupFilter==="all" ? true : (state.cupFilter==="cup" ? p.is_cup : !p.is_cup));
+      if (shownPreds.length) {
         fxWrap.classList.remove("hidden");
-        fxGrid.innerHTML = preds.map((p,idx)=>{
+        fxGrid.innerHTML = shownPreds.map(({p,idx})=>{
           const g = p.goals||{p1:.4,px:.28,p2:.32};
-          return `<div class="pred-fixture-card" data-idx="${idx}">
-            <div class="pfx-meta"><span>${esc(fmtDate(p.date))}</span><span>${p.ref?"Árb: "+esc(p.ref.split(" ").pop()):""}</span></div>
+          const rightMeta = p.is_cup ? `<span class="pill amber" style="font-size:9.5px;padding:1px 6px">${esc(p.comp)}</span>` : `<span>${p.ref?"Árb: "+esc(p.ref.split(" ").pop()):""}</span>`;
+          return `<div class="pred-fixture-card ${p.is_cup?"cup-card":""}" data-idx="${idx}">
+            <div class="pfx-meta"><span>${esc(fmtDate(p.date))}</span>${rightMeta}</div>
             <div class="pfx-team-row"><span class="team-cell">${teamBadge(p.home,state.league,"sm")}<span>${esc(p.home)}</span></span><span class="pfx-elo">Elo ${p.elo_h}</span></div>
             <div class="pfx-team-row"><span class="team-cell">${teamBadge(p.away,state.league,"sm")}<span>${esc(p.away)}</span></span><span class="pfx-elo">Elo ${p.elo_a}</span></div>
             <div class="pfx-bar"><div class="b1" style="width:${(g.p1*100).toFixed(1)}%"></div><div class="bx" style="width:${(g.px*100).toFixed(1)}%"></div><div class="b2" style="width:${(g.p2*100).toFixed(1)}%"></div></div>
@@ -937,12 +1394,8 @@
           </div>`;
         }).join("");
         fxGrid.querySelectorAll(".pred-fixture-card").forEach(c=>c.addEventListener("click",()=>{
-          state.customPred = null;
-          state.selectedPredIdx = +c.dataset.idx;
-          state.predEvLine = null;
-          state.predViewMode = "detail";
-          renderPredictionsView();
-          window.scrollTo({top:0,behavior:"smooth"});
+          state.customPred = null; state.selectedPredIdx = +c.dataset.idx; state.predEvLine = null; state.predViewMode = "detail";
+          renderPredictionsView(); window.scrollTo({top:0,behavior:"smooth"});
         }));
       } else fxWrap.classList.add("hidden");
 
@@ -986,21 +1439,17 @@
       const lineCol = (title, tk, lns) => `<div class="line-box"><div class="line-box-title">${esc(title)}</div><div class="line-item" style="color:var(--muted);font-size:10px;cursor:default"><span>Línea</span><span>Prob. Over</span><span>Cuota O</span><span>Cuota U</span></div>${(lns||[]).map(([ln,po])=>`<div class="line-item ${state.predEvTarget===tk&&state.predEvLine===ln?"picked":""}" data-target="${tk}" data-line="${ln}"><strong>${ln.toFixed(1)}</strong><span class="${po>=0.6?"text-green":(po<=0.4?"text-red":"")}">${(po*100).toFixed(1)}%</span><span class="text-amber">${fairStr(po)}</span><span style="color:#DDD6FE">${fairStr(1-po)}</span></div>`).join("")}</div>`;
 
       const refInlineHtml = refs.length
-        ? `<div class="hero-ref-wrap">
-             <span style="font-size:11px;color:var(--muted)">Árbitro:</span>
-             <select id="detailRefSel" class="hero-ref-select">
-               <option value="">Promedio de liga</option>
-               ${refs.map(r=>`<option value="${esc(r)}" ${r===p.ref?"selected":""}>${esc(r)} (${lg.referees[r].avg_yellows} amar/p)</option>`).join("")}
-             </select>
-           </div>`
+        ? `<div class="hero-ref-wrap"><span style="font-size:11px;color:var(--muted)">Árbitro:</span><select id="detailRefSel" class="hero-ref-select"><option value="">Promedio de liga</option>${refs.map(r=>`<option value="${esc(r)}" ${r===p.ref?"selected":""}>${esc(r)} (${lg.referees[r].avg_yellows} amar/p)</option>`).join("")}</select></div>`
         : (p.ref ? `<div class="hero-sub">Árb: ${esc(p.ref)}</div>` : "");
 
       wrap.innerHTML = `
         <div class="detail-topbar">
           <button id="btnBackToList" class="btn-back">← Volver a la fecha</button>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="pill cyan">${esc(lg.name)}</span>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+            ${p.is_cup ? `<span class="pill amber">${esc(p.comp)}</span>` : `<span class="pill cyan">${esc(lg.name)}</span>`}
+            ${p.neutral ? `<span class="pill neutral">Sede neutral</span>` : ""}
             <span class="pill ${p.date?"neutral":"amber"}">${p.date?esc(fmtDate(p.date)):"Simulación manual"}</span>
+            <button id="btnSharePng" class="btn-share">📸 Tarjeta PNG</button>
           </div>
         </div>
 
@@ -1046,25 +1495,17 @@
         </div>`;
 
       updatePredEvUI(p, prob);
-
-      document.getElementById("btnBackToList").addEventListener("click",()=>{
-        state.predViewMode = "list";
-        state.customPred = null;
-        renderPredictionsView();
-        window.scrollTo({top:0,behavior:"smooth"});
-      });
-
+      document.getElementById("btnBackToList").addEventListener("click",()=>{ state.predViewMode="list"; state.customPred=null; renderPredictionsView(); window.scrollTo({top:0,behavior:"smooth"}); });
+      document.getElementById("btnSharePng").addEventListener("click",()=>openShareCardModal(lg, p));
       const refSelDetail = document.getElementById("detailRefSel");
       if (refSelDetail) {
         refSelDetail.addEventListener("change",()=>{
           const newRef = refSelDetail.value || "";
-          const updated = simulateMatchJS(lg, p.home, p.away, newRef, p.date || "");
-          state.customPred = updated;
-          renderPredDetail(lg, updated);
-          showToast(newRef ? `Tarjetas recalculadas con ${newRef}` : "Tarjetas recalculadas (promedio de liga)");
+          const updated = simulateMatchJS(lg, p.home, p.away, newRef, p.date||"", {comp:p.comp,is_cup:p.is_cup,neutral:p.neutral});
+          state.customPred = updated; renderPredDetail(lg, updated);
+          showToast(newRef ? `Tarjetas recalculadas con ${newRef}` : "Tarjetas recalculadas (promedio)");
         });
       }
-
       document.getElementById("btnJumpToBars").addEventListener("click",()=>{ state.team=p.home; state.opp=p.away; state.venue="H"; state.market=state.selectedPredStat; state.view="team"; renderAll(); window.scrollTo({top:0,behavior:"smooth"}); });
       wrap.querySelectorAll(".proj-row").forEach(r=>r.addEventListener("click",()=>{ state.selectedPredStat=r.dataset.stat; state.predEvLine=null; renderPredDetail(lg,p); }));
       wrap.querySelectorAll(".line-item[data-line]").forEach(el=>el.addEventListener("click",()=>{ state.predEvTarget=el.dataset.target; state.predEvLine=+el.dataset.line; renderPredDetail(lg,p); }));
@@ -1072,7 +1513,7 @@
       document.getElementById("predBookOddsInput").addEventListener("input",e=>{ state.predBookOdds=+e.target.value; updatePredEvUI(p,prob); });
       document.getElementById("btnPredSavePaper").addEventListener("click",()=>{
         const co = +state.predBookOdds||1.85, who = state.predEvTarget==="home"?p.home:(state.predEvTarget==="away"?p.away:"Total");
-        addPaperTrade({match:`${p.home} vs ${p.away}`,league:lg.name,pick:`${who} ${mLabelOf(state.selectedPredStat)} ${sideLbl(state.predEvSide)} ${state.predEvLine}`,bookOdds:co,fairOdds:+fair.toFixed(2),ev:+((prob*co-1)*100).toFixed(1)});
+        addPaperTrade({match:`${p.home} vs ${p.away}`,league:p.comp||lg.name,pick:`${who} ${mLabelOf(state.selectedPredStat)} ${sideLbl(state.predEvSide)} ${state.predEvLine}`,bookOdds:co,fairOdds:+fair.toFixed(2),ev:+((prob*co-1)*100).toFixed(1)});
       });
       document.getElementById("btnPredAddParlay").addEventListener("click",()=>{
         const co = +state.predBookOdds||1.85, who = state.predEvTarget==="home"?p.home:(state.predEvTarget==="away"?p.away:`${p.home.slice(0,3)}-${p.away.slice(0,3)}`);
@@ -1182,12 +1623,8 @@
         document.getElementById("btnJumpToPred").addEventListener("click",()=>{
           const hT = state.venue==="A"?state.opp:state.team, aT = state.venue==="A"?state.team:state.opp;
           state.customPred = simulateMatchJS(lg, hT, aT);
-          state.selectedPredStat = state.market;
-          state.predEvLine = null;
-          state.view = "predictions";
-          state.predViewMode = "detail";
-          renderAll();
-          window.scrollTo({top:0,behavior:"smooth"});
+          state.selectedPredStat = state.market; state.predEvLine = null; state.view = "predictions"; state.predViewMode = "detail";
+          renderAll(); window.scrollTo({top:0,behavior:"smooth"});
         });
       } else mBox.className="hidden";
 
@@ -1243,7 +1680,7 @@
         <div class="g-pill"><div class="g-pill-lbl">Balance (1u)</div><div class="g-pill-val ${profit>=0?"text-green":"text-red"}">${profit>=0?"+":""}${profit.toFixed(2)}u</div><div class="g-pill-sub">Unidad plana</div></div>
         <div class="g-pill"><div class="g-pill-lbl">ROI Real</div><div class="g-pill-val ${roi>=0?"text-green":"text-red"}">${roi>=0?"+":""}${roi.toFixed(1)}%</div><div class="g-pill-sub">Sobre cerradas</div></div>`;
       const el = document.getElementById("paperList");
-      if (!paperTrades.length) { el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--muted);font-size:13px">Todavía no guardaste pruebas. Tocá <strong>+ Guardar prueba</strong> en cualquier partido para trackear el modelo.</div>`; return; }
+      if (!paperTrades.length) { el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--muted);font-size:13px">Todavía no guardaste pruebas. Tocá <strong>+ Guardar prueba</strong> en cualquier partido.</div>`; return; }
       el.innerHTML = paperTrades.map(t=>`<div class="paper-row" data-id="${esc(t.id)}"><div><div style="font-size:11px;color:var(--muted)">${esc(t.createdAt)} · ${esc(t.league||"")}</div><div style="font-size:13px;font-weight:700">${esc(t.match)}</div><div style="font-size:12px;color:var(--cyan-bright)">${esc(t.pick)} · <span class="mono" style="color:#fff">@${Number(t.bookOdds).toFixed(2)}</span> <span class="mono" style="color:var(--muted)">(Justa ${t.fairOdds})</span></div></div><div class="paper-actions"><button class="st-btn ${t.status==="win"?"on-win":""}" data-act="win">✓ Verde</button><button class="st-btn ${t.status==="loss"?"on-loss":""}" data-act="loss">✗ Roja</button><button class="st-btn" data-act="del" title="Borrar">🗑</button></div></div>`).join("");
       el.querySelectorAll(".paper-row").forEach(row=>{
         const id = row.dataset.id;
@@ -1270,9 +1707,8 @@
     }
     function renderParlayModal() {
       const el = document.getElementById("parlayRows");
-      if (!parlayLegs.length) {
-        el.innerHTML = `<div style="text-align:center;padding:18px;color:var(--muted);font-size:12.5px">Tu combinada está vacía.</div>`;
-      } else {
+      if (!parlayLegs.length) el.innerHTML = `<div style="text-align:center;padding:18px;color:var(--muted);font-size:12.5px">Tu combinada está vacía.</div>`;
+      else {
         el.innerHTML = parlayLegs.map((l,i)=>`<div class="parlay-row" data-i="${i}"><input type="text" data-f="label" value="${esc(l.label||"")}" placeholder="Ej: Boca +5.5 corners"/><input type="number" data-f="fair" value="${l.fair}" step="0.05" min="1.01" class="mono"/><input type="number" data-f="book" value="${l.book}" step="0.05" min="1.01" class="mono"/><button class="modal-close" data-del="${i}" style="width:28px;height:28px;font-size:14px">×</button></div>`).join("");
         el.querySelectorAll(".parlay-row").forEach(row=>{
           const i = +row.dataset.i;
@@ -1294,7 +1730,7 @@
       document.getElementById("nbaSection").classList.toggle("hidden", isF);
       if (!isF || !rawData) return;
 
-      renderLeagueBar(); renderMarketTabs();
+      renderLeagueBar(); renderMarketTabs(); renderAgenda();
       syncSeg("mainViewSeg", state.view, "mainView");
       document.getElementById("marketBarWrap").classList.toggle("hidden", state.view==="predictions");
       document.getElementById("predictionsView").classList.toggle("hidden", state.view!=="predictions");
@@ -1316,15 +1752,11 @@
 
     function bindEvents() {
       const bindSeg = (id, prop) => document.querySelectorAll(`#${id} button`).forEach(b=>b.addEventListener("click",()=>{
-        if (id==="mainViewSeg" && b.dataset.val==="predictions") {
-          state.predViewMode = "list";
-          state.customPred = null;
-        }
-        state[prop]=b.dataset.val;
-        renderAll();
+        if (id==="mainViewSeg" && b.dataset.val==="predictions") { state.predViewMode="list"; state.customPred=null; }
+        state[prop]=b.dataset.val; renderAll();
       }));
       const adj = d => { setLine(Math.max(0.5, Math.round((getLine()+d)*10)/10)); renderAll(); };
-      ["sportSeg:sport","mainViewSeg:view","radarScopeSeg:radarScope","scanSideSeg:side","teamSideSeg:side","scanDirSeg:direction","teamDirSeg:direction","scanVenueSeg:venue","teamVenueSeg:venue","scanTierSeg:oppTier","teamTierSeg:oppTier","scanSampleSeg:sample"].forEach(x=>{ const [i,p]=x.split(":"); bindSeg(i,p); });
+      ["sportSeg:sport","mainViewSeg:view","radarScopeSeg:radarScope","cupFilterSeg:cupFilter","simNeutralSeg:simNeutral","scanSideSeg:side","teamSideSeg:side","scanDirSeg:direction","teamDirSeg:direction","scanVenueSeg:venue","teamVenueSeg:venue","scanTierSeg:oppTier","teamTierSeg:oppTier","scanSampleSeg:sample"].forEach(x=>{ const [i,p]=x.split(":"); bindSeg(i,p); });
 
       document.getElementById("radarRefOdds").addEventListener("input",e=>{ state.radarRefOdds=+e.target.value; renderRadar(); });
       document.getElementById("scanLineMinus").addEventListener("click",()=>adj(-1));
@@ -1333,16 +1765,25 @@
       document.getElementById("teamLinePlus").addEventListener("click",()=>adj(1));
       document.getElementById("swapBtn").addEventListener("click",()=>{ if (state.opp==="NONE") return; const t=state.team; state.team=state.opp; state.opp=t; if (state.venue==="H") state.venue="A"; else if (state.venue==="A") state.venue="H"; renderAll(); });
 
+      // Agenda controls
+      document.querySelectorAll("#agendaQuickSeg button").forEach(b=>b.addEventListener("click",()=>{
+        state.agendaMode = b.dataset.q;
+        const t = new Date();
+        if (state.agendaMode==="today") { state.agendaDay=toLocalDayKey(t); state.calYear=t.getFullYear(); state.calMonth=t.getMonth(); }
+        else if (state.agendaMode==="tomorrow") { const tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1); state.agendaDay=toLocalDayKey(tm); state.calYear=tm.getFullYear(); state.calMonth=tm.getMonth(); }
+        renderAgenda();
+      }));
+      document.getElementById("calPrev").addEventListener("click",()=>{ state.calMonth--; if (state.calMonth<0){state.calMonth=11;state.calYear--;} renderAgenda(); });
+      document.getElementById("calNext").addEventListener("click",()=>{ state.calMonth++; if (state.calMonth>11){state.calMonth=0;state.calYear++;} renderAgenda(); });
+
       document.getElementById("btnRunCustomSim").addEventListener("click",()=>{
         const lg=rawData?.leagues?.[state.league];
         if (!lg?.model) { showToast("Todavía no hay modelo cargado para esta liga."); return; }
         const h=document.getElementById("simHomeSel").value, a=document.getElementById("simAwaySel").value, r=document.getElementById("simRefSel").value||"";
         if (!h||!a||h===a) { showToast("Elegí dos equipos distintos."); return; }
-        state.customPred = simulateMatchJS(lg,h,a,r,"");
-        state.predEvLine = null;
-        state.predViewMode = "detail";
-        renderPredictionsView();
-        window.scrollTo({top:0,behavior:"smooth"});
+        state.customPred = simulateMatchJS(lg,h,a,r,"",{neutral:state.simNeutral==="1"});
+        state.predEvLine=null; state.predViewMode="detail";
+        renderPredictionsView(); window.scrollTo({top:0,behavior:"smooth"});
         showToast(`Simulación lista: ${h} vs ${a}`);
       });
 
@@ -1366,11 +1807,9 @@
 
       document.addEventListener("keydown",e=>{
         if (e.key !== "Escape") return;
-        const openModal = document.querySelector(".modal-backdrop:not(.hidden)");
-        if (openModal) { openModal.classList.add("hidden"); return; }
-        if (state.view==="predictions" && state.predViewMode==="detail") {
-          state.predViewMode="list"; state.customPred=null; renderPredictionsView();
-        }
+        const openM = document.querySelector(".modal-backdrop:not(.hidden)");
+        if (openM) { openM.classList.add("hidden"); return; }
+        if (state.view==="predictions" && state.predViewMode==="detail") { state.predViewMode="list"; state.customPred=null; renderPredictionsView(); }
       });
 
       const inp = document.getElementById("globalSearch"), box = document.getElementById("searchResults");
