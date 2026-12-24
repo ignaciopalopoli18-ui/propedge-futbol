@@ -14,6 +14,10 @@ import requests
 from scipy.optimize import minimize, minimize_scalar
 from scipy.special import ndtr
 
+from modules.calibration_audit import audit_negbin_dispersion, calibration_audit
+from modules.contextual_splits import compute_referee_profile, elo_band_split
+from modules.copula_parlays import ParlayLeg, price_correlated_parlay
+
 TEMPORADA = "2627"
 XI_MODELO = 0.0045
 N_SIMS = 10000
@@ -363,6 +367,45 @@ def extraer_partidos_unicos(teams_dict):
     partidos.sort(key=lambda x: (x["date"], x["id"]))
     return partidos
 
+def partidos_a_dataframes(partidos_elo, has_offsides=False):
+    """Adapta partidos_elo al formato de DataFrames que usan los modulos contextual_splits."""
+    rows = []
+    ref_rows = []
+    for p in partidos_elo:
+        row = {
+            "date": p["date"],
+            "home_team": p["home"],
+            "away_team": p["away"],
+            "home_elo": p["elo_h"],
+            "away_elo": p["elo_a"],
+            "home_corners": p["corners_h"],
+            "away_corners": p["corners_a"],
+            "home_shots": p["shots_h"],
+            "away_shots": p["shots_a"],
+            "home_sot": p["sot_h"],
+            "away_sot": p["sot_a"],
+            "home_saves": p["saves_h"],
+            "away_saves": p["saves_a"],
+            "home_cards": p["cards_h"],
+            "away_cards": p["cards_a"],
+            "home_fouls": p["fouls_h"],
+            "away_fouls": p["fouls_a"],
+        }
+        if has_offsides and "offsides_h" in p:
+            row["home_offsides"] = p["offsides_h"]
+            row["away_offsides"] = p["offsides_a"]
+        rows.append(row)
+
+        rf = p.get("ref", "").strip()
+        if rf:
+            ref_rows.append({
+                "referee": rf,
+                "total_cards": p["cards_h"] + p["cards_a"],
+                "total_fouls": p["fouls_h"] + p["fouls_a"],
+            })
+
+    return pd.DataFrame(rows), pd.DataFrame(ref_rows)
+
 # ================= CAPA 1: ELO DINAMICO =================
 def calcular_elo_cronologico(partidos, equipos, elo_inicial=None):
     elos = {t: 1500.0 for t in equipos}
@@ -586,7 +629,7 @@ def estimar_tasas_atajada(partidos, equipos, xi=XI_MODELO):
         rates[t] = round(max(0.45, min(0.88, p_t)), 4)
     return round(league_p, 4), rates
 
-def resumen_arbitros(partidos, cards_model):
+def resumen_arbitros(partidos, cards_model, ref_df=None):
     stats = {}
     for p in partidos:
         rf = p.get("ref", "").strip()
@@ -599,18 +642,31 @@ def resumen_arbitros(partidos, cards_model):
         rec["f"] += p["fouls_h"] + p["fouls_a"]
 
     biases = (cards_model or {}).get("ref_bias", {})
+    use_eb = ref_df is not None and not ref_df.empty and float(ref_df["total_fouls"].sum()) > 0
+
     out = {}
     for rf, rec in stats.items():
         if rec["matches"] < 2:
             continue
         m = rec["matches"]
-        out[rf] = {
+        entry = {
             "matches": m,
             "avg_yellows": round(rec["y"] / m, 2),
             "avg_reds": round(rec["r"] / m, 2),
             "avg_fouls": round(rec["f"] / m, 1),
             "bias": round(float(biases.get(rf, 0.0)), 4),
         }
+        if use_eb:
+            try:
+                prof = compute_referee_profile(ref_df, rf)
+                entry["shrunk_cards_avg"] = prof.get("shrunk_cards_avg")
+                entry["cards_per_foul"] = prof.get("cards_per_foul")
+                entry["strictness_index"] = prof.get("strictness_index")
+                entry["style_tag"] = prof.get("style_tag", "Promedio de liga")
+                entry["dampened_multiplier"] = prof.get("dampened_multiplier")
+            except Exception:
+                pass
+        out[rf] = entry
     return dict(sorted(out.items(), key=lambda kv: kv[1]["avg_yellows"], reverse=True))
 
 # ================= CAPA 3: DIXON-COLES + COPULA MONTE CARLO =================
@@ -743,7 +799,7 @@ def simular_atajadas_condicional(sim_sot_h, sim_sot_a, p_save_h, p_save_a, seed)
     sim_t = sim_sav_h + sim_sav_a
     mu_h = float(np.mean(sim_sav_h))
     mu_a = float(np.mean(sim_sav_a))
-    return {
+    return sim_sav_h, sim_sav_a, {
         "mu_h": round(mu_h, 2),
         "mu_a": round(mu_a, 2),
         "mu_t": round(mu_h + mu_a, 2),
@@ -755,7 +811,7 @@ def simular_atajadas_condicional(sim_sot_h, sim_sot_a, p_save_h, p_save_a, seed)
         "lines_t": extraer_lineas(sim_t, mu_h + mu_a),
     }
 
-# ================= CAPA 4: BACKTEST WALK-FORWARD =================
+# ================= CAPA 4: BACKTEST WALK-FORWARD + AUDITORIA =================
 def backtest_liga(partidos, equipos, stats_eval):
     if len(partidos) < 32:
         return None
@@ -786,9 +842,14 @@ def backtest_liga(partidos, equipos, stats_eval):
 
     err_mod = {st: [] for st in stats_eval}
     err_base = {st: [] for st in stats_eval}
+    mu_team_eval = {st: [] for st in stats_eval}
+    y_team_eval = {st: [] for st in stats_eval}
+
     brier_1x2 = []
     brier_base = []
     o25_ok = []
+    p_o25_list = []
+    y_o25_list = []
 
     for p in test_raw:
         h, a = p["home"], p["away"]
@@ -804,7 +865,10 @@ def backtest_liga(partidos, equipos, stats_eval):
             y2 = 1.0 if gh < ga else 0.0
             brier_1x2.append((dc["p1"] - y1) ** 2 + (dc["px"] - yx) ** 2 + (dc["p2"] - y2) ** 2)
             brier_base.append((0.45 - y1) ** 2 + (0.27 - yx) ** 2 + (0.28 - y2) ** 2)
-            o25_ok.append(1.0 if (dc["p_o25"] >= 0.5) == ((gh + ga) >= 3) else 0.0)
+            is_o25 = 1.0 if (gh + ga) >= 3 else 0.0
+            o25_ok.append(1.0 if (dc["p_o25"] >= 0.5) == bool(is_o25) else 0.0)
+            p_o25_list.append(dc["p_o25"])
+            y_o25_list.append(is_o25)
 
         for st in stats_eval:
             if st not in modelos or f"{st}_h" not in p:
@@ -816,6 +880,8 @@ def backtest_liga(partidos, equipos, stats_eval):
             naive_tot = base_avg[st].get(h, 1.0) + base_avg[st].get(a, 1.0)
             err_mod[st].append(abs(pred_tot - real_tot))
             err_base[st].append(abs(naive_tot - real_tot))
+            mu_team_eval[st].extend([mu_h, mu_a])
+            y_team_eval[st].extend([p[f"{st}_h"], p[f"{st}_a"]])
 
         exp_h = 1.0 / (1.0 + 10.0 ** (-(rh + 65.0 - ra) / 400.0))
         res_h = 1.0 if p["goals_h"] > p["goals_a"] else (0.5 if p["goals_h"] == p["goals_a"] else 0.0)
@@ -829,17 +895,35 @@ def backtest_liga(partidos, equipos, stats_eval):
             m_mae = float(np.mean(err_mod[st]))
             b_mae = float(np.mean(err_base[st]))
             impr = ((b_mae - m_mae) / b_mae * 100.0) if b_mae > 0 else 0.0
-            res_stats[st] = {
+            entry = {
                 "mae_model": round(m_mae, 2),
                 "mae_base": round(b_mae, 2),
                 "improve_pct": round(impr, 1),
             }
+            if st in modelos and len(mu_team_eval[st]) >= 12:
+                try:
+                    entry["dispersion_audit"] = audit_negbin_dispersion(
+                        np.array(mu_team_eval[st]),
+                        np.array(y_team_eval[st]),
+                        modelos[st]["alpha"],
+                    )
+                except Exception:
+                    pass
+            res_stats[st] = entry
+
+    o25_cal = None
+    if len(y_o25_list) >= 12 and 0 < sum(y_o25_list) < len(y_o25_list):
+        try:
+            o25_cal = calibration_audit(np.array(p_o25_list), np.array(y_o25_list), n_bins=5)
+        except Exception:
+            o25_cal = None
 
     return {
         "n_test": len(test_raw),
         "brier_1x2": round(float(np.mean(brier_1x2)), 3) if brier_1x2 else None,
         "brier_base": round(float(np.mean(brier_base)), 3) if brier_base else None,
         "o25_acc": round(float(np.mean(o25_ok)) * 100.0, 1) if o25_ok else None,
+        "o25_calibration": o25_cal,
         "stats": res_stats,
     }
 
@@ -848,10 +932,13 @@ def construir_motor_predictivo(teams_dict, fixtures, has_offsides=False):
     equipos = sorted(teams_dict.keys())
     partidos_raw = extraer_partidos_unicos(teams_dict)
     partidos_elo, elos_act = calcular_elo_cronologico(partidos_raw, equipos)
+    matches_df, ref_df = partidos_a_dataframes(partidos_elo, has_offsides=has_offsides)
 
     stats_glm = ["corners", "shots", "sot", "cards", "fouls"]
+    split_stats = ["corners", "sot", "saves", "cards"]
     if has_offsides:
         stats_glm.append("offsides")
+        split_stats.append("offsides")
 
     modelos = {}
     for st in ["goals"] + stats_glm:
@@ -860,7 +947,7 @@ def construir_motor_predictivo(teams_dict, fixtures, has_offsides=False):
             modelos[st] = mod
 
     lg_save_p, save_rates = estimar_tasas_atajada(partidos_elo, equipos)
-    referees = resumen_arbitros(partidos_elo, modelos.get("cards"))
+    referees = resumen_arbitros(partidos_elo, modelos.get("cards"), ref_df=ref_df)
 
     predictions = []
     for fx in fixtures:
@@ -904,12 +991,49 @@ def construir_motor_predictivo(teams_dict, fixtures, has_offsides=False):
 
         if sim_sot_h is not None and sim_sot_a is not None:
             seed_sv = zlib.crc32(f"{fx['date']}_{h}_{a}_{fx.get('comp','')}_saves".encode()) & 0xFFFFFFFF
-            pred["stats"]["saves"] = simular_atajadas_condicional(
+            sim_sav_h, sim_sav_a, saves_res = simular_atajadas_condicional(
                 sim_sot_h, sim_sot_a,
                 save_rates.get(h, lg_save_p),
                 save_rates.get(a, lg_save_p),
                 seed_sv,
             )
+            pred["stats"]["saves"] = saves_res
+
+            # Combinadas correlacionadas reales (SOT + Atajadas del arquero rival)
+            try:
+                sim_df = pd.DataFrame({
+                    "home_sot": sim_sot_h,
+                    "away_sot": sim_sot_a,
+                    "home_saves": sim_sav_h,
+                    "away_saves": sim_sav_a,
+                })
+                l_hsot = max(1.5, round(pred["stats"]["sot"]["mu_h"]) - 0.5)
+                l_asav = max(1.5, round(saves_res["mu_a"]) - 0.5)
+                l_asot = max(1.5, round(pred["stats"]["sot"]["mu_a"]) - 0.5)
+                l_hsav = max(1.5, round(saves_res["mu_h"]) - 0.5)
+
+                pred["sgp_angles"] = [
+                    price_correlated_parlay(sim_df, [
+                        ParlayLeg(f"{h} SOT +{l_hsot}", "home_sot", ">", l_hsot),
+                        ParlayLeg(f"Arq. {a} Atajadas +{l_asav}", "away_saves", ">", l_asav),
+                    ]),
+                    price_correlated_parlay(sim_df, [
+                        ParlayLeg(f"{a} SOT +{l_asot}", "away_sot", ">", l_asot),
+                        ParlayLeg(f"Arq. {h} Atajadas +{l_hsav}", "home_saves", ">", l_hsav),
+                    ]),
+                ]
+            except Exception:
+                pass
+
+        # Splits historicos por banda de Elo comparable (O'Haire)
+        if not matches_df.empty:
+            try:
+                pred["elo_splits"] = {
+                    "home": elo_band_split(matches_df, h, ea, True, split_stats),
+                    "away": elo_band_split(matches_df, a, eh, False, split_stats),
+                }
+            except Exception:
+                pass
 
         predictions.append(pred)
 
@@ -1198,7 +1322,7 @@ def main():
     salida = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "season": TEMPORADA,
-        "model_version": "V4.1-Elo-RidgeGLM-CopulaMC-Cups",
+        "model_version": "V4.2-Elo-RidgeGLM-CopulaMC-Pro",
         "leagues": {}
     }
 
