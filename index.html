@@ -71,6 +71,7 @@
     .segmented button.active-pred{color:var(--cyan-bright);font-weight:700}
     .segmented button.active-over{background:var(--green-bg);border-color:rgba(16,185,129,0.55);color:var(--green-bright);font-weight:700}
     .segmented button.active-under{background:var(--purple-bg);border-color:rgba(167,139,250,0.55);color:#DDD6FE;font-weight:700}
+    .segmented.sm button{padding:3px 8px;font-size:11px}
 
     .league-bar{background:rgba(11,21,40,0.78);border-bottom:1px solid var(--border)}
     .league-inner{max-width:1420px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none}
@@ -126,6 +127,11 @@
     .ag-empty{text-align:center;padding:18px 10px;color:var(--muted);font-size:12px;background:rgba(11,21,40,0.5);border:1px dashed var(--border);border-radius:9px}
 
     .note-banner{background:var(--cyan-bg);border:1px solid rgba(56,189,248,0.3);color:#E0F2FE;border-radius:10px;padding:9px 14px;font-size:12.5px;margin-bottom:14px;display:none}
+    .warn-banner{background:var(--amber-bg);border:1px solid rgba(245,158,11,0.45);color:#FDE68A;border-radius:9px;padding:8px 11px;font-size:11.5px;margin-bottom:10px;display:flex;align-items:center;gap:7px;line-height:1.4}
+    .cal-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;margin:10px 0 4px;font-size:12px}
+    .cal-banner.ok{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35)}
+    .cal-banner.warn{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.38)}
+
     .card{background:linear-gradient(180deg,rgba(18,34,63,0.92),rgba(14,27,51,0.94));border:1px solid var(--border);border-radius:13px;padding:16px;margin-bottom:16px;box-shadow:0 10px 30px rgba(3,8,20,0.38);position:relative}
     .card-hl::before{content:"";position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.55),transparent);pointer-events:none}
 
@@ -218,6 +224,17 @@
     .line-item:hover{background:var(--panel-2)}
     .line-item.picked{background:var(--cyan-bg);border-color:var(--cyan-border)}
 
+    .sgp-grid,.splits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+    .sgp-box,.split-box{background:rgba(11,21,40,0.72);border:1px solid var(--border);border-radius:11px;padding:12px}
+    .sgp-legs{margin:9px 0;display:flex;flex-direction:column;gap:5px}
+    .sgp-leg-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding:5px 8px;border-radius:7px;background:rgba(16,30,56,0.85);border:1px solid var(--border)}
+    .sgp-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}
+    .sgp-m{background:rgba(16,30,56,0.7);border:1px solid var(--border);border-radius:8px;padding:7px 6px;text-align:center}
+    .sgp-m-lbl{font-size:9.5px;color:var(--muted);text-transform:uppercase;font-weight:700}
+    .sgp-m-val{font-size:14.5px;font-weight:800;font-family:var(--mono);margin-top:2px}
+    .split-row{display:grid;grid-template-columns:1fr 64px 64px;align-items:center;gap:6px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:12px}
+    .split-row:last-child{border-bottom:none}
+
     .bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
     .bt-chip{background:rgba(11,21,40,0.72);border:1px solid var(--border);border-radius:10px;padding:9px 11px}
     .bt-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700}
@@ -247,8 +264,8 @@
     .kpi-val{font-size:25px;font-weight:800;margin:5px 0 3px;letter-spacing:-0.5px;font-family:var(--mono)}
     .kpi-sub{font-size:12px;color:var(--muted)}
     .text-green{color:var(--green-bright)} .text-red{color:var(--red-soft)} .text-amber{color:var(--amber)} .text-cyan{color:var(--cyan)}
-    .ev-input-row{display:flex;align-items:center;gap:7px;margin-top:6px;flex-wrap:wrap}
-    .ev-input-row input{width:74px;padding:5px 8px;font-weight:700;font-family:var(--mono)}
+    .ev-input-row{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+    .ev-input-row input{width:68px;padding:5px 7px;font-weight:700;font-family:var(--mono)}
 
     .chart-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
     .chart-title{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:9px}
@@ -309,7 +326,7 @@
     .nba-chip{display:inline-flex;align-items:center;background:var(--cyan-bg);border:1px solid var(--cyan-border);color:var(--cyan-bright);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:4px 11px;border-radius:999px;margin-bottom:16px}
 
     .modal-backdrop{position:fixed;inset:0;background:rgba(5,10,22,0.78);backdrop-filter:blur(6px);z-index:150;display:flex;align-items:center;justify-content:center;padding:16px}
-    .modal-box{width:100%;max-width:720px;max-height:88vh;overflow-y:auto;background:#0F1D36;border:1px solid var(--border-strong);border-radius:15px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.7)}
+    .modal-box{width:100%;max-width:740px;max-height:88vh;overflow-y:auto;background:#0F1D36;border:1px solid var(--border-strong);border-radius:15px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.7)}
     .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
     .modal-close{background:transparent;border:1px solid var(--border);color:var(--muted);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px}
     .modal-close:hover{color:#fff;border-color:var(--cyan-border)}
@@ -318,7 +335,8 @@
     .gloss-item p{font-size:12.5px;color:var(--text-soft);line-height:1.5}
     .parlay-row{display:grid;grid-template-columns:1.4fr 90px 90px 32px;gap:8px;align-items:center;margin-bottom:8px}
     .paper-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;background:rgba(11,21,40,0.72);border:1px solid var(--border);margin-bottom:8px}
-    .paper-actions{display:inline-flex;gap:5px}
+    .paper-actions{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+    .clv-mini-inp{width:64px;padding:4px 6px!important;font-size:11.5px!important;font-family:var(--mono)!important}
     .st-btn{background:var(--panel-2);border:1px solid var(--border);color:var(--muted);padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
     .st-btn.on-win{background:var(--green-bg);border-color:rgba(16,185,129,0.55);color:var(--green-bright)}
     .st-btn.on-loss{background:var(--red-bg);border-color:rgba(244,63,94,0.55);color:var(--red-soft)}
@@ -377,7 +395,7 @@
             <circle cx="20" cy="20" r="2.5" fill="#FFFFFF"/>
           </svg>
           <div>
-            <div class="brand-wordmark"><span class="w-nova">nova</span><span class="w-data">.data</span><span class="brand-ver">v4.1</span></div>
+            <div class="brand-wordmark"><span class="w-nova">nova</span><span class="w-data">.data</span><span class="brand-ver">v4.2</span></div>
             <div class="brand-sub"><span class="live-dot"></span><span id="updatedBadge">Sincronizando...</span></div>
           </div>
         </div>
@@ -403,7 +421,7 @@
         </div>
         <button id="btnOpenParlay" class="util-btn"><span>Combinada</span><span id="parlayCount" class="util-count">0</span></button>
         <button id="btnOpenPaper" class="util-btn"><span>Pruebas</span><span id="paperCount" class="util-count">0</span></button>
-        <button id="btnOpenGlossary" class="util-btn" title="Guía rápida (+EV, Kelly)" style="font-family:var(--mono);font-weight:800;color:var(--cyan-bright)">?</button>
+        <button id="btnOpenGlossary" class="util-btn" title="Guía rápida (+EV, Benter, Kelly, CLV)" style="font-family:var(--mono);font-weight:800;color:var(--cyan-bright)">?</button>
       </div>
     </div>
   </header>
@@ -460,7 +478,7 @@
               <div class="card">
                 <div class="chart-header" style="margin-bottom:10px">
                   <div class="chart-title">Simulador Multi-Capa · Elo + Ridge GLM + Cópula Monte Carlo</div>
-                  <span class="pill cyan">Modelo V4.1</span>
+                  <span class="pill cyan">Modelo V4.2 Pro</span>
                 </div>
                 <div class="controls-row">
                   <div class="field" style="min-width:148px"><label>Local</label><select id="simHomeSel"></select></div>
@@ -541,15 +559,26 @@
             <div class="kpi-grid">
               <div class="kpi"><div class="kpi-label">Hit Rate (Muestra)</div><div class="kpi-val" id="kpiHitRate">—</div><div class="kpi-sub" id="kpiHitSub">—</div></div>
               <div class="kpi"><div class="kpi-label">Media Ponderada Reciente</div><div class="kpi-val text-cyan" id="kpiAvg">—</div><div class="kpi-sub" id="kpiAvgSub">—</div></div>
-              <div class="kpi"><div class="kpi-label">Cuota Justa (Binomial Neg.)</div><div class="kpi-val text-amber" id="kpiFairOdds">—</div><div class="kpi-sub" id="kpiFairSub">—</div></div>
+              <div class="kpi"><div class="kpi-label" id="kpiFairLabel">Cuota Justa (Binomial Neg.)</div><div class="kpi-val text-amber" id="kpiFairOdds">—</div><div class="kpi-sub" id="kpiFairSub">—</div></div>
               <div class="kpi" id="evCard">
-                <div class="kpi-label">Detector +EV y ¼ Kelly</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                  <div class="kpi-label">Detector +EV y ¼ Kelly</div>
+                  <div class="segmented sm" id="teamEvModeSeg">
+                    <button data-val="pure" class="active">Puro</button>
+                    <button data-val="benter">Benter</button>
+                  </div>
+                </div>
                 <div class="ev-input-row">
-                  <span style="font-size:11.5px;color:var(--muted)">Cuota casa:</span>
+                  <span style="font-size:11px;color:var(--muted)">Casa:</span>
                   <input type="number" id="bookOdds" value="1.85" step="0.05" min="1.01" />
+                  <span id="teamOppOddsWrap" class="hidden" style="display:inline-flex;align-items:center;gap:4px">
+                    <span style="font-size:11px;color:var(--muted)">Op.:</span>
+                    <input type="number" id="teamOppOdds" value="1.85" step="0.05" min="1.01" />
+                  </span>
                   <span id="evBadge" class="pill neutral">—</span>
                 </div>
                 <div class="kpi-sub" id="kpiKellySub" style="margin-top:6px">—</div>
+                <div id="teamBenterWarn" class="hidden" style="font-size:11px;color:#FCD34D;margin-top:4px"></div>
                 <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
                   <button id="btnTeamSavePaper" class="btn-green">+ Guardar prueba</button>
                   <button id="btnTeamAddParlay" class="ghost-btn" style="height:30px;font-size:11.5px">+ Combinada</button>
@@ -621,7 +650,7 @@
   <div id="paperModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <div><h3 style="font-size:16px;font-weight:800">Mis Pruebas (Paper Trading)</h3><p style="font-size:12px;color:var(--muted)">Se guardan solo en este navegador. Marcá Verde o Roja para medir el ROI real.</p></div>
+        <div><h3 style="font-size:16px;font-weight:800">Mis Pruebas (Paper Trading + CLV)</h3><p style="font-size:12px;color:var(--muted)">Guardadas en este navegador. Marcá Verde/Roja y cargá la cuota de cierre para medir tu CLV real.</p></div>
         <button class="modal-close" data-close="paperModal">×</button>
       </div>
       <div id="paperSummary" class="goals-pills" style="margin-bottom:14px"></div>
@@ -634,7 +663,7 @@
   <div id="parlayModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <div><h3 style="font-size:16px;font-weight:800">Calculadora de Combinadas (Parlay)</h3><p style="font-size:12px;color:var(--muted)">Combiná 2 o más selecciones independientes para calcular cuota justa y +EV.</p></div>
+        <div><h3 style="font-size:16px;font-weight:800">Calculadora de Combinadas (Parlay)</h3><p style="font-size:12px;color:var(--muted)">Combiná 2 o más selecciones independientes para calcular cuota justa y +EV. Para el mismo partido, revisá los Ángulos SGP por Cópula dentro de la ficha.</p></div>
         <button class="modal-close" data-close="parlayModal">×</button>
       </div>
       <div class="parlay-row" style="font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:6px"><span>Selección</span><span>Cuota Justa</span><span>Cuota Casa</span><span></span></div>
@@ -659,14 +688,14 @@
   <div id="glossaryModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <div><h3 style="font-size:16px;font-weight:800">Guía rápida · cómo leer nova.data</h3><p style="font-size:12px;color:var(--muted)">Los 5 conceptos clave explicados sin vueltas.</p></div>
+        <div><h3 style="font-size:16px;font-weight:800">Guía rápida · cómo leer nova.data V4.2</h3><p style="font-size:12px;color:var(--muted)">Los conceptos clave del motor pro explicados sin vueltas.</p></div>
         <button class="modal-close" data-close="glossaryModal">×</button>
       </div>
-      <div class="gloss-item"><h4>1. Cuota Justa</h4><p>Es el precio real según la probabilidad del modelo (<code>1 / Prob</code>). Si algo tiene 50% de chances, su cuota justa es <strong>2.00</strong>. Si tu casa paga más que eso, está barata.</p></div>
-      <div class="gloss-item"><h4>2. +EV (Valor Esperado Positivo)</h4><p>Mide cuánto le ganás a la cuota justa. En el Radar es una referencia hipotética; el EV real se calcula poniendo la cuota exacta de tu casa.</p></div>
-      <div class="gloss-item"><h4>3. ¼ Kelly (Tamaño de apuesta)</h4><p>Sugiere qué % de tu banca conviene arriesgar según tu ventaja (+EV). Dividido por 4 cuida la banca en malas rachas. Sin +EV recomienda <strong>0%</strong>.</p></div>
-      <div class="gloss-item"><h4>4. Media Ponderada (μ) y Peso reciente (ξ)</h4><p>Le da más peso a los últimos partidos que a los viejos. Subir <strong>ξ</strong> hace que el modelo confíe más en la racha actual.</p></div>
-      <div class="gloss-item"><h4>5. Elo, Cópula (ρ) y Sede Neutral</h4><p><strong>Elo</strong> mide la fuerza real del equipo. La <strong>Cópula (ρ)</strong> modela la correlación entre ambos equipos. En <strong>Copas/Sede Neutral</strong> la ventaja de localía se reparte parejo.</p></div>
+      <div class="gloss-item"><h4>1. Cuota Justa y Modo Benter (60/40)</h4><p><strong>Puro</strong> usa solo la probabilidad del modelo. <strong>Benter</strong> quita el margen de la casa (<em>Power de-vigging</em>) usando la cuota opuesta y mezcla 60% modelo + 40% mercado en escala log-odds para filtrar trampas por lesiones o rotaciones.</p></div>
+      <div class="gloss-item"><h4>2. +EV y ¼ Kelly</h4><p>Mide tu ventaja esperada frente a la cuota ofrecida. <strong>¼ Kelly</strong> sugiere qué % de banca arriesgar cuidando la varianza. Si no hay valor (+EV &le; 0), recomienda <strong>0%</strong>.</p></div>
+      <div class="gloss-item"><h4>3. Ángulos SGP por Cópula</h4><p>En un mismo partido, los remates al arco de un equipo y las atajadas del arquero rival están fuertemente correlacionados. La cópula calcula la <strong>cuota justa conjunta real</strong> en vez de multiplicar cuotas independientes.</p></div>
+      <div class="gloss-item"><h4>4. Splits por Banda de Elo y Árbitros (Empirical Bayes)</h4><p>Los splits muestran promedios únicamente contra rivales de un Elo comparable (±90). Los árbitros aplican <em>shrinkage</em> hacia la media de liga y miden <strong>Tarjetas/Falta</strong> para detectar jueces de gatillo fácil.</p></div>
+      <div class="gloss-item"><h4>5. Calibración y CLV (Closing Line Value)</h4><p>La pendiente de calibración cercana a <strong>1.0</strong> confirma que el modelo no está sobreconfiado. En <strong>Mis Pruebas</strong>, cargar la cuota de cierre mide si le estás ganando consistentemente al precio final del mercado.</p></div>
     </div>
   </div>
 
@@ -684,7 +713,7 @@
       {id:"offsides",label:"Offsides",latamOnly:true,icon:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>`}
     ];
     const AVATAR_COLORS = ["#0284C7","#059669","#DC2626","#7C3AED","#D97706","#0891B2","#DB2777","#4F46E5","#0D9488"];
-    let rawData = null, lastTeamEvContext = null, toastTimer = null;
+    let rawData = null, lastTeamEvContext = null, lastPredEvContext = null, toastTimer = null;
 
     const nowInit = new Date();
     const pad2 = n => String(n).padStart(2, "0");
@@ -695,11 +724,43 @@
       market:"corners", side:"over", direction:"for",
       linesTeam:{corners:5.5,shots:12.5,sot:4.5,saves:2.5,cards:1.5,fouls:11.5,offsides:1.5},
       linesTotal:{corners:9.5,shots:23.5,sot:8.5,saves:5.5,cards:3.5,fouls:22.5,offsides:3.5},
-      venue:"ALL", oppTier:"ALL", sample:"10", sortBy:"hitRate", team:null, opp:"NONE", xi:0.005, useOppAdj:true, bookOdds:1.85,
+      venue:"ALL", oppTier:"ALL", sample:"10", sortBy:"hitRate", team:null, opp:"NONE", xi:0.005, useOppAdj:true,
+      bookOdds:1.85, teamEvMode:"pure", teamOppOdds:1.85,
       radarScope:"all", radarRefOdds:1.85, selectedPredIdx:0, customPred:null, selectedPredStat:"corners",
-      predEvSide:"over", predEvTarget:"total", predEvLine:null, predBookOdds:1.85, simNeutral:"0",
+      predEvSide:"over", predEvTarget:"total", predEvLine:null, predBookOdds:1.85, predEvMode:"pure", predOppOdds:1.85,
+      simNeutral:"0",
       agendaMode:"today", agendaDay:toLocalDayKey(nowInit), calYear:nowInit.getFullYear(), calMonth:nowInit.getMonth()
     };
+
+    // ===== BENTER BLENDING + POWER DE-VIGGING (JS) =====
+    function devigPowerJS(o1, o2) {
+      if (!(o1 > 1 && o2 > 1)) return [0.5, 0.5];
+      const p1 = 1 / o1, p2 = 1 / o2, sum = p1 + p2;
+      if (sum <= 1) return [p1 / sum, p2 / sum];
+      let lo = 1.0, hi = 20.0;
+      for (let i = 0; i < 40; i++) {
+        const mid = 0.5 * (lo + hi);
+        if (Math.pow(p1, mid) + Math.pow(p2, mid) - 1 > 0) lo = mid; else hi = mid;
+      }
+      const k = 0.5 * (lo + hi), f1 = Math.pow(p1, k), f2 = Math.pow(p2, k);
+      return [f1 / (f1 + f2), f2 / (f1 + f2)];
+    }
+    function benterBlendJS(pModel, pMarket, alpha = 0.60, beta = 0.40) {
+      const eps = 1e-6;
+      const pm = Math.min(1 - eps, Math.max(eps, pModel));
+      const pk = Math.min(1 - eps, Math.max(eps, pMarket));
+      const logit = p => Math.log(p / (1 - p));
+      return 1 / (1 + Math.exp(-(alpha * logit(pm) + beta * logit(pk))));
+    }
+    function formatSplitMode(mode) {
+      if (!mode) return "";
+      if (mode.startsWith("elo_band")) return "Elo ±90";
+      if (mode === "tier_top_third") return "Tercio Top";
+      if (mode === "tier_mid_third") return "Tercio Medio";
+      if (mode === "tier_bottom_third") return "Tercio Fondo";
+      if (mode === "all_venue_fallback") return "Localía gral.";
+      return mode;
+    }
 
     // ===== STORAGE POR USUARIO =====
     let paperTrades = [], parlayLegs = [];
@@ -726,7 +787,7 @@
       clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
     };
     const addPaperTrade = entry => {
-      paperTrades.unshift({id:Date.now()+"_"+Math.random().toString(36).slice(2,6), createdAt:new Date().toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}), status:"pending", ...entry});
+      paperTrades.unshift({id:Date.now()+"_"+Math.random().toString(36).slice(2,6), createdAt:new Date().toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}), status:"pending", closingOdds:null, ...entry});
       savePaper(); showToast("Guardado en Pruebas ("+entry.pick+")");
     };
     const addParlayLeg = (label, fair, book) => {
@@ -812,6 +873,28 @@
         return [ln, Number((h/arr.length).toFixed(4))];
       });
     }
+    function priceSgpPairJS(arr1, th1, lbl1, arr2, th2, lbl2) {
+      const n = arr1.length; let c1=0, c2=0, cb=0;
+      for (let i=0;i<n;i++) {
+        const ok1 = arr1[i] > th1, ok2 = arr2[i] > th2;
+        if (ok1) c1++; if (ok2) c2++; if (ok1 && ok2) cb++;
+      }
+      const p1 = c1/n, p2 = c2/n, pInd = p1*p2, pJ = cb/n;
+      const cf = pJ / Math.max(pInd, 1e-9);
+      return {
+        n_sims: n,
+        legs: [
+          {label: lbl1, p_marginal: +p1.toFixed(4), fair_odd_marginal: +(1/Math.max(p1,1e-6)).toFixed(3)},
+          {label: lbl2, p_marginal: +p2.toFixed(4), fair_odd_marginal: +(1/Math.max(p2,1e-6)).toFixed(3)}
+        ],
+        p_independent: +pInd.toFixed(4),
+        p_joint_copula: +pJ.toFixed(4),
+        fair_odd_independent: +(1/Math.max(pInd,1e-6)).toFixed(3),
+        fair_odd_copula: +(1/Math.max(pJ,1e-6)).toFixed(3),
+        correlation_factor: +cf.toFixed(3),
+        correlation_tag: cf >= 1.05 ? "POSITIVA (sinergia)" : (cf <= 0.95 ? "NEGATIVA (conflicto)" : "NEUTRA")
+      };
+    }
     function dixonColesJS(muH, muA, rhoDC) {
       const maxG=9, fact=[1,1,2,6,24,120,720,5040,40320];
       const pH = Array.from({length:maxG},(_,i)=>Math.exp(-muH)*(muH**i)/fact[i]);
@@ -834,7 +917,7 @@
       const models = lg.model||{}, elos = lg.elo||{};
       const eh = elos[home]??1500, ea = elos[away]??1500, ediff = (eh-ea)/400;
       const neutral = Boolean(meta.neutral);
-      const pred = {date,home,away,ref,comp:meta.comp||"",is_cup:Boolean(meta.is_cup),neutral,elo_h:Math.round(eh),elo_a:Math.round(ea),stats:{},isCustom:!date};
+      const pred = {date,home,away,ref,comp:meta.comp||"",is_cup:Boolean(meta.is_cup),neutral,elo_h:Math.round(eh),elo_a:Math.round(ea),stats:{},isCustom:!date,elo_splits:meta.elo_splits||null};
       const calcMu = (mod, useRef) => {
         const rb = useRef && ref ? (mod.ref_bias?.[ref]??0) : 0;
         const hT = neutral ? 0.5*mod.home_adv : mod.home_adv;
@@ -874,6 +957,14 @@
         }
         const muH=sumH/N, muA=sumA/N, sT=Int32Array.from(svT).sort();
         pred.stats.saves = {mu_h:+muH.toFixed(2),mu_a:+muA.toFixed(2),mu_t:+(muH+muA).toFixed(2),rho:0,p10_t:sT[Math.floor(N*0.1)],p90_t:sT[Math.floor(N*0.9)],lines_h:extractLinesJS(svH,muH),lines_a:extractLinesJS(svA,muA),lines_t:extractLinesJS(svT,muH+muA)};
+        const lHsot = Math.max(1.5, Math.round(pred.stats.sot.mu_h) - 0.5);
+        const lAsav = Math.max(1.5, Math.round(muA) - 0.5);
+        const lAsot = Math.max(1.5, Math.round(pred.stats.sot.mu_a) - 0.5);
+        const lHsav = Math.max(1.5, Math.round(muH) - 0.5);
+        pred.sgp_angles = [
+          priceSgpPairJS(simSotH, lHsot, `${home} SOT +${lHsot}`, svA, lAsav, `Arq. ${away} Atajadas +${lAsav}`),
+          priceSgpPairJS(simSotA, lAsot, `${away} SOT +${lAsot}`, svH, lHsav, `Arq. ${home} Atajadas +${lHsav}`)
+        ];
       }
       return pred;
     }
@@ -940,11 +1031,10 @@
 
       document.querySelectorAll("#agendaQuickSeg button").forEach(b => b.classList.toggle("active", b.dataset.q === state.agendaMode));
 
-      // Mini calendario
       const y = state.calYear, m = state.calMonth;
       const monthName = new Date(y, m, 1).toLocaleDateString("es-AR", {month:"long", year:"numeric"});
       document.getElementById("calMonthLabel").textContent = monthName;
-      const firstDow = (new Date(y, m, 1).getDay() + 6) % 7; // Lunes = 0
+      const firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
       const daysInM = new Date(y, m+1, 0).getDate();
       let cHtml = ["L","M","X","J","V","S","D"].map(d=>`<span class="cal-dow">${d}</span>`).join("");
       for (let i=0;i<firstDow;i++) cHtml += `<span class="cal-day muted"></span>`;
@@ -964,7 +1054,6 @@
         renderAgenda();
       }));
 
-      // Lista de partidos filtrados
       let list = [], titleTxt = "";
       if (state.agendaMode === "next7") {
         const lim = today.getTime() + 7*86400000;
@@ -1068,7 +1157,6 @@
       cv.width = W; cv.height = H;
       const ctx = cv.getContext("2d");
 
-      // Fondo azul marino + brillo cian + dot grid
       ctx.fillStyle = "#0B1528";
       ctx.fillRect(0, 0, W, H);
       const g1 = ctx.createRadialGradient(180, 40, 20, 180, 40, 560);
@@ -1081,11 +1169,9 @@
       ctx.fillStyle = "rgba(255,255,255,0.055)";
       for (let gx=26; gx<W; gx+=36) for (let gy=26; gy<H; gy+=36) ctx.fillRect(gx, gy, 2, 2);
 
-      // Estrellitas decorativas
       drawStar(ctx, 975, 118, 16, "rgba(56,189,248,0.45)", null);
       drawStar(ctx, 95, 1155, 13, "rgba(255,255,255,0.28)", null);
 
-      // Header nova.data
       drawStar(ctx, 76, 76, 22, "#FFFFFF", null);
       [[76,54],[98,76],[76,98],[54,76]].forEach(([nx,ny])=>{ ctx.fillStyle="#38BDF8"; ctx.beginPath(); ctx.arc(nx,ny,3.5,0,Math.PI*2); ctx.fill(); });
       ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(76,76,3.8,0,Math.PI*2); ctx.fill();
@@ -1096,7 +1182,6 @@
       ctx.font = "700 32px 'JetBrains Mono', monospace"; ctx.fillStyle = "#38BDF8";
       ctx.fillText(".data", 112 + nw, 86);
 
-      // Pill de competencia + fecha arriba a la derecha
       const topLabel = `${p.comp ? p.comp + " · " : ""}${lg.name}`.toUpperCase();
       ctx.font = "700 18px 'JetBrains Mono', monospace";
       const tw = ctx.measureText(topLabel).width + 34;
@@ -1109,7 +1194,6 @@
       ctx.textAlign = "center";
       ctx.fillText(topLabel, W - 54 - tw/2, 78);
 
-      // Hero card
       roundRectPath(ctx, 50, 132, W-100, 265, 22);
       ctx.fillStyle = "rgba(16,30,56,0.94)"; ctx.fill();
       ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1.5; ctx.stroke();
@@ -1136,7 +1220,6 @@
       ctx.fillText(`Elo ${p.elo_h}`, 235, 354);
       ctx.fillText(`Elo ${p.elo_a}`, W-235, 354);
 
-      // Centro Hero: Fecha + xG
       const g = p.goals || {mu_h:1.3,mu_a:1.1,p1:.4,px:.28,p2:.32,p_o25:.5,p_btts:.5};
       ctx.font = "600 18px 'JetBrains Mono', monospace"; ctx.fillStyle = "#8FA3C0";
       ctx.fillText(fmtDate(p.date) + (p.neutral ? " · NEUTRAL" : ""), W/2, 184);
@@ -1147,10 +1230,10 @@
       ctx.font = "800 50px 'JetBrains Mono', monospace"; ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "left"; ctx.fillText(g.mu_a.toFixed(2), W/2 + 36, 266);
 
       const dElo = Math.round((p.elo_h||1500)-(p.elo_a||1500));
+      const refInfo = p.ref ? ` · Árb: ${p.ref}` : "";
       ctx.font = "600 18px 'JetBrains Mono', monospace"; ctx.fillStyle = "#CBD5E1"; ctx.textAlign = "center";
-      ctx.fillText(`Brecha Elo: ${dElo>=0?"+":""}${dElo}${p.ref ? " · Árb: " + p.ref : ""}`, W/2, 318);
+      ctx.fillText(`Brecha Elo: ${dElo>=0?"+":""}${dElo}${refInfo}`, W/2, 318);
 
-      // Barra 1X2 + 5 pills
       roundRectPath(ctx, 50, 418, W-100, 178, 20);
       ctx.fillStyle = "rgba(16,30,56,0.92)"; ctx.fill();
       ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.stroke();
@@ -1180,7 +1263,6 @@
         ctx.font = "600 14px 'JetBrains Mono', monospace"; ctx.fillStyle = "#F59E0B"; ctx.fillText("Justa "+fairStr(pr), px+pw/2, py+68);
       });
 
-      // Panel Proyección de Stats
       roundRectPath(ctx, 50, 616, W-100, 520, 20);
       ctx.fillStyle = "rgba(16,30,56,0.92)"; ctx.fill();
       ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.stroke();
@@ -1210,9 +1292,8 @@
         ctx.fillStyle = "#64748B"; ctx.fillRect(bx+lw, ry+54, Math.max(2,bw-lw), 4);
       });
 
-      // Footer
       ctx.font = "600 17px 'JetBrains Mono', monospace"; ctx.fillStyle = "#8FA3C0"; ctx.textAlign = "center";
-      ctx.fillText("nova.data  ·  Elo + Ridge GLM + Cópula Binomial Negativa", W/2, 1188);
+      ctx.fillText("nova.data V4.2  ·  Elo + Ridge GLM + Cópula Binomial Negativa", W/2, 1188);
 
       const dataUrl = cv.toDataURL("image/png");
       const fname = `novadata_${p.home.replace(/\s+/g,"_")}_vs_${p.away.replace(/\s+/g,"_")}.png`.toLowerCase();
@@ -1403,15 +1484,135 @@
       renderBacktest(lg);
     }
 
-    function updatePredEvUI(p, prob) {
-      const bOdds = Number(state.predBookOdds)||1.01, fair = prob>0.004?1/prob:99;
-      const ev = (prob*bOdds - 1)*100, qK = bOdds>1 ? Math.max(0,((prob*bOdds-1)/(bOdds-1))*0.25)*100 : 0;
-      const pill = document.getElementById("predEvPill"), sum = document.getElementById("predEvSummary");
+    function updatePredEvUI(lg, p, probPure) {
+      const bOdds = Math.max(1.01, Number(state.predBookOdds)||1.01);
+      const oppOdds = Math.max(1.01, Number(state.predOppOdds)||1.85);
+      const isBenter = state.predEvMode === "benter";
+
+      let pUsed = probPure, pMkt = null, gap = 0;
+      if (isBenter) {
+        pMkt = devigPowerJS(bOdds, oppOdds)[0];
+        pUsed = benterBlendJS(probPure, pMkt, 0.60, 0.40);
+        gap = Math.abs(probPure - pMkt);
+      }
+      const fair = pUsed > 0.004 ? 1 / pUsed : 99;
+      const fairPure = probPure > 0.004 ? 1 / probPure : 99;
+      const ev = (pUsed * bOdds - 1) * 100;
+      const qK = bOdds > 1 ? Math.max(0, ((pUsed * bOdds - 1) / (bOdds - 1)) * 0.25) * 100 : 0;
+
+      const oppWrap = document.getElementById("predOppOddsWrap");
+      if (oppWrap) oppWrap.classList.toggle("hidden", !isBenter);
+
+      const pill = document.getElementById("predEvPill"), sum = document.getElementById("predEvSummary"), warn = document.getElementById("predBenterWarn");
       if (pill) { pill.textContent = `${ev>=0?"+":""}${ev.toFixed(1)}% EV`; pill.className = `pill ${ev>0?"hit":"miss"}`; }
       if (sum) {
         const who = state.predEvTarget==="home"?p.home:(state.predEvTarget==="away"?p.away:"Total partido");
-        sum.innerHTML = `Línea: <strong style="color:#fff">${esc(who)} · ${sideLbl(state.predEvSide)} ${state.predEvLine??"—"}</strong> · Prob: <strong class="mono" style="color:#fff">${(prob*100).toFixed(1)}%</strong> · Justa: <strong class="mono text-amber">${fair.toFixed(2)}</strong>` + (ev>0 ? ` · <strong class="text-green">Valor positivo (¼ Kelly: ${qK.toFixed(2)}%)</strong>` : ` · Sin valor a ${bOdds.toFixed(2)}`);
+        const benterExtra = isBenter
+          ? ` · <span class="pill cyan" style="font-size:10px;padding:1px 6px">Benter 60/40</span> Mkt no-vig: <strong class="mono">${(pMkt*100).toFixed(1)}%</strong> · Puro: <span class="mono">${fairPure.toFixed(2)}</span>`
+          : "";
+        sum.innerHTML = `Línea: <strong style="color:#fff">${esc(who)} · ${sideLbl(state.predEvSide)} ${state.predEvLine??"—"}</strong> · Prob: <strong class="mono" style="color:#fff">${(pUsed*100).toFixed(1)}%</strong> · Justa: <strong class="mono text-amber">${fair.toFixed(2)}</strong>${benterExtra}` + (ev>0 ? ` · <strong class="text-green">Valor positivo (¼ Kelly: ${qK.toFixed(2)}%)</strong>` : ` · Sin valor a ${bOdds.toFixed(2)}`);
       }
+      if (warn) {
+        if (isBenter && gap > 0.14) {
+          warn.classList.remove("hidden");
+          warn.innerHTML = `⚠️ <strong>Discrepancia fuerte con el mercado (${(gap*100).toFixed(1)} pp):</strong> verificá alineaciones, rotaciones o lesiones antes de entrar.`;
+        } else {
+          warn.classList.add("hidden");
+        }
+      }
+
+      const whoShort = state.predEvTarget==="home"?p.home:(state.predEvTarget==="away"?p.away:"Total");
+      const whoParlay = state.predEvTarget==="home"?p.home:(state.predEvTarget==="away"?p.away:`${p.home.slice(0,3)}-${p.away.slice(0,3)}`);
+      lastPredEvContext = {
+        match: `${p.home} vs ${p.away}`,
+        league: p.comp || lg.name,
+        pick: `${whoShort} ${mLabelOf(state.selectedPredStat)} ${sideLbl(state.predEvSide)} ${state.predEvLine}${isBenter ? " [Benter]" : ""}`,
+        shortPick: `${whoParlay} ${mLabelOf(state.selectedPredStat)} ${state.predEvSide==="over"?"+":"-"}${state.predEvLine}`,
+        bookOdds: bOdds,
+        fairOdds: +fair.toFixed(2),
+        ev: +ev.toFixed(1)
+      };
+    }
+
+    function renderSgpAnglesHtml(p) {
+      const angles = p.sgp_angles;
+      if (!Array.isArray(angles) || !angles.length) return "";
+      return `
+        <div class="card">
+          <div class="chart-header" style="margin-bottom:10px">
+            <div class="chart-title">Ángulos SGP Correlacionados · Cópula Real</div>
+            <span class="pill cyan">Remates al Arco + Atajadas Rival</span>
+          </div>
+          <div class="sgp-grid">
+            ${angles.map((ag, i) => {
+              const cf = Number(ag.correlation_factor || 1);
+              const tagCls = cf >= 1.05 ? "hit" : (cf <= 0.95 ? "miss" : "neutral");
+              const defOdd = Number(ag.fair_odd_copula ? (ag.fair_odd_copula * 1.05).toFixed(2) : 2.50);
+              return `
+                <div class="sgp-box" data-sgp-idx="${i}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                    <span class="pill ${tagCls}">${esc(ag.correlation_tag || "NEUTRA")} · ${cf.toFixed(2)}x</span>
+                    <span style="font-size:10.5px;color:var(--muted)" class="mono">${ag.n_sims || 10000} sims</span>
+                  </div>
+                  <div class="sgp-legs">
+                    ${(ag.legs || []).map(l => `<div class="sgp-leg-row"><span>${esc(l.label)}</span><span class="mono" style="color:var(--cyan-bright)">${(l.p_marginal*100).toFixed(1)}% <span style="color:var(--muted)">(${Number(l.fair_odd_marginal).toFixed(2)})</span></span></div>`).join("")}
+                  </div>
+                  <div class="sgp-metrics">
+                    <div class="sgp-m"><div class="sgp-m-lbl">Prob. Cópula</div><div class="sgp-m-val text-cyan">${(ag.p_joint_copula*100).toFixed(1)}%</div></div>
+                    <div class="sgp-m"><div class="sgp-m-lbl">Justa Cópula</div><div class="sgp-m-val text-amber">${Number(ag.fair_odd_copula).toFixed(2)}</div></div>
+                    <div class="sgp-m"><div class="sgp-m-lbl">Justa Indep.</div><div class="sgp-m-val" style="color:var(--muted)">${Number(ag.fair_odd_independent).toFixed(2)}</div></div>
+                  </div>
+                  <div class="ev-input-row" style="justify-content:space-between;margin-top:6px">
+                    <div style="display:inline-flex;align-items:center;gap:6px">
+                      <span style="font-size:11px;color:var(--muted)">Cuota SGP:</span>
+                      <input type="number" class="sgp-odd-inp" data-sgp-idx="${i}" value="${defOdd}" step="0.05" min="1.05" />
+                      <span class="pill neutral sgp-ev-pill" data-sgp-ev="${i}">—</span>
+                    </div>
+                    <button class="btn-green sgp-save-btn" data-sgp-save="${i}" style="height:28px;font-size:11px">+ Prueba</button>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }
+
+    function renderEloSplitsHtml(p) {
+      const sp = p.elo_splits;
+      if (!sp || (!sp.home?.n_matches && !sp.away?.n_matches)) return "";
+      const keys = ["corners","sot","saves","cards","offsides"];
+      const renderSide = (obj, title) => {
+        if (!obj || !obj.n_matches) return `<div class="split-box"><div class="line-box-title">${esc(title)}</div><div style="font-size:12px;color:var(--muted)">Sin muestra suficiente</div></div>`;
+        const validKeys = keys.filter(k => obj.stats && obj.stats[k]);
+        return `
+          <div class="split-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+              <span class="line-box-title" style="margin-bottom:0">${esc(title)}</span>
+              <span class="pill cyan" style="font-size:10px">${esc(formatSplitMode(obj.filter_mode))} · ${obj.n_matches} PJ</span>
+            </div>
+            <div class="split-row" style="color:var(--muted);font-size:10px;text-transform:uppercase;font-weight:700">
+              <span>Mercado (vs Elo ~${Math.round(obj.target_opp_elo||1500)})</span>
+              <span style="text-align:right">A favor</span>
+              <span style="text-align:right">Contra</span>
+            </div>
+            ${validKeys.map(k => `
+              <div class="split-row">
+                <span>${mLabelOf(k)}</span>
+                <strong class="mono text-cyan" style="text-align:right">${obj.stats[k].for_avg ?? "—"}</strong>
+                <span class="mono" style="text-align:right;color:var(--text-soft)">${obj.stats[k].against_avg ?? "—"}</span>
+              </div>`).join("")}
+          </div>`;
+      };
+      return `
+        <div class="card">
+          <div class="chart-header" style="margin-bottom:10px">
+            <div class="chart-title">Splits por Banda de Elo Comparable · O'Haire</div>
+            <span style="font-size:11.5px;color:var(--muted)">Solo partidos en misma localía frente a rivales de nivel similar</span>
+          </div>
+          <div class="splits-grid">
+            ${renderSide(sp.home, `${p.home} de Local`)}
+            ${renderSide(sp.away, `${p.away} de Visitante`)}
+          </div>
+        </div>`;
     }
 
     function renderPredDetail(lg, p) {
@@ -1425,7 +1626,7 @@
       const tLines = state.predEvTarget==="home"?stObj?.lines_h:(state.predEvTarget==="away"?stObj?.lines_a:stObj?.lines_t);
       if (tLines && (!state.predEvLine || !tLines.some(x=>x[0]===state.predEvLine))) state.predEvLine = tLines[Math.floor(tLines.length/2)][0];
       const entry = (tLines||[]).find(x=>x[0]===state.predEvLine), pOver = entry?entry[1]:0.5;
-      const prob = state.predEvSide==="over"?pOver:(1-pOver), fair = prob>0.004?1/prob:99, bOdds = Number(state.predBookOdds)||1.85;
+      const prob = state.predEvSide==="over"?pOver:(1-pOver), bOdds = Number(state.predBookOdds)||1.85;
 
       const projRows = stKeys.map(k => {
         const s = p.stats[k], tot = (s.mu_h+s.mu_a)||1, pL = (s.mu_h/tot)*100;
@@ -1438,9 +1639,17 @@
 
       const lineCol = (title, tk, lns) => `<div class="line-box"><div class="line-box-title">${esc(title)}</div><div class="line-item" style="color:var(--muted);font-size:10px;cursor:default"><span>Línea</span><span>Prob. Over</span><span>Cuota O</span><span>Cuota U</span></div>${(lns||[]).map(([ln,po])=>`<div class="line-item ${state.predEvTarget===tk&&state.predEvLine===ln?"picked":""}" data-target="${tk}" data-line="${ln}"><strong>${ln.toFixed(1)}</strong><span class="${po>=0.6?"text-green":(po<=0.4?"text-red":"")}">${(po*100).toFixed(1)}%</span><span class="text-amber">${fairStr(po)}</span><span style="color:#DDD6FE">${fairStr(1-po)}</span></div>`).join("")}</div>`;
 
+      const refObj = p.ref && lg.referees?.[p.ref] ? lg.referees[p.ref] : null;
+      const refMetaHtml = refObj && refObj.style_tag
+        ? `<div style="margin-top:6px;display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center">
+             <span class="pill ${refObj.strictness_index>=1.12?"miss":(refObj.strictness_index<=0.88?"hit":"neutral")}" style="font-size:10px">${esc(refObj.style_tag)}</span>
+             ${refObj.cards_per_foul ? `<span class="pill neutral" style="font-size:10px">${(refObj.cards_per_foul*100).toFixed(1)}% tarj/falta</span>` : ""}
+           </div>`
+        : "";
+
       const refInlineHtml = refs.length
-        ? `<div class="hero-ref-wrap"><span style="font-size:11px;color:var(--muted)">Árbitro:</span><select id="detailRefSel" class="hero-ref-select"><option value="">Promedio de liga</option>${refs.map(r=>`<option value="${esc(r)}" ${r===p.ref?"selected":""}>${esc(r)} (${lg.referees[r].avg_yellows} amar/p)</option>`).join("")}</select></div>`
-        : (p.ref ? `<div class="hero-sub">Árb: ${esc(p.ref)}</div>` : "");
+        ? `<div class="hero-ref-wrap"><span style="font-size:11px;color:var(--muted)">Árbitro:</span><select id="detailRefSel" class="hero-ref-select"><option value="">Promedio de liga</option>${refs.map(r=>`<option value="${esc(r)}" ${r===p.ref?"selected":""}>${esc(r)} (${lg.referees[r].avg_yellows} amar/p)</option>`).join("")}</select></div>${refMetaHtml}`
+        : (p.ref ? `<div class="hero-sub">Árb: ${esc(p.ref)}</div>${refMetaHtml}` : "");
 
       wrap.innerHTML = `
         <div class="detail-topbar">
@@ -1482,26 +1691,62 @@
           <div class="chart-header">
             <div class="chart-title">Líneas y Cuota Justa · ${mLabelOf(state.selectedPredStat)}</div>
             <div class="ev-input-row" style="margin-top:0">
-              <div class="segmented" id="predEvSideSeg"><button data-val="over" class="${state.predEvSide==="over"?"active-over":""}">OVER</button><button data-val="under" class="${state.predEvSide==="under"?"active-under":""}">UNDER</button></div>
-              <span style="font-size:11.5px;color:var(--muted)">Cuota casa:</span>
+              <div class="segmented sm" id="predEvModeSeg">
+                <button data-val="pure" class="${state.predEvMode==="pure"?"active":""}">Puro</button>
+                <button data-val="benter" class="${state.predEvMode==="benter"?"active":""}">Benter</button>
+              </div>
+              <div class="segmented sm" id="predEvSideSeg"><button data-val="over" class="${state.predEvSide==="over"?"active-over":""}">OVER</button><button data-val="under" class="${state.predEvSide==="under"?"active-under":""}">UNDER</button></div>
+              <span style="font-size:11px;color:var(--muted)">Casa:</span>
               <input type="number" id="predBookOddsInput" value="${bOdds}" step="0.05" min="1.01" />
+              <span id="predOppOddsWrap" class="${state.predEvMode==="benter"?"":"hidden"}" style="display:inline-flex;align-items:center;gap:4px">
+                <span style="font-size:11px;color:var(--muted)">Op.:</span>
+                <input type="number" id="predOppOddsInput" value="${state.predOppOdds}" step="0.05" min="1.01" />
+              </span>
               <span id="predEvPill" class="pill neutral">—</span>
               <button id="btnPredSavePaper" class="btn-green">+ Guardar prueba</button>
               <button id="btnPredAddParlay" class="ghost-btn" style="height:30px;font-size:11.5px">+ Combinada</button>
             </div>
           </div>
-          <div id="predEvSummary" style="font-size:12px;color:var(--muted);margin-bottom:12px"></div>
+          <div id="predEvSummary" style="font-size:12px;color:var(--muted);margin-bottom:8px"></div>
+          <div id="predBenterWarn" class="warn-banner hidden"></div>
           <div class="lines-grid">${lineCol(p.home+" (Local)","home",stObj?.lines_h)}${lineCol("Total Partido (Cópula)","total",stObj?.lines_t)}${lineCol(p.away+" (Visitante)","away",stObj?.lines_a)}</div>
-        </div>`;
+        </div>
 
-      updatePredEvUI(p, prob);
+        ${renderSgpAnglesHtml(p)}
+        ${renderEloSplitsHtml(p)}`;
+
+      updatePredEvUI(lg, p, prob);
+
+      // SGP calculators binding
+      const updateSgpEv = idx => {
+        const ag = (p.sgp_angles||[])[idx];
+        const inp = wrap.querySelector(`.sgp-odd-inp[data-sgp-idx="${idx}"]`);
+        const evEl = wrap.querySelector(`.sgp-ev-pill[data-sgp-ev="${idx}"]`);
+        if (!ag || !inp || !evEl) return;
+        const odd = Math.max(1.01, +inp.value || 1.01);
+        const ev = (ag.p_joint_copula * odd - 1) * 100;
+        evEl.textContent = `${ev>=0?"+":""}${ev.toFixed(1)}% EV`;
+        evEl.className = `pill ${ev>0?"hit":"miss"} sgp-ev-pill`;
+      };
+      (p.sgp_angles||[]).forEach((_, idx) => updateSgpEv(idx));
+      wrap.querySelectorAll(".sgp-odd-inp").forEach(inp => inp.addEventListener("input", () => updateSgpEv(+inp.dataset.sgpIdx)));
+      wrap.querySelectorAll(".sgp-save-btn").forEach(btn => btn.addEventListener("click", () => {
+        const idx = +btn.dataset.sgpSave;
+        const ag = (p.sgp_angles||[])[idx];
+        const inp = wrap.querySelector(`.sgp-odd-inp[data-sgp-idx="${idx}"]`);
+        if (!ag || !inp) return;
+        const odd = Math.max(1.01, +inp.value || 1.01);
+        const lbl = (ag.legs||[]).map(l=>l.label).join(" + ");
+        addPaperTrade({match:`${p.home} vs ${p.away}`, league:p.comp||lg.name, pick:`SGP: ${lbl}`, bookOdds:odd, fairOdds:+Number(ag.fair_odd_copula).toFixed(2), ev:+((ag.p_joint_copula*odd-1)*100).toFixed(1)});
+      }));
+
       document.getElementById("btnBackToList").addEventListener("click",()=>{ state.predViewMode="list"; state.customPred=null; renderPredictionsView(); window.scrollTo({top:0,behavior:"smooth"}); });
       document.getElementById("btnSharePng").addEventListener("click",()=>openShareCardModal(lg, p));
       const refSelDetail = document.getElementById("detailRefSel");
       if (refSelDetail) {
         refSelDetail.addEventListener("change",()=>{
           const newRef = refSelDetail.value || "";
-          const updated = simulateMatchJS(lg, p.home, p.away, newRef, p.date||"", {comp:p.comp,is_cup:p.is_cup,neutral:p.neutral});
+          const updated = simulateMatchJS(lg, p.home, p.away, newRef, p.date||"", {comp:p.comp,is_cup:p.is_cup,neutral:p.neutral,elo_splits:p.elo_splits});
           state.customPred = updated; renderPredDetail(lg, updated);
           showToast(newRef ? `Tarjetas recalculadas con ${newRef}` : "Tarjetas recalculadas (promedio)");
         });
@@ -1510,32 +1755,67 @@
       wrap.querySelectorAll(".proj-row").forEach(r=>r.addEventListener("click",()=>{ state.selectedPredStat=r.dataset.stat; state.predEvLine=null; renderPredDetail(lg,p); }));
       wrap.querySelectorAll(".line-item[data-line]").forEach(el=>el.addEventListener("click",()=>{ state.predEvTarget=el.dataset.target; state.predEvLine=+el.dataset.line; renderPredDetail(lg,p); }));
       wrap.querySelectorAll("#predEvSideSeg button").forEach(b=>b.addEventListener("click",()=>{ state.predEvSide=b.dataset.val; renderPredDetail(lg,p); }));
-      document.getElementById("predBookOddsInput").addEventListener("input",e=>{ state.predBookOdds=+e.target.value; updatePredEvUI(p,prob); });
-      document.getElementById("btnPredSavePaper").addEventListener("click",()=>{
-        const co = +state.predBookOdds||1.85, who = state.predEvTarget==="home"?p.home:(state.predEvTarget==="away"?p.away:"Total");
-        addPaperTrade({match:`${p.home} vs ${p.away}`,league:p.comp||lg.name,pick:`${who} ${mLabelOf(state.selectedPredStat)} ${sideLbl(state.predEvSide)} ${state.predEvLine}`,bookOdds:co,fairOdds:+fair.toFixed(2),ev:+((prob*co-1)*100).toFixed(1)});
-      });
-      document.getElementById("btnPredAddParlay").addEventListener("click",()=>{
-        const co = +state.predBookOdds||1.85, who = state.predEvTarget==="home"?p.home:(state.predEvTarget==="away"?p.away:`${p.home.slice(0,3)}-${p.away.slice(0,3)}`);
-        addParlayLeg(`${who} ${mLabelOf(state.selectedPredStat)} ${state.predEvSide==="over"?"+":"-"}${state.predEvLine}`, fair, co);
-      });
+      wrap.querySelectorAll("#predEvModeSeg button").forEach(b=>b.addEventListener("click",()=>{ state.predEvMode=b.dataset.val; syncSeg("predEvModeSeg", state.predEvMode); updatePredEvUI(lg,p,prob); }));
+      document.getElementById("predBookOddsInput").addEventListener("input",e=>{ state.predBookOdds=+e.target.value; updatePredEvUI(lg,p,prob); });
+      document.getElementById("predOppOddsInput").addEventListener("input",e=>{ state.predOppOdds=+e.target.value; updatePredEvUI(lg,p,prob); });
+      document.getElementById("btnPredSavePaper").addEventListener("click",()=>{ if (lastPredEvContext) addPaperTrade(lastPredEvContext); });
+      document.getElementById("btnPredAddParlay").addEventListener("click",()=>{ if (lastPredEvContext) addParlayLeg(lastPredEvContext.shortPick, lastPredEvContext.fairOdds, lastPredEvContext.bookOdds); });
     }
 
     function renderRefRadar(lg) {
       const card = document.getElementById("refRadarCard"), refs = Object.entries(lg.referees||{});
       if (!refs.length) { card.classList.add("hidden"); return; }
+      const hasEb = refs.some(([,r]) => r.shrunk_cards_avg !== undefined);
       card.classList.remove("hidden");
-      card.innerHTML = `<div class="chart-header" style="margin-bottom:8px"><div class="chart-title">Radar de Árbitros · ${esc(lg.name)}</div><span style="font-size:12px;color:var(--muted)">Sesgo regularizado (Ridge) aplicado a Tarjetas</span></div>
-        <div class="table-wrap"><table><thead><tr><th>Árbitro</th><th>PJ</th><th>Amarillas/P</th><th>Rojas/P</th><th>Faltas/P</th><th>Efecto Modelo</th></tr></thead><tbody>
-        ${refs.slice(0,12).map(([n,r])=>{ const ef=(Math.exp(r.bias)-1)*100, cls=ef>=4?"miss":(ef<=-4?"hit":"neutral"); return `<tr><td><strong>${esc(n)}</strong></td><td class="mono">${r.matches}</td><td class="mono text-amber"><strong>${r.avg_yellows.toFixed(2)}</strong></td><td class="mono">${r.avg_reds.toFixed(2)}</td><td class="mono">${r.avg_fouls.toFixed(1)}</td><td><span class="pill ${cls}">${ef>=0?"+":""}${ef.toFixed(1)}%</span></td></tr>`; }).join("")}
+      card.innerHTML = `<div class="chart-header" style="margin-bottom:8px"><div class="chart-title">Radar de Árbitros · ${esc(lg.name)}</div><span style="font-size:12px;color:var(--muted)">Sesgo regularizado (Ridge + Empirical Bayes)</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Árbitro</th><th>PJ</th><th>Amar/P</th>${hasEb?"<th>Ajust. EB</th><th>Tarj/Falta</th><th>Perfil</th>":"<th>Rojas/P</th><th>Faltas/P</th>"}<th>Efecto Modelo</th></tr></thead><tbody>
+        ${refs.slice(0,12).map(([n,r])=>{
+          const ef=(Math.exp(r.bias)-1)*100, cls=ef>=4?"miss":(ef<=-4?"hit":"neutral");
+          const sIdx = r.strictness_index ?? 1;
+          const pCls = sIdx>=1.12?"miss":(sIdx<=0.88?"hit":"neutral");
+          const shortTag = r.style_tag ? r.style_tag.split(" (")[0] : "Promedio";
+          const midCols = hasEb
+            ? `<td class="mono">${r.shrunk_cards_avg!==undefined?r.shrunk_cards_avg.toFixed(2):"—"}</td><td class="mono">${r.cards_per_foul?(r.cards_per_foul*100).toFixed(1)+"%":"—"}</td><td><span class="pill ${pCls}" style="font-size:10px">${esc(shortTag)}</span></td>`
+            : `<td class="mono">${r.avg_reds.toFixed(2)}</td><td class="mono">${r.avg_fouls.toFixed(1)}</td>`;
+          return `<tr><td><strong>${esc(n)}</strong></td><td class="mono">${r.matches}</td><td class="mono text-amber"><strong>${r.avg_yellows.toFixed(2)}</strong></td>${midCols}<td><span class="pill ${cls}">${ef>=0?"+":""}${ef.toFixed(1)}%</span></td></tr>`;
+        }).join("")}
         </tbody></table></div>`;
     }
+
     function renderBacktest(lg) {
       const card = document.getElementById("backtestCard"), bt = lg.backtest;
       if (!bt?.stats) { card.classList.add("hidden"); return; }
       card.classList.remove("hidden");
-      card.innerHTML = `<div class="chart-header" style="margin-bottom:4px"><div class="chart-title">Validación Out-of-Sample (Backtest · últimos ${bt.n_test} partidos)</div><span style="font-size:12px;color:var(--muted)">Brier 1X2: <strong class="mono" style="color:#fff">${bt.brier_1x2??"—"}</strong> (base ${bt.brier_base??"—"}) · +2.5: <strong class="mono text-green">${bt.o25_acc??"—"}%</strong></span></div>
-        <div class="bt-grid">${Object.entries(bt.stats).map(([st,v])=>`<div class="bt-chip"><div class="bt-lbl">${mLabelOf(st)} (MAE)</div><div class="bt-val">${v.mae_model} <span style="font-size:11px;color:var(--muted)">vs ${v.mae_base}</span></div><div style="font-size:11px" class="${v.improve_pct>=0?"text-green":"text-red"} mono">${v.improve_pct>=0?"Mejora +":""}${v.improve_pct}% vs prom.</div></div>`).join("")}</div>`;
+
+      const cal = bt.o25_calibration;
+      let calHtml = "";
+      if (cal) {
+        const slope = Number(cal.calibration_slope ?? 1);
+        const healthy = slope >= 0.88 && slope <= 1.12;
+        calHtml = `
+          <div class="cal-banner ${healthy?"ok":"warn"}">
+            <div>
+              <span class="pill ${healthy?"hit":"amber"}" style="margin-right:6px">${healthy?"Calibración OK":"Revisar Calibración"}</span>
+              <span style="color:var(--text-soft)">${esc(cal.diagnosis || "")}</span>
+            </div>
+            <div class="mono" style="font-size:11px;color:var(--muted)">
+              Pendiente: <strong style="color:#fff">${slope.toFixed(2)}</strong> · ECE: <strong style="color:#fff">${Number(cal.ece).toFixed(3)}</strong> · LogLoss: <strong style="color:#fff">${Number(cal.log_loss).toFixed(3)}</strong>
+            </div>
+          </div>`;
+      }
+
+      card.innerHTML = `<div class="chart-header" style="margin-bottom:4px"><div class="chart-title">Validación Out-of-Sample & Calibración (últimos ${bt.n_test} partidos)</div><span style="font-size:12px;color:var(--muted)">Brier 1X2: <strong class="mono" style="color:#fff">${bt.brier_1x2??"—"}</strong> (base ${bt.brier_base??"—"}) · +2.5: <strong class="mono text-green">${bt.o25_acc??"—"}%</strong></span></div>
+        ${calHtml}
+        <div class="bt-grid">${Object.entries(bt.stats).map(([st,v])=>{
+          const da = v.dispersion_audit;
+          let dispHtml = "";
+          if (da) {
+            const ratio = Number(da.pearson_dispersion_ratio ?? 1);
+            const okD = ratio >= 0.90 && ratio <= 1.10;
+            dispHtml = `<div style="font-size:10px;margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.06)" class="mono ${okD?"text-green":"text-amber"}" title="α actual ${da.current_alpha_nb} vs empírico ${da.empirical_alpha_nb}">Disp NB: ${ratio.toFixed(2)} ${okD?"✓":"⚠"}</div>`;
+          }
+          return `<div class="bt-chip"><div class="bt-lbl">${mLabelOf(st)} (MAE)</div><div class="bt-val">${v.mae_model} <span style="font-size:11px;color:var(--muted)">vs ${v.mae_base}</span></div><div style="font-size:11px" class="${v.improve_pct>=0?"text-green":"text-red"} mono">${v.improve_pct>=0?"Mejora +":""}${v.improve_pct}% vs prom.</div>${dispHtml}</div>`;
+        }).join("")}</div>`;
     }
 
     // ===== SCANNER & TEAM =====
@@ -1585,6 +1865,8 @@
       document.getElementById("xiLabel").textContent = state.xi.toFixed(3);
       document.getElementById("thFor").textContent = `${mLbl} favor`;
       document.getElementById("thAgainst").textContent = `${mLbl} contra`;
+      syncSeg("teamEvModeSeg", state.teamEvMode);
+      document.getElementById("teamOppOddsWrap").classList.toggle("hidden", state.teamEvMode !== "benter");
 
       const basePool = filterMatches(all,lg,state.venue,state.oppTier,"ALL"), modelPool = basePool.length>=3?basePool:all;
       const cg = document.getElementById("consistencyGrid");
@@ -1628,22 +1910,43 @@
         });
       } else mBox.className="hidden";
 
-      const prob = probSideNB(expMu,meta.alpha,line,state.side), fair = 1/prob;
+      const probPure = probSideNB(expMu,meta.alpha,line,state.side);
+      const odds = Math.max(1.01, Number(state.bookOdds)||1.01);
+      const oppOdds = Math.max(1.01, Number(state.teamOppOdds)||1.85);
+      const isBenter = state.teamEvMode === "benter";
+
+      let probUsed = probPure, pMkt = null, gap = 0;
+      if (isBenter) {
+        pMkt = devigPowerJS(odds, oppOdds)[0];
+        probUsed = benterBlendJS(probPure, pMkt, 0.60, 0.40);
+        gap = Math.abs(probPure - pMkt);
+      }
+      const fair = 1 / probUsed;
+
       const hrEl = document.getElementById("kpiHitRate");
       hrEl.textContent = `${hr.toFixed(0)}%`; hrEl.className = `kpi-val ${hr>=60?"text-green":(hr<=40?"text-red":"")}`;
       document.getElementById("kpiHitSub").textContent = `${hits} de ${filt.length} partidos (${op} ${line.toFixed(1)})`;
       document.getElementById("kpiAvg").textContent = teamW.toFixed(2);
       document.getElementById("kpiAvgSub").textContent = `Promedio simple muestra: ${sAvg.toFixed(2)}`;
+      document.getElementById("kpiFairLabel").textContent = isBenter ? "Cuota Justa (Benter 60/40)" : "Cuota Justa (Binomial Neg.)";
       document.getElementById("kpiFairOdds").textContent = fair.toFixed(2);
-      document.getElementById("kpiFairSub").textContent = `P(${op}${line.toFixed(1)}) = ${(prob*100).toFixed(1)}% · ${adjTxt}`;
+      document.getElementById("kpiFairSub").textContent = isBenter
+        ? `Blend ${(probUsed*100).toFixed(1)}% (Puro ${(probPure*100).toFixed(1)}% · Mkt ${(pMkt*100).toFixed(1)}%)`
+        : `P(${op}${line.toFixed(1)}) = ${(probPure*100).toFixed(1)}% · ${adjTxt}`;
 
-      const odds = Number(state.bookOdds)||1.01, ev = (prob*odds-1)*100, qK = odds>1?Math.max(0,((prob*odds-1)/(odds-1))*0.25)*100:0;
+      const ev = (probUsed*odds-1)*100, qK = odds>1?Math.max(0,((probUsed*odds-1)/(odds-1))*0.25)*100:0;
       const eb = document.getElementById("evBadge");
       eb.textContent = `${ev>=0?"+":""}${ev.toFixed(1)}% EV`; eb.className = `pill ${ev>0?"hit":"miss"}`;
       document.getElementById("evCard").classList.toggle("ev-positive", ev>0);
       document.getElementById("kpiKellySub").textContent = ev>0 ? `Valor positivo · ¼ Kelly: ${qK.toFixed(2)}% de banca` : `Sin valor a ${odds.toFixed(2)} (necesitás > ${fair.toFixed(2)})`;
 
-      lastTeamEvContext = {match:state.opp!=="NONE"?`${state.team} vs ${state.opp}`:state.team, league:lg.name, pick:`${state.team} ${mLbl} ${dirLbl(state.direction)} ${sideLbl(state.side)} ${line.toFixed(1)}`, shortPick:`${state.team} ${mLbl} ${state.side==="over"?"+":"-"}${line.toFixed(1)}`, bookOdds:odds, fairOdds:+fair.toFixed(2), ev:+ev.toFixed(1)};
+      const tw = document.getElementById("teamBenterWarn");
+      if (isBenter && gap > 0.14) {
+        tw.classList.remove("hidden");
+        tw.textContent = `⚠️ Brecha de ${(gap*100).toFixed(1)} pp vs mercado: chequeá bajas o rotaciones.`;
+      } else tw.classList.add("hidden");
+
+      lastTeamEvContext = {match:state.opp!=="NONE"?`${state.team} vs ${state.opp}`:state.team, league:lg.name, pick:`${state.team} ${mLbl} ${dirLbl(state.direction)} ${sideLbl(state.side)} ${line.toFixed(1)}${isBenter?" [Benter]":""}`, shortPick:`${state.team} ${mLbl} ${state.side==="over"?"+":"-"}${line.toFixed(1)}`, bookOdds:odds, fairOdds:+fair.toFixed(2), ev:+ev.toFixed(1)};
 
       document.getElementById("chartTitle").innerHTML = `${teamBadge(state.team)} <span>${esc(state.team)} ${ranks[state.team]?"(#"+ranks[state.team]+")":""} · ${mLbl} ${dirLbl(state.direction)} (${sideLbl(state.side)} ${line.toFixed(1)})</span>`;
       const plot = document.getElementById("chartPlot"), maxV = filt.length?Math.max(...filt.map(m=>matchVal(m,state.market,state.direction))):5;
@@ -1674,14 +1977,36 @@
       const settled = paperTrades.filter(t=>t.status==="win"||t.status==="loss"), wins = settled.filter(t=>t.status==="win").length;
       const profit = settled.reduce((s,t)=>s+(t.status==="win"?t.bookOdds-1:-1),0);
       const roi = settled.length?(profit/settled.length)*100:0, wr = settled.length?(wins/settled.length)*100:0;
+      const clvList = paperTrades.filter(t => t.closingOdds && Number(t.closingOdds) > 1.01).map(t => (Number(t.bookOdds)/Number(t.closingOdds) - 1)*100);
+      const avgClv = clvList.length ? clvList.reduce((a,b)=>a+b,0)/clvList.length : null;
+      const beatClv = clvList.length ? Math.round((clvList.filter(x=>x>0).length/clvList.length)*100) : null;
+
       document.getElementById("paperSummary").innerHTML = `
         <div class="g-pill"><div class="g-pill-lbl">Jugadas</div><div class="g-pill-val">${paperTrades.length}</div><div class="g-pill-sub">${paperTrades.length-settled.length} pend.</div></div>
         <div class="g-pill"><div class="g-pill-lbl">Acierto</div><div class="g-pill-val text-cyan">${wr.toFixed(0)}%</div><div class="g-pill-sub">${wins}/${settled.length}</div></div>
         <div class="g-pill"><div class="g-pill-lbl">Balance (1u)</div><div class="g-pill-val ${profit>=0?"text-green":"text-red"}">${profit>=0?"+":""}${profit.toFixed(2)}u</div><div class="g-pill-sub">Unidad plana</div></div>
-        <div class="g-pill"><div class="g-pill-lbl">ROI Real</div><div class="g-pill-val ${roi>=0?"text-green":"text-red"}">${roi>=0?"+":""}${roi.toFixed(1)}%</div><div class="g-pill-sub">Sobre cerradas</div></div>`;
+        <div class="g-pill"><div class="g-pill-lbl">ROI Real</div><div class="g-pill-val ${roi>=0?"text-green":"text-red"}">${roi>=0?"+":""}${roi.toFixed(1)}%</div><div class="g-pill-sub">Sobre cerradas</div></div>
+        <div class="g-pill"><div class="g-pill-lbl">CLV Prom.</div><div class="g-pill-val ${avgClv===null?"":(avgClv>=0?"text-green":"text-red")}">${avgClv===null?"—":`${avgClv>=0?"+":""}${avgClv.toFixed(1)}%`}</div><div class="g-pill-sub">${beatClv===null?"Cargá cierre":`${beatClv}% batió (${clvList.length})`}</div></div>`;
+
       const el = document.getElementById("paperList");
       if (!paperTrades.length) { el.innerHTML = `<div style="text-align:center;padding:28px;color:var(--muted);font-size:13px">Todavía no guardaste pruebas. Tocá <strong>+ Guardar prueba</strong> en cualquier partido.</div>`; return; }
-      el.innerHTML = paperTrades.map(t=>`<div class="paper-row" data-id="${esc(t.id)}"><div><div style="font-size:11px;color:var(--muted)">${esc(t.createdAt)} · ${esc(t.league||"")}</div><div style="font-size:13px;font-weight:700">${esc(t.match)}</div><div style="font-size:12px;color:var(--cyan-bright)">${esc(t.pick)} · <span class="mono" style="color:#fff">@${Number(t.bookOdds).toFixed(2)}</span> <span class="mono" style="color:var(--muted)">(Justa ${t.fairOdds})</span></div></div><div class="paper-actions"><button class="st-btn ${t.status==="win"?"on-win":""}" data-act="win">✓ Verde</button><button class="st-btn ${t.status==="loss"?"on-loss":""}" data-act="loss">✗ Roja</button><button class="st-btn" data-act="del" title="Borrar">🗑</button></div></div>`).join("");
+      el.innerHTML = paperTrades.map(t=>{
+        const clvVal = (t.closingOdds && Number(t.closingOdds)>1.01) ? ((Number(t.bookOdds)/Number(t.closingOdds)-1)*100) : null;
+        const clvTag = clvVal !== null ? `<span class="pill ${clvVal>=0?"hit":"miss"}" style="font-size:10px">CLV ${clvVal>=0?"+":""}${clvVal.toFixed(1)}%</span>` : "";
+        return `<div class="paper-row" data-id="${esc(t.id)}">
+          <div>
+            <div style="font-size:11px;color:var(--muted)">${esc(t.createdAt)} · ${esc(t.league||"")} ${clvTag}</div>
+            <div style="font-size:13px;font-weight:700">${esc(t.match)}</div>
+            <div style="font-size:12px;color:var(--cyan-bright)">${esc(t.pick)} · <span class="mono" style="color:#fff">@${Number(t.bookOdds).toFixed(2)}</span> <span class="mono" style="color:var(--muted)">(Justa ${t.fairOdds})</span></div>
+          </div>
+          <div class="paper-actions">
+            <input type="number" class="clv-mini-inp" data-clv-id="${esc(t.id)}" value="${t.closingOdds||""}" placeholder="Cierre" step="0.05" min="1.01" title="Cuota de cierre antes del partido" />
+            <button class="st-btn ${t.status==="win"?"on-win":""}" data-act="win">✓ Verde</button>
+            <button class="st-btn ${t.status==="loss"?"on-loss":""}" data-act="loss">✗ Roja</button>
+            <button class="st-btn" data-act="del" title="Borrar">🗑</button>
+          </div>
+        </div>`;
+      }).join("");
       el.querySelectorAll(".paper-row").forEach(row=>{
         const id = row.dataset.id;
         row.querySelectorAll("button[data-act]").forEach(btn=>btn.addEventListener("click",()=>{
@@ -1690,6 +2015,11 @@
           else { const it = paperTrades.find(x=>x.id===id); if (it) it.status = it.status===a?"pending":a; }
           savePaper(); renderPaperModal();
         }));
+        const cInp = row.querySelector("input[data-clv-id]");
+        if (cInp) cInp.addEventListener("change", () => {
+          const it = paperTrades.find(x=>x.id===id);
+          if (it) { it.closingOdds = cInp.value ? +cInp.value : null; savePaper(); renderPaperModal(); }
+        });
       });
     }
 
@@ -1756,7 +2086,7 @@
         state[prop]=b.dataset.val; renderAll();
       }));
       const adj = d => { setLine(Math.max(0.5, Math.round((getLine()+d)*10)/10)); renderAll(); };
-      ["sportSeg:sport","mainViewSeg:view","radarScopeSeg:radarScope","cupFilterSeg:cupFilter","simNeutralSeg:simNeutral","scanSideSeg:side","teamSideSeg:side","scanDirSeg:direction","teamDirSeg:direction","scanVenueSeg:venue","teamVenueSeg:venue","scanTierSeg:oppTier","teamTierSeg:oppTier","scanSampleSeg:sample"].forEach(x=>{ const [i,p]=x.split(":"); bindSeg(i,p); });
+      ["sportSeg:sport","mainViewSeg:view","radarScopeSeg:radarScope","cupFilterSeg:cupFilter","simNeutralSeg:simNeutral","scanSideSeg:side","teamSideSeg:side","scanDirSeg:direction","teamDirSeg:direction","scanVenueSeg:venue","teamVenueSeg:venue","scanTierSeg:oppTier","teamTierSeg:oppTier","scanSampleSeg:sample","teamEvModeSeg:teamEvMode"].forEach(x=>{ const [i,p]=x.split(":"); bindSeg(i,p); });
 
       document.getElementById("radarRefOdds").addEventListener("input",e=>{ state.radarRefOdds=+e.target.value; renderRadar(); });
       document.getElementById("scanLineMinus").addEventListener("click",()=>adj(-1));
@@ -1765,7 +2095,6 @@
       document.getElementById("teamLinePlus").addEventListener("click",()=>adj(1));
       document.getElementById("swapBtn").addEventListener("click",()=>{ if (state.opp==="NONE") return; const t=state.team; state.team=state.opp; state.opp=t; if (state.venue==="H") state.venue="A"; else if (state.venue==="A") state.venue="H"; renderAll(); });
 
-      // Agenda controls
       document.querySelectorAll("#agendaQuickSeg button").forEach(b=>b.addEventListener("click",()=>{
         state.agendaMode = b.dataset.q;
         const t = new Date();
@@ -1793,6 +2122,7 @@
       document.getElementById("xiSlider").addEventListener("input",e=>{ state.xi=+e.target.value; renderTeamView(); });
       document.getElementById("useOppAdj").addEventListener("change",e=>{ state.useOppAdj=e.target.checked; renderTeamView(); });
       document.getElementById("bookOdds").addEventListener("input",e=>{ state.bookOdds=+e.target.value; renderTeamView(); });
+      document.getElementById("teamOppOdds").addEventListener("input",e=>{ state.teamOppOdds=+e.target.value; renderTeamView(); });
       document.getElementById("btnTeamSavePaper").addEventListener("click",()=>{ if (lastTeamEvContext) addPaperTrade(lastTeamEvContext); });
       document.getElementById("btnTeamAddParlay").addEventListener("click",()=>{ if (lastTeamEvContext) addParlayLeg(lastTeamEvContext.shortPick,lastTeamEvContext.fairOdds,lastTeamEvContext.bookOdds); });
 
